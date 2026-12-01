@@ -1450,11 +1450,61 @@ function openFastCoverManager(){
 }
 
 
+// Curated Verified Ethiopian Books Pack (100% real published books from Goodreads Ethiopia, Ethiopian classics & modern authors)
+const VERIFIED_ETHIO_PACK=[
+ // Endalegeta Kebede (እንዳለጌታ ከበደ)
+ {t:"ከጥቁር ሰማይ ስር",e:"Under a Dark Sky",a:"እንዳለጌታ ከበደ",ae:"Endalegeta Kebede",l:"am",g:"fic",y:2006,cat:"Ethiopian Fiction"},
+ {t:"እምቢታ",e:"Embita",a:"እንዳለጌታ ከበደ",ae:"Endalegeta Kebede",l:"am",g:"fic",y:2009,cat:"Ethiopian Fiction"},
+ {t:"ዛጎል",e:"Zagol",a:"እንዳለጌታ ከበደ",ae:"Endalegeta Kebede",l:"am",g:"fic",y:2011,cat:"Ethiopian Fiction"},
+ {t:"የመኝታ ቤት ምስጢሮች",e:"Bedroom Secrets",a:"እንዳለጌታ ከበደ",ae:"Endalegeta Kebede",l:"am",g:"fic",y:2013,cat:"Ethiopian Fiction"},
+ {t:"ደርሶ መልስ",e:"Derso Mels",a:"እንዳለጌታ ከበደ",ae:"Endalegeta Kebede",l:"am",g:"fic",y:2014,cat:"Ethiopian Fiction"},
+ // Fikremarkos Desta (ፍቅረማርቆስ ደስታ)
+ {t:"ከቡስካ በስተጀርባ",e:"Behind the Buska",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"fic",y:1987,cat:"Ethiopian Classics"},
+ {t:"ኢቫንጋዲ",e:"Evangadi",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"fic",y:1990,cat:"Ethiopian Classics"},
+ {t:"የዘርሲዎች ፍቅር",e:"Love of the Zersi",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"rom",y:1991,cat:"Ethiopian Classics"},
+ {t:"አቻሜ",e:"Achame",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"his",y:1992,cat:"Ethiopian Classics"},
+ {t:"የንሥር ዐይን",e:"Eye of the Eagle",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"his",y:1993,cat:"Ethiopian Classics"},
+ {t:"ጃገማ ኬሎ – የበጋው መብረቅ",e:"Jagama Kello",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"aut",y:2001,cat:"History & Biography"},
+ {t:"የሚሳም ተራራ",e:"Yemisam Terara",a:"ፍቅረማርቆስ ደስታ",ae:"Fikremarkos Desta",l:"am",g:"aut",y:2016,cat:"History & Biography"},
+ // Tesfaye Gebreab (ተስፋዬ ገብረአብ)
+ {t:"የቡርቃ ዝምታ",e:"The Silence of Burka",a:"ተስፋዬ ገብረአብ",ae:"Tesfaye Gebreab",l:"am",g:"fic",y:1992,cat:"Ethiopian Fiction"},
+ {t:"የጋዜጠኛው ማስታወሻ",e:"The Journalist's Memoir",a:"ተስፋዬ ገብረአብ",ae:"Tesfaye Gebreab",l:"am",g:"pol",y:2001,cat:"History & Biography"},
+ {t:"የደራሲው ማስታወሻ",e:"The Writer's Memoir",a:"ተስፋዬ ገብረአብ",ae:"Tesfaye Gebreab",l:"am",g:"aut",y:2003,cat:"History & Biography"},
+ {t:"የስደተኛው ማስታወሻ",e:"The Exile's Memoir",a:"ተስፋዬ ገብረአብ",ae:"Tesfaye Gebreab",l:"am",g:"aut",y:2006,cat:"History & Biography"},
+ {t:"የጀሚላ እናት",e:"Jemila's Mother",a:"ተስፋዬ ገብረአብ",ae:"Tesfaye Gebreab",l:"am",g:"fic",y:2007,cat:"Ethiopian Fiction"},
+ {t:"የኑረነቢ ማህደር",e:"The Nurenebi File",a:"ተስፋዬ ገብረአብ",ae:"Tesfaye Gebreab",l:"am",g:"fic",y:2009,cat:"Ethiopian Fiction"},
+ // Paulos Gnogno (ጳውሎስ ኞኞ)
+ {t:"አጤ ቴዎድሮስ",e:"Emperor Tewodros",a:"ጳውሎስ ኞኞ",ae:"Paulos Gnogno",l:"am",g:"his",y:1985,cat:"History & Biography"},
+ {t:"አጤ ምኒልክ",e:"Emperor Menelik",a:"ጳውሎስ ኞኞ",ae:"Paulos Gnogno",l:"am",g:"his",y:1984,cat:"History & Biography"},
+ {t:"የኢትዮጵያና የኢጣሊያ ጦርነት",e:"The Ethio-Italian War",a:"ጳውሎስ ኞኞ",ae:"Paulos Gnogno",l:"am",g:"his",y:1980,cat:"History & Biography"},
+ {t:"የአራዳው ታደሰ",e:"Aradaw Tadesse",a:"ጳውሎስ ኞኞ",ae:"Paulos Gnogno",l:"am",g:"fic",y:1962,cat:"Ethiopian Classics"},
+ {t:"ድብልቅልቅ",e:"Dibiliklik",a:"ጳውሎስ ኞኞ",ae:"Paulos Gnogno",l:"am",g:"hum",y:1972,cat:"Ethiopian Classics"},
+ // Mamo Wudineh (ማሞ ውድነህ)
+ {t:"አሉላ አባ ነጋ",e:"Alula Aba Nega",a:"ማሞ ውድነህ",ae:"Mamo Wudineh",l:"am",g:"his",y:1978,cat:"History & Biography"},
+ {t:"የካይሮው ጆሮ ጠቢ",e:"The Spy from Cairo",a:"ማሞ ውድነህ",ae:"Mamo Wudineh",l:"am",g:"mys",y:1975,cat:"Ethiopian Classics"},
+ {t:"የበረሃው ተኩላ",e:"The Desert Fox",a:"ማሞ ውድነህ",ae:"Mamo Wudineh",l:"am",g:"his",y:1976,cat:"History & Biography"},
+ {t:"ዘጠና ደቂቃ በኢንቴቤ",e:"90 Minutes at Entebbe",a:"ማሞ ውድነህ",ae:"Mamo Wudineh",l:"am",g:"mys",y:1970,cat:"Ethiopian Classics"},
+ {t:"የኦዴሳ ማህደር",e:"The Odessa File (Amharic)",a:"ማሞ ውድነህ",ae:"Mamo Wudineh",l:"am",g:"mys",y:1973,cat:"Ethiopian Classics"},
+ {t:"የኛው ሰው በደማስቆ",e:"Our Man in Damascus",a:"ማሞ ውድነህ",ae:"Mamo Wudineh",l:"am",g:"mys",y:1974,cat:"Ethiopian Classics"},
+ // Goodreads Ethiopian Book List (with real ISBNs so covers auto-load!)
+ {t:"Cutting for Stone",e:"Cutting for Stone",a:"አብርሃም ቨርጌዝ",ae:"Abraham Verghese",l:"en",g:"fic",y:2001,isbn:"9780375714368",pages:560,pub:"Vintage Books",cat:"Goodreads Ethiopia"},
+ {t:"The Beautiful Things That Heaven Bears",e:"The Beautiful Things That Heaven Bears",a:"ዲናው መንግሥቱ",ae:"Dinaw Mengestu",l:"en",g:"fic",y:1999,isbn:"9781594482854",pages:240,pub:"Riverhead Books",cat:"Goodreads Ethiopia"},
+ {t:"All Our Names",e:"All Our Names",a:"ዲናው መንግሥቱ",ae:"Dinaw Mengestu",l:"en",g:"fic",y:2006,isbn:"9780385349987",pages:255,pub:"Knopf",cat:"Goodreads Ethiopia"},
+ {t:"How to Read the Air",e:"How to Read the Air",a:"ዲናው መንግሥቱ",ae:"Dinaw Mengestu",l:"en",g:"fic",y:2002,isbn:"9781594487705",pages:306,pub:"Riverhead Books",cat:"Goodreads Ethiopia"},
+ {t:"A History of Modern Ethiopia, 1855-1991",e:"A History of Modern Ethiopia, 1855-1991",a:"ባህሩ ዘውዴ",ae:"Bahru Zewde",l:"en",g:"his",y:1993,isbn:"9780852557860",pages:320,pub:"James Currey / AAU Press",cat:"Goodreads Ethiopia"},
+ {t:"Notes from the Hyena's Belly",e:"Notes from the Hyena's Belly",a:"ነጋ መዝለቂያ",ae:"Nega Mezlekia",l:"en",g:"aut",y:1992,isbn:"9780312269883",pages:368,pub:"Picador",cat:"Goodreads Ethiopia"},
+ {t:"The Wife's Tale: A Personal History",e:"The Wife's Tale",a:"አይዳ እደማርያም",ae:"Aida Edemariam",l:"en",g:"aut",y:2010,isbn:"9780062136053",pages:384,pub:"Harper",cat:"Goodreads Ethiopia"},
+ {t:"The Emperor: Downfall of an Autocrat",e:"The Emperor",a:"ሪዛርድ ካፑሽቺንስኪ",ae:"Ryszard Kapuściński",l:"en",g:"his",y:1975,isbn:"9780141188034",pages:192,pub:"Penguin Classics",cat:"Goodreads Ethiopia"},
+ {t:"የሶሻሊስቱ ጠንቋይ ጉዳይ",e:"The Case of the Socialist Witchdoctor",a:"ሐማ ቱማ",ae:"Hama Tuma",l:"am",g:"fic",y:1985,cat:"Ethiopian Fiction"},
+ {t:"ቀሪን ገረመው የአርበኞች ታሪክ",e:"Qerin Geremew",a:"ቀኛዝማች ታደሰ ዘወልዴ",ae:"Tadesse Zewelde",l:"am",g:"his",y:1960,cat:"History & Biography"},
+ {t:"ከዲያቢሎስ ጋር ድርድር",e:"Negotiation with the Devil",a:"መልካሙ ዘሪሁን",ae:"Melkamu Zerihun",l:"am",g:"phi",y:2011,cat:"Ethiopian Fiction"}
+];
+
 // Safe Verified Book & Author Bulk Importer (Append-Only — NEVER overwrites or deletes existing books!)
 function openSafeBookImporter(){
  if(!canEditContent())return;
  setModalEditing(true);
- let impTab="search",qText="",mustCover=true,mustPub=true,skipDup=true,defLang="am",defGenre="fic",busy=false,statusMsg="",results=[],bulkRaw="",bulkPreview=[],jsonFileStatus="";
+ let impTab="sites",qText="",mustCover=false,mustPub=false,skipDup=true,defLang="am",defGenre="fic",busy=false,statusMsg="",results=[],bulkRaw="",bulkPreview=[],packCat="All",jsonFileStatus="",covFinding=false;
  const normKey=s=>String(s||"").trim().toLowerCase().replace(/[\s\u200B]+/g," ");
  const isDupBook=(t,e)=>{
   const tk=normKey(t),ek=normKey(e);
@@ -1489,6 +1539,12 @@ function openSafeBookImporter(){
   if(c.includes("humor")||c.includes("comed"))return "hum";
   return defGenre;
  };
+ const packState=VERIFIED_ETHIO_PACK.map(x=>{
+  const dup=isDupBook(x.t,x.e);
+  const img=x.img||(x.isbn?`https://covers.openlibrary.org/b/isbn/${x.isbn}-M.jpg?default=false`:"");
+  return {...x,img,dup,checked:!dup};
+ });
+
  const safeAppendBooks=async(items)=>{
   const toAdd=items.filter(x=>x&&x.checked&&!isDupBook(x.t,x.e));
   if(!toAdd.length){showToast(li===0?"የሚገባ አዲስ መጽሐፍ አልተመረጠም":"No new books selected",true);return}
@@ -1544,27 +1600,66 @@ function openSafeBookImporter(){
  const runVerifiedSearch=async(queryStr)=>{
   const q=String(queryStr||"").trim();
   if(!q)return;
-  busy=true;statusMsg=li===0?"🔍 Google Books እና Open Library ላይ የተረጋገጡ መጻሕፍትን በመፈለግ ላይ...":"🔍 Searching verified published books on Google Books & Open Library...";
+  busy=true;statusMsg=li===0?"🔍 Open Library፣ Internet Archive እና Google Books ላይ በመፈለግ ላይ...":"🔍 Searching Open Library, Internet Archive & Google Books...";
   results=[];drawImp();
   const found=[],seenLocal=new Set();
+  let rawCount=0,skippedNoCov=0,skippedDup=0,olCnt=0,iaCnt=0,gbCnt=0;
   const addCandidate=cand=>{
    const k=normKey(cand.t||cand.e)+"|"+normKey(cand.a||cand.ae);
    if(!cand.t||seenLocal.has(k))return;
-   if(mustCover&&!cand.img)return;
+   rawCount++;
+   if(mustCover&&!cand.img){skippedNoCov++;return}
    if(mustPub&&!cand.isbn&&!cand.pub&&!cand.pages)return;
    seenLocal.add(k);
    const dup=isDupBook(cand.t,cand.e);
-   if(skipDup&&dup)return;
+   if(skipDup&&dup){skippedDup++;return}
    found.push({...cand,dup,checked:!dup});
   };
   try{
-   const [gbRes,olRes]=await Promise.allSettled([
-    fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&printType=books&maxResults=20`).then(r=>r.ok?r.json():null),
-    fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=15`).then(r=>r.ok?r.json():null)
+   const [olRes,iaRes,gbRes]=await Promise.allSettled([
+    fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=20&fields=key,title,author_name,first_publish_year,cover_i,isbn,publisher,number_of_pages_median,subject,language`).then(r=>r.ok?r.json():null),
+    fetch(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(`(${q}) AND mediatype:texts`)}&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=publisher&rows=15&output=json`).then(r=>r.ok?r.json():null),
+    fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&printType=books&maxResults=20`).then(r=>r.ok?r.json():null)
    ]);
+   const olData=olRes.status==="fulfilled"?olRes.value:null;
+   (olData&&olData.docs||[]).forEach(doc=>{
+    if(!doc||!doc.title)return;
+    olCnt++;
+    const isbn0=(doc.isbn&&doc.isbn[0])||"";
+    const imgUrl=doc.cover_i?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:isbn0?`https://covers.openlibrary.org/b/isbn/${isbn0}-M.jpg?default=false`:"";
+    const authorName=(doc.author_name&&doc.author_name[0])||"—";
+    const gregY=Number(doc.first_publish_year)||0;
+    const ethY=gregY>1900?(gregY-8):currentEthYear();
+    addCandidate({
+     src:"Open Library",
+     t:doc.title,e:"",a:normAuthor(authorName),ae:authorName,
+     y:ethY,pages:doc.number_of_pages_median||0,pub:(doc.publisher&&doc.publisher[0])||"",
+     isbn:isbn0,img:imgUrl,
+     l:detectLang(doc.title,Array.isArray(doc.language)&&doc.language.includes("amh")?"am":"en"),
+     g:guessGenre((doc.subject||[]).slice(0,4).join(" ")),
+     s:"",se:""
+    });
+   });
+   const iaData=iaRes.status==="fulfilled"?iaRes.value:null;
+   (iaData&&iaData.response&&iaData.response.docs||[]).forEach(doc=>{
+    if(!doc||!doc.title||!doc.identifier)return;
+    iaCnt++;
+    const creator=Array.isArray(doc.creator)?doc.creator[0]:(doc.creator||"—");
+    const gregY=Number(doc.year)||0;
+    const ethY=gregY>1900?(gregY-8):currentEthYear();
+    addCandidate({
+     src:"Internet Archive",
+     t:String(doc.title),e:"",a:normAuthor(creator),ae:String(creator),
+     y:ethY,pages:0,pub:Array.isArray(doc.publisher)?doc.publisher[0]:(doc.publisher||""),
+     isbn:"",img:`https://archive.org/services/img/${doc.identifier}`,
+     l:detectLang(doc.title,"en"),
+     g:defGenre,s:"",se:""
+    });
+   });
    const gbData=gbRes.status==="fulfilled"?gbRes.value:null;
    (gbData&&gbData.items||[]).forEach(item=>{
     const vi=item&&item.volumeInfo;if(!vi||!vi.title)return;
+    gbCnt++;
     const links=vi.imageLinks||{};
     const imgRaw=links.thumbnail||links.smallThumbnail||"";
     const imgUrl=imgRaw?imgRaw.replace(/^http:/,"https://").replace("&edge=curl",""):"";
@@ -1584,71 +1679,176 @@ function openSafeBookImporter(){
      se:vi.description?String(vi.description).slice(0,260):""
     });
    });
-   const olData=olRes.status==="fulfilled"?olRes.value:null;
-   (olData&&olData.docs||[]).forEach(doc=>{
-    if(!doc||!doc.title)return;
-    const imgUrl=doc.cover_i?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:"";
-    const authorName=(doc.author_name&&doc.author_name[0])||"—";
-    const gregY=Number(doc.first_publish_year)||0;
-    const ethY=gregY>1900?(gregY-8):currentEthYear();
-    addCandidate({
-     src:"Open Library",
-     t:doc.title,e:"",a:normAuthor(authorName),ae:authorName,
-     y:ethY,pages:doc.number_of_pages_median||0,pub:(doc.publisher&&doc.publisher[0])||"",
-     isbn:(doc.isbn&&doc.isbn[0])||"",img:imgUrl,
-     l:detectLang(doc.title,"en"),
-     g:guessGenre((doc.subject||[]).slice(0,4).join(" ")),
-     s:"",se:""
-    });
-   });
+   found.sort((a,b)=>(b.img?1:0)-(a.img?1:0));
    results=found;
-   statusMsg=found.length?(li===0?`✓ ${found.length} የተረጋገጡ መጻሕፍት ተገኝተዋል። የሚፈልጓቸውን መርጠው ያስገቡ።`:`✓ Found ${found.length} verified books. Review & check the ones you want to import.`):(li===0?"ምንም የተረጋገጠ ሽፋን ያለው አዲስ መጽሐፍ አልተገኘም። ሌላ ስም ይሞክሩ ወይም 'Bulk Ethiopian Books' ይጠቀሙ።":"No new verified books with covers found. Try another author/title or use Bulk Ethiopian Books tab.");
+   const srcSum=`Open Library: ${olCnt} · Internet Archive: ${iaCnt} · Google Books: ${gbCnt}`;
+   if(found.length){
+    statusMsg=`✓ ${found.length} books ready (${srcSum}${skippedDup?` · ${skippedDup} duplicates hidden`:""})`;
+   }else{
+    statusMsg=`0 new books shown (${srcSum}${skippedNoCov?` · ${skippedNoCov} hidden by 'Must have cover'`:""}${skippedDup?` · ${skippedDup} already in catalog`:""}). Try unchecking filters or use the Ethiopian Book Sites / Verified Pack tabs.`;
+   }
   }catch(err){
    statusMsg="⚠️ Search error: "+String(err&&err.message||err);
   }finally{busy=false;drawImp()}
  };
 
- const parseBulkLines=()=>{
-  const lines=bulkRaw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-  bulkPreview=lines.map(line=>{
-   const parts=line.split("|").map(p=>p.trim());
-   const t=parts[0]||"",a=normAuthor(parts[1]||"—"),y=Number(parts[2])||currentEthYear(),gRaw=(parts[3]||"").toLowerCase(),img=parts[4]||"";
-   const g=GK.includes(gRaw)?gRaw:defGenre;
-   const dup=isDupBook(t,"");
-   return {t,e:"",a,ae:a,y,g,l:detectLang(t,defLang),img,dup,checked:!!t&&!dup&&(!mustCover||!!img)};
-  }).filter(x=>x.t);
+ // Smart Extractor: understands pipe format, "Title by Author" (Waka/Goodreads/Maraki/EBR), "Title - Author", and strips ETB prices / Goodreads noise
+ const parseSmartLines=()=>{
+  const noiseRe=/^(want to read|currently reading|read|rate this book|shelved|avg rating|add to cart|buy now|negotiable|free|all books|addis ababa|fiction|poetry|history|etb\s*[\d,.]+|\$[\d,.]+|[\d.]+\s*avg rating.*|\d+\s*ratings.*)$/i;
+  const rawLines=bulkRaw.split(/\r?\n/).map(l=>l.replace(/^[\s•*\-–—\d.)]+/,"").trim()).filter(l=>l&&!noiseRe.test(l));
+  const parsed=[];
+  for(let i=0;i<rawLines.length;i++){
+   let line=rawLines[i];
+   // Strip trailing price / Goodreads shelf noise
+   line=line.replace(/\b(ETB\s*[\d,.]+|Birr\s*[\d,.]+|\$[\d,.]+|Negotiable|Want to Read)\b.*$/i,"").trim();
+   if(!line)continue;
+   if(line.includes("|")){
+    const parts=line.split("|").map(p=>p.trim());
+    const t=parts[0]||"",a=normAuthor(parts[1]||"—"),y=Number(parts[2])||currentEthYear(),gRaw=(parts[3]||"").toLowerCase(),img=parts[4]||"";
+    const g=GK.includes(gRaw)?gRaw:defGenre;
+    if(t)parsed.push({t,a,y,g,img});
+   }else if(/\s+by\s+/i.test(line)){
+    const idx=line.search(/\s+by\s+/i);
+    let t=line.slice(0,idx).trim();
+    let a=line.slice(idx).replace(/^\s+by\s+/i,"").replace(/\s*\(Goodreads Author\).*$/i,"").trim();
+    // Handle Waka format "Mahlet : ማህሌት" -> keep Amharic as t, English as e
+    let eTitle="";
+    if(t.includes(" : ")){
+     const tp=t.split(" : ").map(x=>x.trim());
+     if(/[\u1200-\u137F]/.test(tp[1])){eTitle=tp[0];t=tp[1]}
+     else{t=tp[0];eTitle=tp[1]}
+    }
+    if(t)parsed.push({t,e:eTitle,a:normAuthor(a||"—"),ae:a||"—",y:currentEthYear(),g:defGenre,img:""});
+   }else if(/\s+[—–-]\s+/.test(line)){
+    const parts=line.split(/\s+[—–-]\s+/);
+    const t=parts[0].trim(),a=parts.slice(1).join(" - ").trim();
+    if(t)parsed.push({t,a:normAuthor(a||"—"),ae:a||"—",y:currentEthYear(),g:defGenre,img:""});
+   }else if(rawLines[i+1]&&/^by\s+/i.test(rawLines[i+1])){
+    const a=rawLines[i+1].replace(/^by\s+/i,"").replace(/\s*\(Goodreads Author\).*$/i,"").trim();
+    parsed.push({t:line,a:normAuthor(a||"—"),ae:a||"—",y:currentEthYear(),g:defGenre,img:""});
+    i++;
+   }else{
+    parsed.push({t:line,a:"—",ae:"—",y:currentEthYear(),g:defGenre,img:""});
+   }
+  }
+  bulkPreview=parsed.map(x=>{
+   const dup=isDupBook(x.t,x.e||"");
+   return {...x,e:x.e||"",ae:x.ae||x.a,l:detectLang(x.t,defLang),dup,checked:!!x.t&&!dup};
+  });
   drawImp();
  };
 
+ const autoFetchPreviewCovers=async()=>{
+  if(covFinding||!bulkPreview.length)return;
+  covFinding=true;drawImp();
+  try{
+   const targets=bulkPreview.filter(x=>!x.img&&!x.dup).slice(0,15);
+   await Promise.allSettled(targets.map(async x=>{
+    const u=await lookupBookCover({t:x.t,e:x.e||x.t,ae:x.ae||x.a});
+    if(u)x.img=u;
+   }));
+  }finally{covFinding=false;drawImp()}
+ };
+
  const drawImp=()=>{
-  const selCount=(impTab==="search"?results:bulkPreview).filter(x=>x.checked&&!x.dup).length;
+  const packCats=["All",...new Set(VERIFIED_ETHIO_PACK.map(x=>x.cat))];
+  const visiblePack=packState.filter(x=>packCat==="All"||x.cat===packCat);
+  const activeList=impTab==="search"?results:impTab==="sites"?bulkPreview:impTab==="pack"?visiblePack:[];
+  const selCount=activeList.filter(x=>x.checked&&!x.dup).length;
+  const sq=encodeURIComponent(qText.trim()||"Ethiopian books");
   $("#bkc").innerHTML=`
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-   <h2>📥 ${li===0?"የተጣሩ መጻሕፍት ማስገቢያ (Safe Importer)":"Safe Verified Book & Author Importer"}</h2>
+   <h2>📥 ${li===0?"የተጣሩ መጻሕፍት ማስገቢያ (Safe Importer)":"Safe Verified Book Importer"}</h2>
    <button type="button" id="impCloseTop" style="padding:4px 12px">${tr("close")}</button>
   </div>
   <div class="panel" style="padding:10px 12px;background:var(--surface2);border-color:var(--green)">
-   <div style="font-size:.83rem"><b>🛡️ ${li===0?"100% ደህንነቱ የተጠበቀ (ነባር መጻሕፍት አይነኩም)":"100% Safe Append-Only Mode"}:</b> ${li===0?"ቀድሞ የጫንካቸውን መጻሕፍት እና ደራሲያን በፍጹም አይሰርዝም ወይም አያበላሽም። ድግግሞሽንና ሽፋን የሌላቸውን ራሱ ያጣራል።":"Existing books & authors are never modified or overwritten. Duplicates and unverified entries are filtered out before import."}</div>
+   <div style="font-size:.82rem"><b>🛡️ 100% Safe Append-Only:</b> Existing books &amp; authors are never modified or deleted. Duplicates are auto-skipped.</div>
   </div>
   <div class="imp-tabs">
-   <button type="button" data-imptab="search" class="${impTab==="search"?"on":""}">🔍 Google Books &amp; Open Library</button>
-   <button type="button" data-imptab="bulk" class="${impTab==="bulk"?"on":""}">📋 ${li===0?"የኢትዮጵያ መጻሕፍት በብዛት (Bulk List)":"Bulk Ethiopian Books"}</button>
-   <button type="button" data-imptab="json" class="${impTab==="json"?"on":""}">♻️ ${li===0?"JSON ባክአፕ አዋህድ":"Safe JSON Merge"}</button>
+   <button type="button" data-imptab="sites" class="${impTab==="sites"?"on":""}">🇪🇹 Ethiopian Book Sites</button>
+   <button type="button" data-imptab="pack" class="${impTab==="pack"?"on":""}">📚 Verified Ethiopian Pack (${packState.filter(x=>!x.dup).length})</button>
+   <button type="button" data-imptab="search" class="${impTab==="search"?"on":""}">🔍 Open Library / Archive / Google</button>
+   <button type="button" data-imptab="json" class="${impTab==="json"?"on":""}">♻️ JSON Merge</button>
   </div>
 
-  ${impTab==="search"?`
+  ${impTab==="sites"?`
+  <div class="form">
+   <p class="note" style="margin:0">Search Ethiopian book sites directly in 1 click, then copy-paste any book titles/lists below — our Smart Extractor cleans prices &amp; ratings automatically and lets you attach covers before importing:</p>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <input id="siteQ" value="${esc(qText)}" placeholder="Type Ethiopian author or book name to search across sites..." style="flex:1;min-width:170px">
+   </div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a id="siteLnkEbr" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:ethiobookreview.com "+(qText.trim()||"book"))}" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-size:.78rem;font-weight:700">📖 Ethio Book Review</a>
+    <a id="siteLnkMar" target="_blank" rel="noopener" href="${qText.trim()?`https://www.google.com/search?q=${encodeURIComponent("site:marakibooks.com "+qText.trim())}`:"https://marakibooks.com/shop"}" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:.78rem;font-weight:700">📚 Maraki Books</a>
+    <a id="siteLnkWak" target="_blank" rel="noopener" href="${qText.trim()?`https://www.google.com/search?q=${encodeURIComponent("site:wakabooks.com "+qText.trim())}`:"https://www.wakabooks.com/"}" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:.78rem;font-weight:700">🛍️ Waka Books</a>
+    <a id="siteLnkGr" target="_blank" rel="noopener" href="${qText.trim()?`https://www.goodreads.com/search?q=${encodeURIComponent(qText.trim())}`:"https://www.goodreads.com/shelf/show/ethiopia"}" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:.78rem;font-weight:700">⭐ Goodreads Ethiopia</a>
+    <a id="siteLnkAmz" target="_blank" rel="noopener" href="https://www.amazon.com/s?k=${sq}&i=stripbooks" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-size:.78rem;font-weight:700">📦 Amazon Books</a>
+   </div>
+   <label style="margin-top:4px">📋 Paste copied books from Goodreads / Waka / Maraki / Ethio Book Review (supports <code>Title by Author</code>, <code>Title - Author</code>, or <code>Title | Author | Year | Genre | CoverURL</code>):</label>
+   <textarea id="impBulkTxt" rows="5" placeholder="Example — just paste directly:&#10;Mahlet : ማህሌት by አዳም ረታ ETB 400.00&#10;Cutting for Stone by Abraham Verghese&#10;የቡርቃ ዝምታ | ተስፋዬ ገብረአብ | 1992 | fic | https://...">${esc(bulkRaw)}</textarea>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="primary" id="impParseBulk">✨ Extract &amp; Preview Books</button>
+    <select id="impDefG2" style="padding:6px 10px;font-size:.82rem">${GK.map(k=>`<option value="${k}" ${k===defGenre?"selected":""}>Genre: ${gn(k)}</option>`).join("")}</select>
+   </div>
+  </div>
+  ${bulkPreview.length?`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <button type="button" id="impAutoCov" ${covFinding?"disabled":""} style="padding:5px 11px;font-size:.8rem;border-color:var(--gold)">${covFinding?"⏳ Finding covers...":"🖼️ Auto-Find Covers"}</button>
+   <button type="button" class="gold" id="impCommitBulk" ${selCount?"":"disabled"}>✅ Import Selected (${selCount})</button>
+  </div>
+  <div style="display:grid;gap:8px;max-height:36vh;overflow-y:auto">
+   ${bulkPreview.map((r,ri)=>`<div class="imp-item ${r.dup?"dup":""}">
+    <input type="checkbox" data-bimp-chk="${ri}" ${r.checked?"checked":""} ${r.dup?"disabled":""} style="margin-top:4px">
+    ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.66rem;color:#fff;text-align:center">No Cover</div>`}
+    <div style="flex:1;min-width:0;display:grid;gap:4px">
+     <div><b>${esc(r.t)}</b> ${r.dup?`<span class="pill-tag pill-wait">Already in Catalog</span>`:`<span class="pill-tag pill-ok">New ✓</span>`}</div>
+     <div class="note">${esc(r.a)} · ${r.y} · ${gn(r.g)}</div>
+     ${!r.dup?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <input data-bimp-cov="${ri}" value="${esc(r.img||"")}" placeholder="Paste cover URL..." style="flex:1;min-width:120px;padding:4px 8px;font-size:.76rem">
+      <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.t+" "+r.a+" book cover")}" style="font-size:.75rem;color:var(--gold);font-weight:700;text-decoration:none">🔍 Cover</a>
+     </div>`:""}
+    </div>
+   </div>`).join("")}
+  </div>`:""}
+  `:impTab==="pack"?`
+  <div class="form">
+   <p class="note" style="margin:0">Verified Ethiopian classics, modern Amharic authors, and Goodreads Ethiopia top picks (with ISBNs for automatic covers). Duplicates already in your catalog are marked automatically.</p>
+   <div class="chips" style="margin:0">${packCats.map(c=>`<button type="button" data-pcat="${esc(c)}" class="${packCat===c?"on":""}">${esc(c)}</button>`).join("")}</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <div style="display:flex;gap:6px">
+     <button type="button" id="pkSelAll" style="padding:4px 10px;font-size:.78rem">☑ Select New</button>
+     <button type="button" id="pkSelNone" style="padding:4px 10px;font-size:.78rem">☐ Clear</button>
+    </div>
+    <button type="button" class="gold" id="pkCommit" ${selCount?"":"disabled"}>✅ Import Selected (${selCount})</button>
+   </div>
+   <div style="display:grid;gap:8px;max-height:46vh;overflow-y:auto;padding-right:4px">
+    ${visiblePack.map(r=>{
+     const pi=packState.indexOf(r);
+     return `<label class="imp-item ${r.dup?"dup":""}" style="cursor:pointer">
+      <input type="checkbox" data-pk-chk="${pi}" ${r.checked?"checked":""} ${r.dup?"disabled":""} style="margin-top:4px">
+      ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.66rem;color:#fff;text-align:center;padding:3px">${esc(r.t.slice(0,14))}</div>`}
+      <div style="flex:1;min-width:0">
+       <div><b>${esc(r.t)}</b> ${r.dup?`<span class="pill-tag pill-wait">Already in Catalog</span>`:`<span class="pill-tag pill-ok">${esc(r.cat)} ✓</span>`}</div>
+       <div class="note">${esc(r.a)} ${r.ae&&r.ae!==r.a?`(${esc(r.ae)})`:""} · ${r.y} · ${gn(r.g)}</div>
+       ${r.isbn?`<small class="note">ISBN: ${esc(r.isbn)} (auto-cover)</small>`:""}
+      </div>
+     </label>`;
+    }).join("")}
+   </div>
+  </div>
+  `:impTab==="search"?`
   <div class="form">
    <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <input id="impQ" value="${esc(qText)}" placeholder="${li===0?"የደራሲ ስም፣ የመጽሐፍ ርዕስ ወይም ISBN ይጻፉ...":"Type author name, book title, or ISBN..."}" style="flex:1;min-width:180px">
+    <input id="impQ" value="${esc(qText)}" placeholder="Type author, title, or keyword (e.g. Dinaw Mengestu, Ethiopia, Amharic)..." style="flex:1;min-width:180px">
     <button type="button" class="gold" id="impGo" ${busy?"disabled":""}>${busy?"⏳...":"🔍 Search"}</button>
    </div>
    <div style="display:flex;gap:5px;flex-wrap:wrap">
-    ${["Maaza Mengiste","Haddis Alemayehu","Adam Reta","Bewketu Seyoum","Dinaw Mengestu","Ethiopian History","Amharic"].map(p=>`<button type="button" data-imp-preset="${esc(p)}" style="padding:3px 9px;font-size:.75rem;background:var(--surface2)">${esc(p)}</button>`).join("")}
+    ${["Dinaw Mengestu","Maaza Mengiste","Bahru Zewde","Abraham Verghese","Ethiopian History","Amharic","Addis Ababa"].map(p=>`<button type="button" data-imp-preset="${esc(p)}" style="padding:3px 9px;font-size:.75rem;background:var(--surface2)">${esc(p)}</button>`).join("")}
    </div>
    <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem">
-    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impMustCov" ${mustCover?"checked":""}> 🖼️ ${li===0?"ሽፋን (Cover) ያለው ብቻ":"Must have real cover"}</label>
-    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impMustPub" ${mustPub?"checked":""}> ✅ ${li===0?"የታተመ መጽሐፍ ብቻ (ISBN/Publisher)":"Published books only"}</label>
-    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impSkipDup" ${skipDup?"checked":""}> 🚫 ${li===0?"ቀድሞ ያሉትን ዝለል":"Skip duplicates"}</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impMustCov" ${mustCover?"checked":""}> 🖼️ Only with cover</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impMustPub" ${mustPub?"checked":""}> ✅ Require ISBN/Publisher</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impSkipDup" ${skipDup?"checked":""}> 🚫 Skip duplicates</label>
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
     <select id="impDefG" style="flex:1;min-width:130px;padding:6px 10px;font-size:.82rem">${GK.map(k=>`<option value="${k}" ${k===defGenre?"selected":""}>Default Genre: ${gn(k)}</option>`).join("")}</select>
@@ -1662,12 +1862,12 @@ function openSafeBookImporter(){
     <button type="button" id="impSelAll" style="padding:4px 10px;font-size:.78rem">☑ Select All</button>
     <button type="button" id="impSelNone" style="padding:4px 10px;font-size:.78rem">☐ Clear</button>
    </div>
-   <button type="button" class="gold" id="impCommitBtn" ${selCount?"":"disabled"}>✅ ${li===0?`የተመረጡትን (${selCount}) አስገባ`:`Import Selected (${selCount})`}</button>
+   <button type="button" class="gold" id="impCommitBtn" ${selCount?"":"disabled"}>✅ Import Selected (${selCount})</button>
   </div>
-  <div style="display:grid;gap:8px;max-height:46vh;overflow-y:auto;padding-right:4px">
+  <div style="display:grid;gap:8px;max-height:44vh;overflow-y:auto;padding-right:4px">
    ${results.map((r,ri)=>`<label class="imp-item ${r.dup?"dup":""}" style="cursor:pointer">
     <input type="checkbox" data-imp-chk="${ri}" ${r.checked?"checked":""} ${r.dup?"disabled":""} style="margin-top:4px">
-    ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.7rem;color:#fff">No Cover</div>`}
+    ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.66rem;color:#fff">No Cover</div>`}
     <div style="flex:1;min-width:0">
      <div><b>${esc(r.t)}</b> ${r.dup?`<span class="pill-tag pill-wait">Already in Catalog</span>`:`<span class="pill-tag pill-ok">${esc(r.src)} ✓</span>`}</div>
      <div class="note">${esc(r.a)} · ${r.y||""} ${r.pages?`· ${r.pages}p`:""} ${r.pub?`· ${esc(r.pub)}`:""}</div>
@@ -1675,35 +1875,9 @@ function openSafeBookImporter(){
     </div>
    </label>`).join("")}
   </div>`:""}
-  `:impTab==="bulk"?`
-  <div class="form">
-   <p class="note" style="margin:0">${li===0?"Facebook ቀጥታ አውቶማቲክ ዳታ መውሰድ ስለማይፈቅድና የመጽሐፍ ያልሆኑ ፖስቶችን ስለሚቀላቅል፣ ከFacebook ወይም ከአሳታሚ ገጾች ያረጋገጥካቸውን የኢትዮጵያ መጻሕፍት እዚህ በአንድ ጊዜ አስገባ (በአንድ መስመር አንድ መጽሐፍ)፦":"For Ethiopian books from publishers or Facebook pages, paste verified books below (one per line) and preview before safely appending:"}</p>
-   <code style="font-size:.78rem;padding:6px 9px;border-radius:8px;background:var(--surface2);display:block">ርዕስ | ደራሲ | ዓ.ም. | ዘርፍ (fic/poe/his/phi/rom/fai/slf) | የሽፋን ሊንክ (አማራጭ)</code>
-   <textarea id="impBulkTxt" rows="6" placeholder="ፈሪሳ | ዓለማየሁ ገላጋይ | 2018 | fic | https://...&#10;ሌላ መጽሐፍ | ደራሲ ስም | 2019 | poe | https://...">${esc(bulkRaw)}</textarea>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <button type="button" class="primary" id="impParseBulk">🔍 ${li===0?"አጣራና አሳየኝ (Preview)":"Preview &amp; Check Duplicates"}</button>
-    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--ink)"><input type="checkbox" id="impMustCov2" ${mustCover?"checked":""}> 🖼️ ${li===0?"ሽፋን ያለውን ብቻ ምረጥ":"Auto-select only with cover"}</label>
-   </div>
-  </div>
-  ${bulkPreview.length?`
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-   <span class="note">${bulkPreview.length} rows parsed (${selCount} ready to import)</span>
-   <button type="button" class="gold" id="impCommitBulk" ${selCount?"":"disabled"}>✅ ${li===0?`የተረጋገጡትን (${selCount}) አስገባ`:`Import Selected (${selCount})`}</button>
-  </div>
-  <div style="display:grid;gap:8px;max-height:38vh;overflow-y:auto">
-   ${bulkPreview.map((r,ri)=>`<div class="imp-item ${r.dup?"dup":""}">
-    <input type="checkbox" data-bimp-chk="${ri}" ${r.checked?"checked":""} ${r.dup?"disabled":""} style="margin-top:4px">
-    ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.66rem;color:#fff;text-align:center">No Cover</div>`}
-    <div style="flex:1;min-width:0">
-     <div><b>${esc(r.t)}</b> ${r.dup?`<span class="pill-tag pill-wait">Duplicate (Skipped)</span>`:`<span class="pill-tag pill-ok">New ✓</span>`}</div>
-     <div class="note">${esc(r.a)} · ${r.y} · ${gn(r.g)}</div>
-     ${!r.img?`<a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.t+" "+r.a+" መጽሐፍ")}" style="font-size:.76rem;color:var(--gold);font-weight:700;text-decoration:none">🔍 Find cover on Google</a>`:""}
-    </div>
-   </div>`).join("")}
-  </div>`:""}
   `:`
   <div class="form">
-   <p class="note" style="margin:0">${li===0?"ከዚህ ቀደም ያስቀመጥከውን ወይም ከቡድን አባል የተላከልህን <code>adefrs-backup.json</code> ፋይል ምረጥ። የሌሉ መጻሕፍትን ብቻ በደህና ይጨምራል፤ አሁን ያሉትን በፍጹም አይነካም።":"Pick a previously exported <code>adefrs-backup.json</code> file. Only missing books &amp; covers will be merged—existing items stay untouched."}</p>
+   <p class="note" style="margin:0">Pick an exported <code>adefrs-backup.json</code> file. Only missing books &amp; covers will be appended—existing items stay untouched.</p>
    <input type="file" id="impJsonFile" accept=".json,application/json">
    ${jsonFileStatus?`<p class="note" style="margin:0;color:var(--green);font-weight:700">${esc(jsonFileStatus)}</p>`:""}
   </div>
@@ -1711,7 +1885,29 @@ function openSafeBookImporter(){
 
   $("#impCloseTop").onclick=()=>{setModalEditing(false);$("#bk").close()};
   $("#bkc").querySelectorAll("[data-imptab]").forEach(b=>b.onclick=()=>{impTab=b.dataset.imptab;drawImp()});
-  if(impTab==="search"){
+  if(impTab==="sites"){
+   $("#siteQ").oninput=e=>{
+    qText=e.target.value;const qt=qText.trim();
+    $("#siteLnkEbr").href="https://www.google.com/search?q="+encodeURIComponent("site:ethiobookreview.com "+(qt||"book"));
+    $("#siteLnkMar").href=qt?"https://www.google.com/search?q="+encodeURIComponent("site:marakibooks.com "+qt):"https://marakibooks.com/shop";
+    $("#siteLnkWak").href=qt?"https://www.google.com/search?q="+encodeURIComponent("site:wakabooks.com "+qt):"https://www.wakabooks.com/";
+    $("#siteLnkGr").href=qt?"https://www.goodreads.com/search?q="+encodeURIComponent(qt):"https://www.goodreads.com/shelf/show/ethiopia";
+    $("#siteLnkAmz").href="https://www.amazon.com/s?k="+encodeURIComponent(qt||"Ethiopian books")+"&i=stripbooks";
+   };
+   $("#impBulkTxt").oninput=e=>{bulkRaw=e.target.value};
+   $("#impDefG2").onchange=e=>{defGenre=e.target.value};
+   $("#impParseBulk").onclick=parseSmartLines;
+   if($("#impAutoCov"))$("#impAutoCov").onclick=autoFetchPreviewCovers;
+   $("#bkc").querySelectorAll("[data-bimp-chk]").forEach(cb=>cb.onchange=e=>{bulkPreview[+cb.dataset.bimpChk].checked=e.target.checked;drawImp()});
+   $("#bkc").querySelectorAll("[data-bimp-cov]").forEach(inp=>inp.onchange=e=>{bulkPreview[+inp.dataset.bimpCov].img=e.target.value.trim();drawImp()});
+   if($("#impCommitBulk"))$("#impCommitBulk").onclick=()=>safeAppendBooks(bulkPreview);
+  }else if(impTab==="pack"){
+   $("#bkc").querySelectorAll("[data-pcat]").forEach(b=>b.onclick=()=>{packCat=b.dataset.pcat;drawImp()});
+   $("#bkc").querySelectorAll("[data-pk-chk]").forEach(cb=>cb.onchange=e=>{packState[+cb.dataset.pkChk].checked=e.target.checked;drawImp()});
+   if($("#pkSelAll"))$("#pkSelAll").onclick=()=>{visiblePack.forEach(r=>{if(!r.dup)r.checked=true});drawImp()};
+   if($("#pkSelNone"))$("#pkSelNone").onclick=()=>{visiblePack.forEach(r=>{r.checked=false});drawImp()};
+   if($("#pkCommit"))$("#pkCommit").onclick=()=>safeAppendBooks(visiblePack);
+  }else if(impTab==="search"){
    $("#impQ").oninput=e=>{qText=e.target.value};
    $("#impQ").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();runVerifiedSearch(qText)}};
    $("#impGo").onclick=()=>runVerifiedSearch(qText);
@@ -1725,12 +1921,6 @@ function openSafeBookImporter(){
    if($("#impSelNone"))$("#impSelNone").onclick=()=>{results.forEach(r=>{r.checked=false});drawImp()};
    $("#bkc").querySelectorAll("[data-imp-chk]").forEach(cb=>cb.onchange=e=>{results[+cb.dataset.impChk].checked=e.target.checked;drawImp()});
    if($("#impCommitBtn"))$("#impCommitBtn").onclick=()=>safeAppendBooks(results);
-  }else if(impTab==="bulk"){
-   $("#impBulkTxt").oninput=e=>{bulkRaw=e.target.value};
-   $("#impMustCov2").onchange=e=>{mustCover=e.target.checked};
-   $("#impParseBulk").onclick=parseBulkLines;
-   $("#bkc").querySelectorAll("[data-bimp-chk]").forEach(cb=>cb.onchange=e=>{bulkPreview[+cb.dataset.bimpChk].checked=e.target.checked;drawImp()});
-   if($("#impCommitBulk"))$("#impCommitBulk").onclick=()=>safeAppendBooks(bulkPreview);
   }else if(impTab==="json"){
    $("#impJsonFile").onchange=e=>{
     const f=e.target.files[0];if(!f)return;
@@ -1740,7 +1930,7 @@ function openSafeBookImporter(){
       const parsed=JSON.parse(rd.result);
       const list=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.books)?parsed.books:[]);
       const toAdd=list.filter(x=>x&&(x.t||x.e)&&!isDupBook(x.t,x.e)).map(x=>({...x,checked:true}));
-      if(!toAdd.length){jsonFileStatus=li===0?"ሁሉም መጻሕፍት ቀድሞውኑ አሉ (0 አዲስ)።":"All books in that file already exist (0 new).";drawImp();return}
+      if(!toAdd.length){jsonFileStatus="All books in that file already exist (0 new).";drawImp();return}
       await safeAppendBooks(toAdd);
      }catch(err){jsonFileStatus="⚠️ Invalid JSON file: "+err.message;drawImp()}
     };
@@ -1751,7 +1941,6 @@ function openSafeBookImporter(){
  drawImp();
  if(!$("#bk").open)$("#bk").showModal();
 }
-
 function openAuthor(rawName,focusChat=false){
  setModalEditing(false);
  const canon=normAuthor(rawName);
