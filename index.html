@@ -426,6 +426,42 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .imp-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .imp-tabs button{padding:6px 12px;font-size:.82rem;background:var(--surface2)}
 .imp-tabs button.on{background:var(--hero);color:#fff;border-color:var(--hero);font-weight:700}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{width:100%;padding-right:44px}
+.pw-eye{position:absolute;right:6px;border:none;background:transparent;padding:5px 8px;font-size:.95rem;color:var(--muted);border-radius:8px}
+.pw-eye:hover{background:var(--surface2);color:var(--ink)}
+.remember-box{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.remember-box label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;font-weight:700;color:var(--ink);margin:0}
+.remember-box input[type="checkbox"]{width:18px;height:18px;accent-color:var(--gold);margin:0;flex:none;cursor:pointer}
+.remember-box small{color:var(--muted);font-size:.76rem;line-height:1.4;padding-left:26px}
+/* Admin Partition Tabs & Telegram-Style Permission Toggles */
+.adm-nav-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;display:grid;gap:10px}
+.adm-nav-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.adm-tabs button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:.82rem;font-weight:600;background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:999px;white-space:nowrap}
+.adm-tabs button:hover{border-color:var(--gold)}
+.adm-tabs button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:800}
+.adm-tabs .adm-cnt{background:rgba(20,27,45,.14);padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:800}
+:root[data-theme="dark"] .adm-tabs .adm-cnt{background:rgba(255,255,255,.14)}
+.adm-tabs button.on .adm-cnt{background:rgba(20,16,0,.18);color:var(--gold-ink)}
+.adm-jump-mob{display:none;width:100%;padding:8px 12px;font-size:.86rem;font-weight:700}
+@media (max-width:720px){
+  .adm-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .adm-tabs::-webkit-scrollbar{display:none}
+  .adm-tabs button{flex:0 0 auto}
+  .adm-jump-mob{display:block}
+}
+/* Telegram-style Toggle Switch */
+.tg-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);cursor:pointer}
+.tg-row.owner-row{background:linear-gradient(135deg,rgba(217,155,38,.18),rgba(217,155,38,.06));border-color:var(--gold)}
+.tg-row.dim{opacity:.55}
+.tg-sw{position:relative;width:44px;height:24px;flex:none;display:inline-block}
+.tg-sw input{opacity:0;width:0;height:0;position:absolute}
+.tg-sl{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:background .18s}
+.tg-sl:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .18s}
+.tg-sw input:checked+.tg-sl{background:var(--green)}
+.tg-sw input:checked+.tg-sl:before{transform:translateX(20px)}
+.tg-row.owner-row .tg-sw input:checked+.tg-sl{background:var(--gold)}
 #toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(16px);z-index:10000;background:var(--hero);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red);border-color:#FCA5A5}
@@ -523,7 +559,10 @@ nb:["መጽሐፍ ጨምር","Add a book","Kitaaba dabali","መጽሓፍ ወስ�
 ft:["Amharic title","English title","Author (Amharic)","Author (English)","Language","Genre","Year (ዓ.ም. — ለምሳሌ 2019)","Description (Amharic)","Description (English)","Cover picture (Ethio Book Review, Google, Facebook, TikTok, upload, or paste)"],
 note:["የኢትዮጵያ መጻሕፍትና ሥነ-ግጥም ማህበረሰብ — አደፍርስ።","Adefrs — Ethiopian books, poetry & reading community.","Adefrs — Hawaasa dubbisaa kitaabota Itoophiyaa.","ኣደፍርስ — ማሕበረሰብ መጻሕፍቲ ኢትዮጵያ።"],
 member:["የበጎ አድራጎት አባልነት","Charity Membership","Miseensummaa Arjoomaa","ኣባልነት ግብረ ሰናይ"],
-newb:["አዲስ","New","Haaraa","ሓድሽ"],pwn:["መለያዎ በአስተማማኝ ሁኔታ ይቀመጣል።","Accounts are stored securely in Supabase.","Akkaawuntiin kee nageenyaan olkaa'ama.","ኣካውንትኩም ብውሑስ ይዕቀብ።"]};
+newb:["አዲስ","New","Haaraa","ሓድሽ"],pwn:["መለያዎ በአስተማማኝ ሁኔታ ይቀመጣል።","Accounts are stored securely in Supabase.","Akkaawuntiin kee nageenyaan olkaa'ama.","ኣካውንትኩም ብውሑስ ይዕቀብ።"],
+remember:["አስታውሰኝ (ሁሌ እንደገባሁ ልቆይ)","Remember me (stay signed in)","Na yaadadhu (seenee turuuf)","ዘክረኒ (ኩሉ ግዜ ኣትየ ክጸንሕ)"],
+remnote:["በዚህ ስልክ/ኮምፒውተር ላይ ሳይወጡ እንዲቆዩ እና ኢሜይልዎ እንዲታወስ (ብራውዘርዎ የይለፍ ቃልዎን በደህና እንዲያስቀምጥ ያግዛል)። የጋራ ኮምፒውተር ከሆነ ምልክቱን ያንሱ።","Stay signed in on this device, remember your email, and let your browser securely save your password. Uncheck on shared devices.","Meeshaa kana irratti seentee turuuf mallattoo kaa'i.","ኣብዚ መሳርሒ ብዘይ ምውጻእ ንምጽናሕ ምልክት ግበሩ።"],
+clrsaved:["የተቀመጠውን አጥፋ","Clear saved","Kan olkaa'ame haqi","ዝተዓቀበ ኣጥፍእ"]};
 
 // Genres [am,en,om,ti]
 const GN={fic:["ልብ ወለድ","Fiction","Seenaa uumamaa","ልብ ወለድ"],his:["ታሪክ","History","Seenaa","ታሪኽ"],poe:["ግጥም","Poetry","Walaloo","ግጥሚ"],pol:["ፖለቲካ","Politics","Siyaasa","ፖለቲካ"],
@@ -807,7 +846,33 @@ let EVENTS=[
  {id:3,type:"signing",t:"የደራሲያን የፊርማ ሥነ-ሥርዓት እና ውይይት",e:"Authors Book Signing & Reader Meetup",d:"ታኅሣሥ 26, 2019 ዓ.ም. · 9:00 ከሰዓት",loc:"Jafer Books, Bole, Addis Ababa",org:"Jafer Books & Adefrs",likes:27,img:"",fit:"wide"}
 ];
 
-try{if(!window.supabase)user=JSON.parse(localStorage.getItem("adafrus_user")||"null");const s=localStorage.getItem("adafrus_lang");if(s&&LC.includes(s))li=LC.indexOf(s)}catch(e){}
+let rememberMe=true;
+try{rememberMe=localStorage.getItem("adafrus_remember")!=="0"}catch(e){}
+function getSavedAuthEmail(){try{return localStorage.getItem("adafrus_saved_email")||""}catch(e){return ""}}
+function getSavedAuthProv(){try{return localStorage.getItem("adafrus_saved_prov")||""}catch(e){return ""}}
+function persistRememberChoice(flag,emailVal,provVal){
+ rememberMe=!!flag;
+ try{
+  localStorage.setItem("adafrus_remember",rememberMe?"1":"0");
+  if(rememberMe){
+   if(emailVal)localStorage.setItem("adafrus_saved_email",emailVal);
+   if(provVal)localStorage.setItem("adafrus_saved_prov",provVal);
+  }else{
+   localStorage.removeItem("adafrus_saved_email");
+   localStorage.removeItem("adafrus_saved_prov");
+   localStorage.removeItem("adafrus_user");
+  }
+ }catch(e){}
+}
+try{
+ const savedU=JSON.parse(localStorage.getItem("adafrus_user")||sessionStorage.getItem("adafrus_user")||"null");
+ if(!window.supabase){user=savedU}
+ else if(savedU&&rememberMe){
+  const hasTok=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"));
+  if(hasTok){user=savedU;ME={id:savedU.id,name:savedU.name}}
+ }
+ const s=localStorage.getItem("adafrus_lang");if(s&&LC.includes(s))li=LC.indexOf(s);
+}catch(e){}
 
 const $=s=>document.querySelector(s),esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const stars=n=>{const f=Math.min(10,Math.max(0,Math.round(n||0)));return '<span class="stars">'+"★".repeat(f)+"<i>"+"★".repeat(10-f)+"</i></span>"};
@@ -1133,7 +1198,7 @@ function render(){
   if(tab==="books"){
    let list=books.filter(b=>(!lang||b.l===lang)&&(!gen||b.g===gen)&&(b.t+b.e+b.a+b.ae+normAuthor(b.a)).toLowerCase().includes(term.toLowerCase()));
    list.sort(sort==="top"?(a,b)=>((b.r&&b.r[1]>0?1:0)-(a.r&&a.r[1]>0?1:0))||((b.r&&b.r[0])||0)-((a.r&&a.r[0])||0)||((b.r&&b.r[1])||0)-((a.r&&a.r[1])||0)||((b.y||0)-(a.y||0)):sort==="new"?(a,b)=>(b.y||0)-(a.y||0):(a,b)=>bt(a).localeCompare(bt(b),LC[li]));
-   v.innerHTML=`<div class="tools"><input id="q" type="search" placeholder="${tr("search")}" value="${esc(term)}" aria-label="${tr("search")}"><select id="so"><option value="top" ${sort=="top"?"selected":""}>${tr("top")}</option><option value="new" ${sort=="new"?"selected":""}>${tr("newest")}</option><option value="az" ${sort=="az"?"selected":""}>${tr("az")}</option></select>${isAdmin?`<button class="gold" id="add">${tr("add")}</button>`:""}<button id="sur">${tr("surprise")}</button></div>
+   v.innerHTML=`<div class="tools"><input id="q" type="search" placeholder="${tr("search")}" value="${esc(term)}" aria-label="${tr("search")}"><select id="so"><option value="top" ${sort=="top"?"selected":""}>${tr("top")}</option><option value="new" ${sort=="new"?"selected":""}>${tr("newest")}</option><option value="az" ${sort=="az"?"selected":""}>${tr("az")}</option></select>${hasPerm("booksEdit")?`<button class="gold" id="add">${tr("add")}</button>`:""}<button id="sur">${tr("surprise")}</button></div>
    <div class="chips"><button data-l="" class="${!lang?"on":""}">${tr("alll")}</button>${LK.map(k=>`<button data-l="${k}" class="${lang===k?"on":""}">${LN[k]}</button>`).join("")}</div>
    <div class="chips"><button data-g="" class="${!gen?"on":""}">${tr("allg")}</button>${GK.map(k=>`<button data-g="${k}" class="${gen===k?"on":""}">${gn(k)}</button>`).join("")}</div>
    ${adBanner()}
@@ -1150,7 +1215,7 @@ function render(){
    const au=authorStats();
    v.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
     <h2 class="sec" style="margin:0;flex:1">${tr("tauth")} (${au.length})</h2>
-    ${canEditContent()?`<button class="gold" id="tabAddAuthBtn">+ Add Author</button>`:""}
+    ${hasPerm("authorsManage")?`<button class="gold" id="tabAddAuthBtn">+ Add Author</button>`:""}
    </div>
    <div class="authors" style="margin-top:14px">${au.map(x=>{
     const isVer=isAuthorVerified(x.a),isLive=!!getAuthorOwnerUid(x.a);
@@ -1163,7 +1228,7 @@ function render(){
     <div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap">
      <button data-a="${esc(x.a)}" class="gold" style="padding:5px 12px;font-size:.82rem">👤 Profile</button>
      ${isLive?`<button data-c="${esc(x.a)}" style="padding:5px 12px;font-size:.82rem">💬 Chat</button>`:""}
-     ${canEditContent()?`<button data-abk="${esc(x.a)}" data-abke="${esc(x.ae)}" style="padding:5px 9px;font-size:.8rem" title="Add book to this author">+ 📖</button><button data-adel="${esc(x.a)}" data-adele="${esc(x.ae)}" style="padding:5px 9px;font-size:.8rem;color:var(--red);border-color:var(--red)" title="Delete or merge author">🗑️</button>`:""}
+     ${hasPerm("booksEdit")?`<button data-abk="${esc(x.a)}" data-abke="${esc(x.ae)}" style="padding:5px 9px;font-size:.8rem" title="Add book to this author">+ 📖</button>`:""}${hasPerm("authorsDelete")?`<button data-adel="${esc(x.a)}" data-adele="${esc(x.ae)}" style="padding:5px 9px;font-size:.8rem;color:var(--red);border-color:var(--red)" title="Delete or merge author">🗑️</button>`:""}
     </div>
    </div>`}).join("")}</div>`;
    if($("#tabAddAuthBtn"))$("#tabAddAuthBtn").onclick=()=>openAddAuthorModal();
@@ -1196,7 +1261,7 @@ function bindCards(root){
  root.querySelectorAll("[data-id]").forEach(c=>c.onclick=e=>{
   if(e.target.closest("[data-wl]"))return;
   const emp=e.target.closest("[data-empty-id]");
-  if(canEditContent()&&emp&&emp.dataset.emptyId){editBook(+emp.dataset.emptyId);return}
+  if(hasPerm("booksEdit")&&canUploadMedia()&&emp&&emp.dataset.emptyId){editBook(+emp.dataset.emptyId);return}
   openBook(+c.dataset.id);
  });
  root.querySelectorAll("[data-wl]").forEach(b=>b.onclick=e=>{
@@ -1205,18 +1270,31 @@ function bindCards(root){
  });
 }
 
-function openLogin(m){if(DB&&user)return openProfile();mode=m;drawLogin();$("#login").showModal()}
-let authProv="Email";
+let authProv=getSavedAuthProv()||"Email";
+let loginDraftEmail="",loginDraftName="",showPwText=false;
+function openLogin(m){
+ if(DB&&user)return openProfile();
+ mode=m;
+ showPwText=false;
+ const sp=getSavedAuthProv();if(sp)authProv=sp;
+ loginDraftEmail=rememberMe?getSavedAuthEmail():"";
+ drawLogin();
+ $("#login").showModal();
+}
 const OAUTH_MAP={"Google / Gmail":"google","Facebook":"facebook"};
 async function startOAuth(provName){
  const sbProv=OAUTH_MAP[provName];
  if(!sbProv)return;
  if(!SB){$("#lerr").textContent="Supabase connection not active.";return}
+ const remEl=$("#remMe");
+ persistRememberChoice(remEl?remEl.checked:rememberMe,"",provName);
  const redir=window.location.origin+window.location.pathname;
  const r=await SB.auth.signInWithOAuth({provider:sbProv,options:{redirectTo:redir}});
  if(r&&r.error){$("#lerr").textContent=r.error.message;}
 }
-function drawLogin(){const up=mode==="up";
+function drawLogin(){
+ const up=mode==="up";
+ const hasSavedEmail=!!getSavedAuthEmail();
  $("#lgc").innerHTML=`<h2>${up?tr("signup"):tr("login")}</h2>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
   <button type="button" data-prov="Google / Gmail" style="padding:6px 12px;font-size:.82rem;background:${authProv==="Google / Gmail"?"var(--hero)":"var(--surface2)"};color:${authProv==="Google / Gmail"?"#fff":"var(--ink)"}">🌐 Gmail / Google</button>
@@ -1228,29 +1306,73 @@ function drawLogin(){const up=mode==="up";
   <div class="note" style="margin:0">በቀጥታ በ <b>${esc(authProv)}</b> ይግቡ (Supabase OAuth)።</div>
   <button type="button" class="gold" id="oauthDirectBtn">🚀 Continue with ${esc(authProv)}</button>
  </div>`:""}
- ${up?`<input id="nm" placeholder="${tr("name")}" autocomplete="name">`:""}
- <input id="em" type="${authProv==="Telegram"?"text":"email"}" placeholder="${authProv==="Telegram"?"Telegram username (e.g. @username) or email":authProv==="Facebook"?"Facebook email or profile name":"Gmail / Email address"}" autocomplete="email">
- <input id="pw" type="password" placeholder="${tr("pw")}" autocomplete="${up?"new-password":"current-password"}">
- ${up?`<select id="role"><option value="reader">${tr("reader")}</option><option value="author">${tr("author")}</option></select>`:""}
- <p class="err" id="lerr"></p><p class="note">${tr("pwn")} · ${esc(authProv)}</p>
- <button class="primary" id="go">${up?tr("signup"):tr("login")} (${esc(authProv)})</button>
- <button id="sw">${up?tr("haveacc"):tr("noacc")}</button><button id="lc">${tr("cancel")}</button>`;
- $("#lgc").querySelectorAll("[data-prov]").forEach(b=>b.onclick=()=>{authProv=b.dataset.prov;drawLogin()});
+ <form id="authForm" class="form" autocomplete="on" novalidate>
+  ${up?`<input id="nm" name="name" value="${esc(loginDraftName)}" placeholder="${tr("name")}" autocomplete="name">`:""}
+  <input id="em" name="username" type="${authProv==="Telegram"?"text":"email"}" value="${esc(loginDraftEmail)}" placeholder="${authProv==="Telegram"?"Telegram username (e.g. @username) or email":authProv==="Facebook"?"Facebook email or profile name":"Gmail / Email address"}" autocomplete="username">
+  <div class="pw-wrap">
+   <input id="pw" name="password" type="${showPwText?"text":"password"}" placeholder="${tr("pw")}" autocomplete="${up?"new-password":"current-password"}">
+   <button type="button" class="pw-eye" id="togglePwBtn" aria-label="Toggle password visibility">${showPwText?"🙈":"👁️"}</button>
+  </div>
+  ${up?`<select id="role"><option value="reader">${tr("reader")}</option><option value="author">${tr("author")}</option></select>`:""}
+  <div class="remember-box">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <label for="remMe"><input type="checkbox" id="remMe" ${rememberMe?"checked":""}> <span>${tr("remember")}</span></label>
+    ${hasSavedEmail?`<button type="button" id="clrSavedEmBtn" style="padding:2px 9px;font-size:.73rem;border-color:var(--line)">✕ ${tr("clrsaved")}</button>`:""}
+   </div>
+   <small>${tr("remnote")}</small>
+  </div>
+  <p class="err" id="lerr"></p><p class="note" style="margin:0">${tr("pwn")} · ${esc(authProv)}</p>
+  <button type="submit" class="primary" id="go">${up?tr("signup"):tr("login")} (${esc(authProv)})</button>
+  <button type="button" id="sw">${up?tr("haveacc"):tr("noacc")}</button>
+  <button type="button" id="lc">${tr("cancel")}</button>
+ </form>`;
+
+ const syncDraft=()=>{
+  if($("#em"))loginDraftEmail=$("#em").value;
+  if($("#nm"))loginDraftName=$("#nm").value;
+  if($("#remMe"))rememberMe=$("#remMe").checked;
+ };
+ $("#lgc").querySelectorAll("[data-prov]").forEach(b=>b.onclick=()=>{syncDraft();authProv=b.dataset.prov;drawLogin()});
  if($("#oauthDirectBtn"))$("#oauthDirectBtn").onclick=()=>startOAuth(authProv);
- $("#lc").onclick=()=>$("#login").close();$("#sw").onclick=()=>{mode=up?"in":"up";drawLogin()};
- $("#go").onclick=()=>{
+ $("#lc").onclick=()=>$("#login").close();
+ $("#sw").onclick=()=>{syncDraft();mode=up?"in":"up";drawLogin()};
+ $("#remMe").onchange=e=>{rememberMe=e.target.checked;try{localStorage.setItem("adafrus_remember",rememberMe?"1":"0")}catch(_){}};
+ $("#togglePwBtn").onclick=()=>{
+  const curPw=$("#pw")?$("#pw").value:"";
+  syncDraft();showPwText=!showPwText;drawLogin();
+  if($("#pw")){$("#pw").value=curPw;$("#pw").focus()}
+ };
+ if($("#clrSavedEmBtn"))$("#clrSavedEmBtn").onclick=()=>{
+  loginDraftEmail="";
+  try{localStorage.removeItem("adafrus_saved_email");localStorage.removeItem("adafrus_saved_prov")}catch(_){}
+  drawLogin();
+ };
+ $("#authForm").onsubmit=async e=>{
+  e.preventDefault();
+  syncDraft();
   const rawEm=$("#em").value.trim();
   const em=rawEm.toLowerCase();
-  const pw=$("#pw").value,er=m=>$("#lerr").textContent=tr(m);
+  const pw=$("#pw").value,er=m=>{$("#lerr").textContent=tr(m)};
   const isTg=authProv==="Telegram"&&rawEm.replace(/^@/,"").length>=2;
   if(!isTg&&!/^\S+@\S+\.\S+$/.test(em))return er("e1");
   const normLoginEmail=isTg?rawEm.replace(/^@/,"").toLowerCase()+"@tg.adefris.local":em;
-  if(SB){if(pw.length<6)return er("e2");const n=up?$("#nm").value.trim():"";if(up&&!n)return er("e3");return sbAuth(up,normLoginEmail,pw,n,up?$("#role").value:"")}
-  if(up){const n=$("#nm").value.trim();if(!n)return er("e3");if(pw.length<6)return er("e2");accts[normLoginEmail]={pw,name:n,role:$("#role").value};user={name:n,email:rawEm,role:accts[normLoginEmail].role,provider:authProv}}
-  else{if(pw.length<6)return er("e2");const a=accts[normLoginEmail];if(!a||a.pw!==pw)return er("e4");user={name:a.name,email:rawEm,role:a.role,provider:authProv}}
+  if(pw.length<6)return er("e2");
+  const n=up?$("#nm").value.trim():"";
+  if(up&&!n)return er("e3");
+  persistRememberChoice($("#remMe").checked,rawEm,authProv);
+  if(SB){
+   const goBtn=$("#go");
+   if(goBtn){goBtn.disabled=true;goBtn.textContent="⏳ ..."}
+   try{await sbAuth(up,normLoginEmail,pw,n,up?$("#role").value:"")}
+   finally{if($("#go")){$("#go").disabled=false;$("#go").textContent=`${up?tr("signup"):tr("login")} (${authProv})`}}
+   return;
+  }
+  if(up){accts[normLoginEmail]={pw,name:n,role:$("#role").value};user={name:n,email:rawEm,role:accts[normLoginEmail].role,provider:authProv}}
+  else{const a=accts[normLoginEmail];if(!a||a.pw!==pw)return er("e4");user={name:a.name,email:rawEm,role:a.role,provider:authProv}}
   user.id=ME?ME.id:"local";
   isStaff=!!(TEAM.some(m=>{const t=String(m.email||"").trim().toLowerCase().replace(/^@/,"");return t&&(t===em||t===rawEm.toLowerCase().replace(/^@/,"")||t===String(user.name||"").toLowerCase())}));
-  try{localStorage.setItem("adafrus_user",JSON.stringify(user))}catch(e){}saveMe();$("#login").close();render();
+  try{(rememberMe?localStorage:sessionStorage).setItem("adafrus_user",JSON.stringify(user))}catch(_){}
+  saveMe();$("#login").close();render();
  };
 }
 
@@ -1275,15 +1397,15 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
   ${ST.map(stItem=>`<label style="display:inline-flex;align-items:center;gap:4px;font-size:.8rem;color:var(--ink)"><input type="checkbox" name="f_stores" value="${stItem.id}" ${(b.storeIds||[]).includes(stItem.id)?"checked":""}> ${esc(nm(stItem.n,stItem.e))}</label>`).join("")}
  </div>
  <label>${L[7]}</label><textarea id="f8" rows="2">${esc(b.s)}</textarea><label>${L[8]}</label><textarea id="f9" rows="2">${esc(b.se)}</textarea>
- ${isAdmin?`<label><input type="checkbox" id="frare" ${b.rare?"checked":""}> 👑 Rare / Premium Book (Requires Premium Subscription)</label>`:""}
+ ${isCoOwner()?`<label><input type="checkbox" id="frare" ${b.rare?"checked":""}> 👑 Rare / Premium Book (Requires Premium Subscription)</label>`:""}
  <label>${L[9]}</label>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
   <a id="sgImg" target="_blank" rel="noopener" style="text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);background:var(--surface2)">🔍 Google Images</a>
   <a id="sFb" target="_blank" rel="noopener" style="text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);background:var(--surface2)">📘 Facebook</a>
   <a id="sTt" target="_blank" rel="noopener" style="text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);background:var(--surface2)">🎵 TikTok</a>
  </div>
- <input id="fi" type="file" accept="image/*">
- <input id="furl" type="url" placeholder="Paste image link OR press Ctrl+V to paste copied cover" value="${esc(b.img&&b.img.startsWith("http")?b.img:"")}">
+ ${canUploadMedia()?`<input id="fi" type="file" accept="image/*">
+ <input id="furl" type="url" placeholder="Paste image link OR press Ctrl+V to paste copied cover" value="${esc(b.img&&b.img.startsWith("http")?b.img:"")}">`:`<input id="fi" type="file" accept="image/*" style="display:none"><input id="furl" type="hidden" value="${esc(b.img&&b.img.startsWith("http")?b.img:"")}"><span class="pill-tag pill-no">🚫 ${li===0?"ፎቶ መጫን አልተፈቀደልዎትም":"Photo upload disabled by admin"}</span>`}
  <img id="pv" alt="" src="${esc(curSrc)}" style="max-height:160px;border-radius:8px;display:${curSrc?"block":"none"}"></div>
  ${subMode?`<div class="panel" style="background:var(--surface2);padding:12px;border-color:var(--gold)">
   <b>📋 ${li===0?"የደራሲ መጽሐፍ ማረጋገጫ":"Author Book Confirmation"}</b>
@@ -1359,7 +1481,7 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
   const selStores=[...$("#bkc").querySelectorAll('input[name="f_stores"]:checked')].map(el=>+el.value);
   const pgVal=+$("#f_pages").value||0;
   const pubVal=$("#f_pub").value.trim();
-  Object.assign(b,{t:t||"",e:e||"",a:canonA,ae:$("#f4").value.trim()||canonA,l:$("#f5").value,g:$("#f6").value,y:+$("#f7").value||currentEthYear(),pages:pgVal,pub:pubVal,storeIds:selStores,s:$("#f8").value.trim(),se:$("#f9").value.trim(),img:finalImg,rare:isAdmin&&$("#frare")?($("#frare").checked?1:0):(b.rare||0)});
+  Object.assign(b,{t:t||"",e:e||"",a:canonA,ae:$("#f4").value.trim()||canonA,l:$("#f5").value,g:$("#f6").value,y:+$("#f7").value||currentEthYear(),pages:pgVal,pub:pubVal,storeIds:selStores,s:$("#f8").value.trim(),se:$("#f9").value.trim(),img:finalImg,rare:isCoOwner()&&$("#frare")?($("#frare").checked?1:0):(b.rare||0)});
   if(subMode&&nb){pendingNewDropMode=false;setModalEditing(false);submit(b);return}
   if(nb){b.id=nid++;books.unshift(b);revs[b.id]=[];notes.unshift({k:"nnew",id:b.id,u:1})}
   if(finalImg){
@@ -1962,14 +2084,14 @@ function openAuthor(rawName,focusChat=false){
    ${meta.bio?`<p style="margin:8px auto 0;max-width:48ch;font-size:.9rem;color:#F2F3F7">${esc(meta.bio)}</p>`:""}
    <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px">
     <button id="shAuthBtn" style="padding:4px 13px;font-size:.82rem;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">🔗 ${tr("share")}</button>
-    ${canManage?`<button id="addBkAuthBtn" class="gold" style="padding:4px 13px;font-size:.82rem">➕ ${tr("nb")}</button><button id="edAuthBtn" style="padding:4px 13px;font-size:.82rem;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)">⚙️ Edit Author</button><button id="delAuthBtn" style="padding:4px 13px;font-size:.82rem;background:rgba(184,59,59,.88);color:#fff;border-color:#E06060">🗑️ Delete / Merge</button>`:""}
+    ${hasPerm("booksEdit")?`<button id="addBkAuthBtn" class="gold" style="padding:4px 13px;font-size:.82rem">➕ ${tr("nb")}</button>`:""}${hasPerm("authorsManage")?`<button id="edAuthBtn" style="padding:4px 13px;font-size:.82rem;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)">⚙️ Edit Author</button>`:""}${hasPerm("authorsDelete")?`<button id="delAuthBtn" style="padding:4px 13px;font-size:.82rem;background:rgba(184,59,59,.88);color:#fff;border-color:#E06060">🗑️ Delete / Merge</button>`:""}
     ${(!canManage&&isOwner)?`<button id="ownerAddBkBtn" class="gold" style="padding:4px 13px;font-size:.82rem">➕ ${li===0?"መጽሐፌን ጨምር":"Add My Book"}</button>`:""}
    </div>
   </div>
 
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
    <h3>${tr("books")} (${aBooks.length})</h3>
-   ${canManage?`<button id="addBkAuthBtn2" class="gold" style="padding:4px 12px;font-size:.8rem">➕ ${tr("nb")}</button>`:isOwner?`<button id="ownerAddBkBtn2" class="gold" style="padding:4px 12px;font-size:.8rem">➕ ${li===0?"መጽሐፌን ጨምር":"Add My Book"}</button>`:""}
+   ${hasPerm("booksEdit")?`<button id="addBkAuthBtn2" class="gold" style="padding:4px 12px;font-size:.8rem">➕ ${tr("nb")}</button>`:isOwner?`<button id="ownerAddBkBtn2" class="gold" style="padding:4px 12px;font-size:.8rem">➕ ${li===0?"መጽሐፌን ጨምር":"Add My Book"}</button>`:""}
   </div>
   <div class="row">${aBooks.map(b=>bcard(b)).join("")||`<p class="note">${li===0?"ገና የተመዘገበ መጽሐፍ የለም።":"No books listed yet."}</p>`}</div>
 
@@ -2377,14 +2499,14 @@ function openBook(id){
  const locked=b.rare&&!isPremium&&!isAdmin;
  const availStores=(b.storeIds||[]).map(sid=>ST.find(x=>x.id===sid)).filter(Boolean);
  const draw=()=>{
-  $("#bkc").innerHTML=`<div class="top">${cover(b)}<div><h2>${esc(bt(b))}</h2><p class="note"><button id="openAuthFromBk" style="border:none;padding:0;font-weight:700;color:var(--gold)">${esc(ba(b))}${isAuthorVerified(canonA)?'<span class="vbadge" title="Verified Author">✓</span>':""}</button><br>${LN[b.l]} · ${gn(b.g)} · ${b.y}${b.pages?` · 📄 ${b.pages} pages`:""}${b.pub?` · 🏢 ${esc(b.pub)}`:""}</p><div>${stars(b.r[0])} <b>${avg(b)}</b> <small>(${b.r[1]})</small></div>${canEditContent()?`<button id="ed" style="margin-top:8px;padding:4px 12px">${tr("edit")}</button>`:""}${isAdmin?`<button id="delBkDirect" style="margin-top:8px;margin-left:6px;padding:4px 12px;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}<button id="sh" style="margin-top:8px;margin-left:6px;padding:4px 12px">🔗 ${tr("share")}</button></div></div>
+  $("#bkc").innerHTML=`<div class="top">${cover(b)}<div><h2>${esc(bt(b))}</h2><p class="note"><button id="openAuthFromBk" style="border:none;padding:0;font-weight:700;color:var(--gold)">${esc(ba(b))}${isAuthorVerified(canonA)?'<span class="vbadge" title="Verified Author">✓</span>':""}</button><br>${LN[b.l]} · ${gn(b.g)} · ${b.y}${b.pages?` · 📄 ${b.pages} pages`:""}${b.pub?` · 🏢 ${esc(b.pub)}`:""}</p><div>${stars(b.r[0])} <b>${avg(b)}</b> <small>(${b.r[1]})</small></div>${hasPerm("booksEdit")?`<button id="ed" style="margin-top:8px;padding:4px 12px">${tr("edit")}</button>`:""}${hasPerm("booksDelete")?`<button id="delBkDirect" style="margin-top:8px;margin-left:6px;padding:4px 12px;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}<button id="sh" style="margin-top:8px;margin-left:6px;padding:4px 12px">🔗 ${tr("share")}</button></div></div>
   ${availStores.length?`<div class="panel" style="padding:10px 12px;background:var(--surface2)"><b>📍 Where to Buy</b><div style="display:flex;gap:6px;flex-wrap:wrap">${availStores.map(stItem=>`<a href="https://www.google.com/maps/search/?api=1&query=${stItem.la},${stItem.lo}" target="_blank" rel="noopener" style="text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--ink);font-weight:600">📍 ${esc(nm(stItem.n,stItem.e))} (${esc(nm(stItem.a,stItem.ae))})</a>`).join("")}</div></div>`:""}
   ${locked?`<div class="panel" style="border-color:var(--gold);background:var(--surface2)"><b>👑 Rare & Archival Edition</b><p class="note" style="margin:0">This rare Ethiopian literary work is available exclusively to Adefrs Premium members.</p><div><button class="gold" id="goPrem">⭐ ${tr("join")}</button></div></div>`:`<p>${esc(bs(b))}</p>`}
   <div><b>${tr("addl")}</b><div class="chips">${["s0","s1","s2"].map(x=>`<button data-s="${x}" class="${mine[id]===x?"on":""}">${tr(x)}</button>`).join("")}</div></div>
   <div><b>${tr("rate")} (${li===0?"ከ10":"out of 10"})</b><div class="rate">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-n="${n}" class="${n<=pick?"on":""}" aria-label="${n}/10" title="${n}/10">★</button>`).join("")}<span class="rate-val">${pick?`${pick}/10 · ${rateLabel10(pick)}`:(li===0?"ከ10 ይምረጡ":"Pick /10")}</span></div>
   <textarea id="rt" rows="4" placeholder="${tr("ph")} (${li===0?"ለአዲስ አንቀጽ ሁለት ጊዜ Enter ይጫኑ":"Press Enter twice for a gap between passages"})" style="width:100%">${esc(draftText)}</textarea>
   <div class="composer-tools" style="margin-top:8px">
-   <label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Add Photo"}<input type="file" id="rvImgFile" accept="image/*" style="display:none"></label>
+   ${canUploadMedia()?`<label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Add Photo"}<input type="file" id="rvImgFile" accept="image/*" style="display:none"></label>`:""}
    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvShareFeed" ${draftShareFeed?"checked":""}> 📣 ${li===0?"ማህበረሰብ (Feed) ላይም አጋራ":"Also share to Feed"}</label>
   </div>
   ${draftImg?`<div class="photo-prev-wrap ${draftFit==="wide"?"fit-wide":draftFit==="square"?"fit-square":""}" style="margin-top:8px">
@@ -2406,7 +2528,7 @@ function openBook(id){
   </div></div>
   <h3>${tr("revs")} (${rv.length})</h3>${rv.map((r,i)=>{
    const canOwn=!!(user&&((r.uid&&r.uid===user.id)||r.u===user.name));
-   return `<div class="rev"><span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${stars(r.n)} <b style="font-size:.82rem;color:var(--ink)">${r.n}/10</b></span> <button data-chat-u="${esc(r.uid||"")}" data-chat-n="${esc(r.u)}" style="border:none;padding:0 6px;font-weight:700;color:var(--gold);font-size:.85rem">👤 ${esc(r.u)} 💬</button>${formatPassagesHtml(r.x)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="${i}">👍 ${tr("help")} (${r.h})</button>${(canOwn||isAdmin)?`<button data-ed-rev="${i}">✏️ ${tr("edit")}</button><button data-del-rev="${i}" style="color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}</div></div>`;
+   return `<div class="rev"><span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${stars(r.n)} <b style="font-size:.82rem;color:var(--ink)">${r.n}/10</b></span> <button data-chat-u="${esc(r.uid||"")}" data-chat-n="${esc(r.u)}" style="border:none;padding:0 6px;font-weight:700;color:var(--gold);font-size:.85rem">👤 ${esc(r.u)} 💬</button>${formatPassagesHtml(r.x)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="${i}">👍 ${tr("help")} (${r.h})</button>${(canOwn||hasPerm("moderateCommunity"))?`<button data-ed-rev="${i}">✏️ ${tr("edit")}</button><button data-del-rev="${i}" style="color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}</div></div>`;
   }).join("")||`<p>${tr("none")}</p>`}
   <button id="cl">${tr("close")}</button>`;
   $("#cl").onclick=()=>$("#bk").close();
@@ -2497,7 +2619,63 @@ function openNotes(){notes.forEach(n=>n.u=0);saveMe();render();
 $("#bell").onclick=openNotes;
 
 let DB=null,USER=null,ME=null,ASSETS=null,isAdmin=false,isStaff=false,TEAM=[],SET={},adminFilter="",reqSent=false,evFilter="";
-const canEditContent=()=>!!(isAdmin||isStaff||(user&&(user.role==="staff"||user.role==="editor")));
+let adminSubTab="books";
+try{adminSubTab=localStorage.getItem("adafrus_admin_tab")||"books"}catch(e){}
+const TEAM_PERMS=[
+ {k:"booksEdit",ic:"📚",am:"መጻሕፍት መጨመርና ማስተካከል",en:"Add & Edit Books",def:true},
+ {k:"booksDelete",ic:"🗑️",am:"መጻሕፍት መሰረዝ",en:"Delete Books",def:false},
+ {k:"postMedia",ic:"🖼️",am:"ፎቶና ሽፋን መጫን / መለጠፍ",en:"Post / Upload Photos & Covers",def:true},
+ {k:"authorsManage",ic:"👤",am:"ደራሲያን ማስተዳደርና ማረጋገጥ",en:"Manage & Verify Authors",def:true},
+ {k:"authorsDelete",ic:"✂️",am:"ደራሲያን መሰረዝ / ማዋሃድ",en:"Delete / Merge Authors",def:false},
+ {k:"eventsManage",ic:"📅",am:"ዝግጅቶች መጨመርና ማስተካከል",en:"Add & Edit Events",def:true},
+ {k:"eventsDelete",ic:"❌",am:"ዝግጅቶች መሰረዝ",en:"Delete Events",def:false},
+ {k:"shelvesManage",ic:"🏆",am:"ምርጥ 10 / New Drops / Start Here",en:"Edit Top 10, New Drops & Start Here",def:false},
+ {k:"criticsStores",ic:"🎙️",am:"ሃያሲያንና መጻሕፍት ቤቶች",en:"Manage Critics & Bookstores",def:false},
+ {k:"moderateCommunity",ic:"💬",am:"ፖስቶችንና ግምገማዎችን ማስተካከል / መሰረዝ",en:"Edit / Delete Feed Posts & Reviews",def:false},
+ {k:"membersManage",ic:"📣",am:"የአባላት ዝርዝር (Members Directory)",en:"Members Directory & Assign Authors",def:false},
+ {k:"adsSettings",ic:"⚙️",am:"ማስታወቂያና የድር ጣቢያ ቅንብር",en:"Ads, Colors & Site Settings",def:false},
+ {k:"manageTeam",ic:"👥",am:"የቡድን አባላትን መጨመርና ፈቃድ መስጠት",en:"Manage Team & Permissions",def:false}
+];
+function defaultTeamPerms(allOn=false){
+ const o={};
+ TEAM_PERMS.forEach(p=>{o[p.k]=allOn?true:!!p.def});
+ return o;
+}
+function getMyTeamEntry(){
+ if(!user||!Array.isArray(TEAM)||!TEAM.length)return null;
+ const uEm=String(user.email||"").trim().toLowerCase().replace(/^@/,"");
+ const uNm=String(user.name||"").trim().toLowerCase().replace(/^@/,"");
+ return TEAM.find(m=>{
+  const t=String(m&&m.email||"").trim().toLowerCase().replace(/^@/,"");
+  return t&&((uEm&&t===uEm)||(uNm&&t===uNm));
+ })||null;
+}
+function isCoOwner(){
+ if(isAdmin)return true;
+ const tm=getMyTeamEntry();
+ return !!(tm&&tm.isOwner);
+}
+function hasPerm(k){
+ if(isCoOwner())return true;
+ const tm=getMyTeamEntry();
+ if(tm){
+  if(tm.perms&&typeof tm.perms[k]==="boolean")return tm.perms[k];
+  const meta=TEAM_PERMS.find(x=>x.k===k);
+  return !!(meta&&meta.def);
+ }
+ if(user&&(user.role==="staff"||user.role==="editor")){
+  const meta=TEAM_PERMS.find(x=>x.k===k);
+  return !!(meta&&meta.def);
+ }
+ return false;
+}
+function canUploadMedia(){
+ if(isCoOwner())return true;
+ const tm=getMyTeamEntry();
+ if(tm&&tm.perms&&tm.perms.postMedia===false)return false;
+ return true;
+}
+const canEditContent=()=>!!(isCoOwner()||TEAM_PERMS.some(p=>p.k!=="postMedia"&&hasPerm(p.k)));
 const tabsL=()=>["home","feed","books","events","authors","critics","stores","awards","premium","member","list"].concat(user?["profile"]:[]).concat(user&&(user.role==="author"||!!getMyClaimedAuthor())?["studio"]:[]).concat(canEditContent()?["admin"]:[]);
 const FONTS=["Noto Serif Ethiopic","Abyssinica SIL","Playfair Display","Lora","Merriweather","Figtree"];
 function isDarkNow(){const dm=document.documentElement.dataset.theme;return dm==="dark"||(!dm&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)}
@@ -2523,7 +2701,7 @@ function applySet(){
 }
 function recalc(b){if(!b)return;const rv=(revs[b.id]||[]).filter(r=>r.real),r0=b.r0||(b.r0=[0,0]),n=rv.length,t=rv.reduce((a,r)=>a+r.n,0);b.r=[r0[1]+n?(r0[0]*r0[1]+t)/(r0[1]+n):0,r0[1]+n]}
 const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");m[path]=data;localStorage.setItem("adafrus_kv",JSON.stringify(m))}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
-async function saveBooks(withNotes=false){if(canEditContent()){await W("lib/books",{list:JSON.parse(JSON.stringify(books))});if(withNotes&&isAdmin)await W("lib/notes",{list:notes.map(n=>({k:n.k,id:n.id}))})}}
+async function saveBooks(withNotes=false){if(canEditContent()){await W("lib/books",{list:JSON.parse(JSON.stringify(books))});if(withNotes&&isCoOwner())await W("lib/notes",{list:notes.map(n=>({k:n.k,id:n.id}))})}}
 function saveRev(id){
  if(SB){
   const r=revs[id][0];
@@ -2548,7 +2726,7 @@ function openProfile(){
  $("#lgc").innerHTML=`<h2>${tr("edit")}</h2><input id="nm" value="${esc(user?user.name:ME?ME.name:"")}" placeholder="${tr("name")}"><select id="role"><option value="reader" ${user&&user.role==="reader"?"selected":""}>${tr("reader")}</option><option value="author" ${user&&user.role==="author"?"selected":""}>${tr("author")}</option></select><p class="err" id="lerr"></p><button class="primary" id="go">${tr("save")}</button><button id="lc">${tr("cancel")}</button>${user?`<button id="lo">${tr("logout")}</button>`:""}`;
  $("#lc").onclick=()=>$("#login").close();
  $("#go").onclick=()=>{const n=$("#nm").value.trim();if(!n){$("#lerr").textContent=tr("e3");return}user={id:ME.id,name:n,role:$("#role").value};if(SB)SB.auth.updateUser({data:{name:n,role:user.role}});saveMe();$("#login").close();render()};
- if($("#lo"))$("#lo").onclick=()=>{if(SB)SB.auth.signOut();user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;try{localStorage.removeItem("adafrus_user")}catch(e){}$("#login").close();render()};$("#login").showModal()}
+ if($("#lo"))$("#lo").onclick=()=>{if(SB)SB.auth.signOut();user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;try{localStorage.removeItem("adafrus_user");sessionStorage.removeItem("adafrus_user")}catch(e){}$("#login").close();render()};$("#login").showModal()}
 
 // Events View: Book Exhibitions, Launches, Signings, Book Reviews, Book Interviews, Poetry Nights & Book Clubs
 const EV_TYPES=[
@@ -2573,8 +2751,8 @@ function renderEventCardHtml(ev){
   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
    <span class="ev-date">${evTypeLabel(ev.type)} · ${esc(ev.d)}</span>
    <div style="display:flex;gap:4px">
-    ${canEditContent()?`<button data-edev="${ev.id}" style="padding:2px 9px;font-size:.75rem">✏️ ${tr("edit")}</button>`:""}
-    ${isAdmin?`<button data-delev="${ev.id}" style="padding:2px 8px;font-size:.75rem;color:var(--red);border-color:var(--red)">✕</button>`:""}
+    ${hasPerm("eventsManage")?`<button data-edev="${ev.id}" style="padding:2px 9px;font-size:.75rem">✏️ ${tr("edit")}</button>`:""}
+    ${hasPerm("eventsDelete")?`<button data-delev="${ev.id}" style="padding:2px 8px;font-size:.75rem;color:var(--red);border-color:var(--red)">✕</button>`:""}
    </div>
   </div>
   <h3>${esc(li===0?ev.t:ev.e)}</h3>
@@ -2601,7 +2779,7 @@ function eventsView(v){
    <h3 style="display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:1.08rem;color:var(--ink)">
     <span>${s.meta.ic} ${li===0?s.meta.am:s.meta.en}</span>
     <span class="pill-tag pill-wait">${s.items.length}</span>
-    ${canEditContent()?`<button data-add-evtype="${esc(s.meta.k)}" style="margin-left:auto;padding:3px 10px;font-size:.76rem">+ ${li===0?"ጨምር":"Add"}</button>`:""}
+    ${hasPerm("eventsManage")?`<button data-add-evtype="${esc(s.meta.k)}" style="margin-left:auto;padding:3px 10px;font-size:.76rem">+ ${li===0?"ጨምር":"Add"}</button>`:""}
    </h3>
    <div class="ev-grid">${s.items.map(renderEventCardHtml).join("")}</div>
   `).join(""):`<p class="note">${tr("nores")}</p>`;
@@ -2612,13 +2790,13 @@ function eventsView(v){
     <b>${activeMeta.ic} ${li===0?activeMeta.am:activeMeta.en}</b>
     <div class="note">${li===0?"በዚህ ክፍል ገና የተመዘገበ ዝግጅት የለም።":"No events in this partition yet."}</div>
    </div>
-   ${canEditContent()?`<button class="gold" data-add-evtype="${esc(evFilter)}">+ ${li===0?`${activeMeta.sAm} ጨምር`:`Add ${activeMeta.sEn}`}</button>`:""}
+   ${hasPerm("eventsManage")?`<button class="gold" data-add-evtype="${esc(evFilter)}">+ ${li===0?`${activeMeta.sAm} ጨምር`:`Add ${activeMeta.sEn}`}</button>`:""}
   </div>`;
  }
  v.innerHTML=`
  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px">
   <h2 class="sec" style="margin:0;flex:1">${tr("events")} (${list.length})</h2>
-  ${canEditContent()?`<button class="gold" id="addEvBtn">+ ${li===0?"ዝግጅት ጨምር":"Add Event"}</button>`:""}
+  ${hasPerm("eventsManage")?`<button class="gold" id="addEvBtn">+ ${li===0?"ዝግጅት ጨምር":"Add Event"}</button>`:""}
  </div>
  <div class="chips">
   <button data-evf="" class="${!evFilter?"on":""}">${li===0?"ሁሉም ዝግጅቶች":"All Events"} (${EVENTS.length})</button>
@@ -2758,10 +2936,10 @@ function editEventModal(evId=null,defaultType="exhibition"){
    <label>Short Note / Details (Optional)</label><textarea id="evDesc" rows="2" placeholder="ስለ ዝግጅቱ አጭር መግለጫ...">${esc(ev.desc||"")}</textarea>
    <label>🔗 Video / Live / Registration Link (Optional — YouTube, TikTok, Telegram, Zoom)</label><input id="evLink" type="url" value="${esc(ev.link||"")}" placeholder="https://...">
    <label>🖼️ Event Poster / Photo (Upload, URL, or Ctrl+V)</label>
-   <div class="composer-tools">
+   ${canUploadMedia()?`<div class="composer-tools">
     <label class="photo-attach-btn">📷 ${evImg?(li===0?"ፖስተር ቀይር":"Change Poster"):(li===0?"ፖስተር / ፎቶ ጨምር":"Add Poster / Photo")}<input type="file" id="evImgFile" accept="image/*" style="display:none"></label>
     <input id="evImgUrl" type="url" placeholder="Or paste poster image link..." value="${esc(evImg&&evImg.startsWith("http")?evImg:"")}" style="flex:1;min-width:170px">
-   </div>
+   </div>`:`<input type="file" id="evImgFile" style="display:none"><input id="evImgUrl" type="hidden" value=""><span class="pill-tag pill-no">🚫 ${li===0?"ፎቶ መጫን አልተፈቀደልዎትም":"Photo upload disabled by admin"}</span>`}
    ${evImg?`<div class="photo-prev-wrap ${evFit==="wide"?"fit-wide":evFit==="square"?"fit-square":""}">
     <img src="${esc(evImg)}" alt="Event poster preview">
     <div class="photo-fit-bar">
@@ -3007,7 +3185,110 @@ function openAssignAuthorToMemberModal(member){
  if(!$("#bk").open)$("#bk").showModal();
 }
 
-// Admin Panel (Restored & Enhanced: Author Verification, Submissions, Author Profiles, Events, Ads, Books & Settings)
+// Telegram-Style Team Member Permissions Modal (Full Ownership OR Granular Toggle Switches)
+function openTeamPermissionsModal(idx){
+ if(!hasPerm("manageTeam"))return;
+ const member=TEAM[idx];
+ if(!member)return;
+ setModalEditing(true);
+ let isOwn=!!member.isOwner;
+ let titleVal=member.title||"";
+ let perms={...defaultTeamPerms(false),...(member.perms||{})};
+ if(isOwn)TEAM_PERMS.forEach(p=>{perms[p.k]=true});
+
+ const drawPermModal=()=>{
+  const enabledCount=isOwn?TEAM_PERMS.length:TEAM_PERMS.filter(p=>perms[p.k]).length;
+  $("#bkc").innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <h2>🛡️ ${li===0?"የአባሉ ፈቃዶች (Admin Permissions)":"Member Permissions"}</h2>
+   <button type="button" id="tpCloseTop" style="padding:4px 12px">${tr("close")}</button>
+  </div>
+  <div class="panel" style="padding:12px;background:var(--surface2)">
+   <div><b>${esc(member.name||member.email)}</b> <small class="note">(${esc(member.via||"Account")}: ${esc(member.email)})</small></div>
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <input id="tpTitle" value="${esc(titleVal)}" placeholder="${li===0?"የሥራ ድርሻ ስም (ለምሳሌ፡ Editor, Moderator, Co-Owner)":"Custom Title (e.g. Editor, Curator, Co-Owner)"}" style="flex:1;min-width:190px;padding:7px 10px;font-size:.86rem">
+    <span class="pill-tag ${isOwn?"pill-wait":"pill-ok"}">${isOwn?(li===0?"👑 ሙሉ ባለቤትነት":"👑 Full Ownership"):`${enabledCount}/${TEAM_PERMS.length} active`}</span>
+   </div>
+  </div>
+
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+   <button type="button" id="tpPreOwner" style="padding:4px 10px;font-size:.78rem;border-color:var(--gold)">👑 ${li===0?"ሙሉ ባለቤትነት":"Full Ownership"}</button>
+   <button type="button" id="tpPreEditor" style="padding:4px 10px;font-size:.78rem">✏️ ${li===0?"አርታዒ (Editor)":"Content Editor"}</button>
+   <button type="button" id="tpPreMod" style="padding:4px 10px;font-size:.78rem">🛡️ ${li===0?"ተቆጣጣሪ (Moderator)":"Moderator"}</button>
+   <button type="button" id="tpPreNone" style="padding:4px 10px;font-size:.78rem">☐ ${li===0?"ሁሉንም አጥፋ":"Clear All"}</button>
+  </div>
+
+  <label class="tg-row owner-row" for="tpOwnerChk">
+   <div>
+    <b>👑 ${li===0?"ሙሉ ባለቤትነት (Full Ownership / Co-Owner)":"Full Ownership (Co-Owner)"}</b>
+    <div class="note" style="font-size:.78rem">${li===0?"ልክ እንደ ባለቤቱ ሁሉንም የአድሚን ቅንብሮች፣ መሰረዝና የቡድን ፈቃዶችን እንዲያስተዳድር ይፈቅዳል።":"Grants complete access to every admin tab, deletion, site settings, and team permissions."}</div>
+   </div>
+   <span class="tg-sw"><input type="checkbox" id="tpOwnerChk" ${isOwn?"checked":""}><span class="tg-sl"></span></span>
+  </label>
+
+  <div style="display:grid;gap:7px;max-height:46vh;overflow-y:auto;padding-right:4px">
+   ${TEAM_PERMS.map(p=>`<label class="tg-row ${isOwn?"dim":""}" for="tp_${p.k}">
+    <div style="display:flex;align-items:center;gap:8px;min-width:0">
+     <span style="font-size:1.05rem">${p.ic}</span>
+     <div>
+      <div style="font-weight:700;font-size:.86rem">${esc(li===0?p.am:p.en)}</div>
+      <div class="note" style="font-size:.75rem">${esc(li===0?p.en:p.am)}</div>
+     </div>
+    </div>
+    <span class="tg-sw"><input type="checkbox" id="tp_${p.k}" data-tp-key="${p.k}" ${(isOwn||perms[p.k])?"checked":""} ${isOwn?"disabled":""}><span class="tg-sl"></span></span>
+   </label>`).join("")}
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button type="button" class="gold" id="tpSaveBtn">✓ ${tr("save")}</button>
+   <button type="button" id="tpCancelBtn">${tr("cancel")}</button>
+  </div>`;
+
+  $("#tpTitle").oninput=e=>{titleVal=e.target.value};
+  $("#tpOwnerChk").onchange=e=>{
+   isOwn=e.target.checked;
+   if(isOwn)TEAM_PERMS.forEach(p=>{perms[p.k]=true});
+   drawPermModal();
+  };
+  $("#bkc").querySelectorAll("[data-tp-key]").forEach(cb=>cb.onchange=e=>{
+   perms[cb.dataset.tpKey]=e.target.checked;
+   drawPermModal();
+  });
+  $("#tpPreOwner").onclick=()=>{isOwn=true;TEAM_PERMS.forEach(p=>{perms[p.k]=true});if(!titleVal)titleVal="Co-Owner";drawPermModal()};
+  $("#tpPreEditor").onclick=()=>{isOwn=false;perms=defaultTeamPerms(false);perms.booksEdit=true;perms.postMedia=true;perms.authorsManage=true;perms.eventsManage=true;perms.shelvesManage=true;if(!titleVal||titleVal==="Co-Owner")titleVal="Editor";drawPermModal()};
+  $("#tpPreMod").onclick=()=>{isOwn=false;perms=defaultTeamPerms(false);TEAM_PERMS.forEach(p=>{perms[p.k]=false});perms.moderateCommunity=true;perms.eventsManage=true;perms.postMedia=true;if(!titleVal||titleVal==="Co-Owner")titleVal="Moderator";drawPermModal()};
+  $("#tpPreNone").onclick=()=>{isOwn=false;TEAM_PERMS.forEach(p=>{perms[p.k]=false});drawPermModal()};
+  const closeFn=()=>{setModalEditing(false);$("#bk").close()};
+  $("#tpCloseTop").onclick=closeFn;
+  $("#tpCancelBtn").onclick=closeFn;
+  $("#tpSaveBtn").onclick=async()=>{
+   member.isOwner=isOwn;
+   member.title=titleVal.trim();
+   member.role=isOwn?"owner":"editor";
+   member.perms={...perms};
+   setModalEditing(false);
+   $("#bk").close();
+   render();
+   showToast(li===0?"⏳ ፈቃዶችን በማስቀመጥ ላይ...":"⏳ Saving permissions...",false,4000);
+   await W("lib/team",{list:TEAM});
+   showToast(li===0?"✓ የአባሉ ፈቃዶች ተቀምጠዋል!":"✓ Member permissions saved!");
+  };
+ };
+ drawPermModal();
+ if(!$("#bk").open)$("#bk").showModal();
+}
+
+function summarizeTeamPerms(m){
+ if(m&&m.isOwner)return `<span class="pill-tag pill-wait">👑 ${li===0?"ሙሉ ባለቤትነት (Full Ownership)":"Full Ownership"}</span>`;
+ const pObj={...defaultTeamPerms(false),...(m&&m.perms||{})};
+ const active=TEAM_PERMS.filter(p=>pObj[p.k]);
+ if(!active.length)return `<span class="pill-tag pill-no">${li===0?"ምንም ፈቃድ አልተሰጠም":"No permissions"}</span>`;
+ const shown=active.slice(0,4).map(p=>`<span class="pill-tag pill-ok">${p.ic} ${esc(li===0?p.am.split(" ")[0]:p.en.split(" ")[0])}</span>`).join(" ");
+ const extra=active.length>4?` <span class="pill-tag" style="background:var(--surface);color:var(--muted)">+${active.length-4}</span>`:"";
+ return shown+extra;
+}
+
+// Admin Panel — Partitioned into Clean Clickable Sub-Tabs (Zero Endless Scrolling!)
 async function adminView(v){
  if(!canEditContent()){
   v.innerHTML=`<div class="panel" style="margin-top:16px"><h2>⚙️ ${tr("admin")}</h2><p class="note">Sign in with your Admin account or a Team account to open Admin controls.</p><div><button class="primary" id="admNeedLogin">${tr("login")}</button></div></div>`;
@@ -3032,10 +3313,36 @@ async function adminView(v){
  try{
  const fBooks=books.filter(b=>!adminFilter||(b.t+b.e+b.a+b.ae).toLowerCase().includes(adminFilter.toLowerCase()));
  const allAuthors=authorStats();
+ const pendingReqs=rq.filter(q=>!VER.includes(q.id)).length;
+
+ const ADM_TABS=[
+  {k:"team",ic:"👥",am:"የቡድን አባላት",en:"Team",cnt:TEAM.length,ok:hasPerm("manageTeam")},
+  {k:"members",ic:"📣",am:"አባላት",en:"Members",cnt:MEMBERS_LOG.length,ok:hasPerm("membersManage")},
+  {k:"reqs",ic:"✓",am:"የደራሲ ማረጋገጫ",en:"Author Verify",cnt:pendingReqs||rq.length,ok:hasPerm("authorsManage")},
+  {k:"subs",ic:"📥",am:"የተላኩ መጻሕፍት",en:"Submissions",cnt:sb.length,ok:hasPerm("booksEdit")||hasPerm("authorsManage")},
+  {k:"books",ic:"📚",am:"መጻሕፍት",en:"Books",cnt:books.length,ok:hasPerm("booksEdit")||hasPerm("booksDelete")},
+  {k:"authors",ic:"👤",am:"ደራሲያን",en:"Authors",cnt:allAuthors.length,ok:hasPerm("authorsManage")||hasPerm("authorsDelete")},
+  {k:"top10",ic:"🏆",am:"ምርጥ 10",en:"Top 10",cnt:TOP10_IDS.length,ok:hasPerm("shelvesManage")},
+  {k:"drops",ic:"🔥",am:"New Drops",en:"New Drops",cnt:DROP_IDS.length,ok:hasPerm("shelvesManage")},
+  {k:"beginners",ic:"🌱",am:"Start Here",en:"Start Here",cnt:BEGINNER_IDS.length,ok:hasPerm("shelvesManage")},
+  {k:"events",ic:"📅",am:"ዝግጅቶች",en:"Events",cnt:EVENTS.length,ok:hasPerm("eventsManage")||hasPerm("eventsDelete")},
+  {k:"critics",ic:"🎙️",am:"ሃያሲያን",en:"Critics",cnt:CR.length,ok:hasPerm("criticsStores")},
+  {k:"stores",ic:"📍",am:"መጻሕፍት ቤቶች",en:"Bookstores",cnt:ST.length,ok:hasPerm("criticsStores")},
+  {k:"ads",ic:"📢",am:"ማስታወቂያ",en:"Ads",cnt:AD_CFG.enabled?"ON":"OFF",ok:hasPerm("adsSettings")},
+  {k:"settings",ic:"⚙️",am:"የድር ጣቢያ ቅንብር",en:"Site Settings",cnt:"",ok:hasPerm("adsSettings")},
+  {k:"security",ic:"🛡️",am:"SQL & Security",en:"SQL & Security",cnt:"",ok:isCoOwner()}
+ ].filter(t=>t.ok);
+
+ if(!ADM_TABS.length){
+  v.innerHTML=`<div class="panel" style="margin-top:16px"><h2>⚙️ ${tr("admin")}</h2><p class="note">${li===0?"ለእርስዎ የተፈቀደ የአድሚን ክፍል የለም።":"No admin tabs are enabled for your account yet."}</p></div>`;
+  return;
+ }
+ if(!ADM_TABS.some(t=>t.k===adminSubTab))adminSubTab=ADM_TABS[0].k;
+
  const row=b=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)">
   <b style="flex:1 1 200px">${esc(bt(b))} ${b.rare?"👑":""} <small class="note">(${esc(ba(b))})</small></b>
-  <button data-e="${b.id}" style="padding:4px 12px">${tr("edit")}</button>
-  <button data-d="${b.id}" style="padding:4px 12px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
+  ${hasPerm("booksEdit")?`<button data-e="${b.id}" style="padding:4px 12px">${tr("edit")}</button>`:""}
+  ${hasPerm("booksDelete")?`<button data-d="${b.id}" style="padding:4px 12px;color:var(--red);border-color:var(--red)">${tr("del")}</button>`:""}
  </div>`;
 
  const nowMs=Date.now(),sevenDaysMs=7*86400000;
@@ -3057,7 +3364,7 @@ async function adminView(v){
   }
   return "";
  };
- const renderMemberRow=(m,mi)=>{
+ const renderMemberRow=(m)=>{
   const origIdx=MEMBERS_LOG.indexOf(m);
   const ts=parseTs(m.joinedAt);
   const md=memberDurationInfo(ts);
@@ -3090,351 +3397,357 @@ async function adminView(v){
   </div>`;
  };
 
- v.innerHTML=`
- ${window.lastErr?`<div class="panel" style="border-color:var(--red);background:rgba(184,59,59,.1);margin-bottom:14px">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-   <div><b style="color:var(--red)">⚠️ Last Supabase Notice:</b> <span class="note" style="color:var(--ink)">${esc(window.lastErr)}</span></div>
-   <button id="clrLastErr" style="padding:3px 10px;font-size:.78rem">Dismiss</button>
-  </div>
- </div>`:""}
- <div class="panel">
-  <h2>👥 የቡድን አባላት (Team)</h2>
-  <p class="note" style="margin:0">ከእርስዎ በታች ሆነው <b>የመጽሐፍ ሽፋንና መረጃ ማስተካከል</b>፣ <b>የደራሲ ፎቶና ባክግራውንድ መቀየር</b>፣ እና <b>ዝግጅቶች (Events) መጨመር</b> የሚችሉ ሠራተኞች/አባላት ይመድቡ።</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <select id="tmVia" style="width:145px">
-    <option value="Google / Gmail">🌐 Google / Gmail</option>
-    <option value="Facebook">📘 Facebook</option>
-    <option value="Telegram">✈️ Telegram</option>
-    <option value="Email">✉️ Email</option>
-   </select>
-   <input id="tmEmail" placeholder="Gmail, @telegram, Facebook name/link, or ID" style="flex:1;min-width:190px">
-   <input id="tmName" placeholder="Member name (optional)" style="width:155px">
-   <button class="gold" id="addTeamBtn">+ Add Team Member</button>
-  </div>
-  <div id="teamList">${TEAM.map((m,ti)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)">
-   <div><b>${esc(m.name||m.email)}</b> <small class="note">(${esc(m.via||"Account")}: ${esc(m.email)})</small> <span class="pill-tag pill-ok">Cover · Author BG · Events</span></div>
-   <button data-del-tm="${ti}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
-  </div>`).join("")||`<span class="note">No team members added yet.</span>`}</div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-   <h2>📣 Members Directory — Telegram Channel List</h2>
-   <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <span class="pill-tag pill-wait">👥 ${MEMBERS_LOG.length} Total Members</span>
-    <span class="pill-tag pill-ok">🆕 ${newMemCount} New (7 days)</span>
+ let sectionHtml="";
+ if(adminSubTab==="team"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>👥 የቡድን አባላት (Team)</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="tmVia" style="width:145px">
+     <option value="Google / Gmail">🌐 Google / Gmail</option>
+     <option value="Facebook">📘 Facebook</option>
+     <option value="Telegram">✈️ Telegram</option>
+     <option value="Email">✉️ Email</option>
+    </select>
+    <input id="tmEmail" placeholder="Gmail, @telegram, Facebook name/link, or ID" style="flex:1;min-width:190px">
+    <input id="tmName" placeholder="Member name (optional)" style="width:155px">
+    <select id="tmPreset" style="width:165px">
+     <option value="editor">✏️ Editor (Default)</option>
+     <option value="owner">👑 Full Ownership</option>
+     <option value="moderator">🛡️ Moderator</option>
+     <option value="custom">⚙️ Custom (Choose next)</option>
+    </select>
+    <button class="gold" id="addTeamBtn">+ Add Team Member</button>
    </div>
-  </div>
-  <p class="note" style="margin:0">Track everyone who joined Adefrs, exact join dates, and Member Since badges.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-   <input id="memSearch" type="search" placeholder="Search member name, email, or @handle..." value="${esc(adminMemberSearch)}" style="flex:1;min-width:180px">
-   <div class="chips" style="margin:0">
-    <button data-mf="all" class="${adminMemberFilter==="all"?"on":""}">All (${MEMBERS_LOG.length})</button>
-    <button data-mf="new" class="${adminMemberFilter==="new"?"on":""}">🆕 New 7d (${newMemCount})</button>
-    <button data-mf="staff" class="${adminMemberFilter==="staff"?"on":""}">🛠️ Team &amp; Authors</button>
-    <button data-mf="supporters" class="${adminMemberFilter==="supporters"?"on":""}">⭐ Supporters</button>
-   </div>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)">
-   <input id="addMemName" placeholder="Member name or @username" style="flex:1.2;min-width:140px;padding:7px 10px">
-   <input id="addMemHandle" placeholder="Email or Telegram @handle" style="flex:1.2;min-width:150px;padding:7px 10px">
-   <select id="addMemRole" style="width:120px;padding:7px 10px">
-    <option value="reader">Reader</option>
-    <option value="author">Author</option>
-    <option value="editor">Editor</option>
-    <option value="admin">Admin</option>
-   </select>
-   <button class="gold" id="addMemBtn" style="padding:7px 14px">+ Add Member</button>
-  </div>
-  <div style="max-height:340px;overflow-y:auto;display:grid;gap:8px">
-   ${filteredMembers.map(renderMemberRow).join("")||`<span class="note">No members match this filter yet.</span>`}
-  </div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>${tr("reqs")} &amp; Profile Claims (${rq.length})</h2><button id="admRefreshReqs" style="padding:3px 10px;font-size:.78rem">🔄 Refresh</button></div>
-  <p class="note" style="margin:0">Approve &amp; link an author's account to their profile so direct chat and book submissions unlock for them.</p>
-  ${rq.map((q,qi)=>{
-   const ok=VER.includes(q.id);
-   const linkedK=Object.keys(AUTH_META||{}).find(k=>AUTH_META[k]&&String(AUTH_META[k].ownerUid||"")===String(q.id))||"";
-   const defTarget=linkedK||q.targetAuthor||normAuthor(q.name);
-   return `<div style="display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-     <div><b>${esc(q.name)}</b> ${q.email?`<small class="note">(${esc(q.email)})</small>`:""} <span class="pill-tag ${ok?"pill-ok":"pill-wait"}">${ok?(linkedK?`Linked → ${esc(linkedK)} ✓`:"Verified ✓"):"Pending"}</span></div>
-     <button data-v="${esc(q.id)}" data-vidx="${qi}" class="${ok?"":"gold"}" style="padding:5px 14px">${ok?tr("revoke"):`✓ ${tr("verify")} &amp; Link`}</button>
+   <div id="teamList" style="display:grid;gap:8px">${TEAM.map((m,ti)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid ${m.isOwner?"var(--gold)":"var(--line)"};flex-wrap:wrap">
+    <div style="display:grid;gap:5px;flex:1;min-width:200px">
+     <div><b>${esc(m.name||m.email)}</b> ${m.title?`<span class="pill-tag pill-wait">${esc(m.title)}</span>`:""} <small class="note">(${esc(m.via||"Account")}: ${esc(m.email)})</small></div>
+     <div style="display:flex;gap:4px;flex-wrap:wrap">${summarizeTeamPerms(m)}</div>
     </div>
-    ${q.proof?`<div class="note" style="margin:0">📋 Proof/Contact: <b>${esc(q.proof)}</b></div>`:""}
-    ${!ok?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-     <small class="note">Link to profile:</small>
-     <select id="rqTarget-${qi}" style="flex:1;min-width:180px;padding:5px 9px;font-size:.82rem">
-      <option value="${esc(defTarget)}">${esc(defTarget)} (Requested / New)</option>
-      ${allAuthors.filter(x=>x.a!==defTarget).map(x=>`<option value="${esc(x.a)}">${esc(nm(x.a,x.ae))} (${x.c} ${tr("st1")})</option>`).join("")}
-     </select>
-    </div>`:""}
-   </div>`;
-  }).join("")||`<p class="note">—</p>`}
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>${tr("subs")} (${sb.length})</h2>
-  ${sb.map(x=>`<div class="rev">
-   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    ${x.book&&x.book.img?`<img src="${esc(x.book.img)}" style="width:40px;height:56px;object-fit:cover;border-radius:6px">`:""}
-    <div>
-     <b>${esc(x.book.t||x.book.e)}</b> — <span class="note">${esc(x.book.a||x.uname)}</span> ${VER.includes(x.uid)?'<span class="pill-tag pill-ok">Verified ✓</span>':""}
-     <div class="note">Submitted by: ${esc(x.uname)} · ${x.book.y||""}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button data-perm-tm="${ti}" class="gold" style="padding:4px 12px;font-size:.8rem">⚙️ ${li===0?"ፈቃዶች":"Permissions"}</button>
+     <button data-del-tm="${ti}" style="padding:4px 10px;font-size:.8rem;color:var(--red);border-color:var(--red)">${tr("del")}</button>
+    </div>
+   </div>`).join("")||`<span class="note">No team members added yet.</span>`}</div>
+  </div>`;
+ }else if(adminSubTab==="members"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h2>📣 Members Directory — Telegram Channel List</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <span class="pill-tag pill-wait">👥 ${MEMBERS_LOG.length} Total Members</span>
+     <span class="pill-tag pill-ok">🆕 ${newMemCount} New (7 days)</span>
     </div>
    </div>
-   <div style="margin-top:6px;display:flex;gap:8px">
-    <button data-ap="${x.id}" class="gold" style="padding:5px 14px">${tr("apprv")}</button>
-    <button data-rj="${x.id}" style="padding:5px 14px">${tr("rejct")}</button>
+   <p class="note" style="margin:0">Track everyone who joined Adefrs, exact join dates, and Member Since badges.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input id="memSearch" type="search" placeholder="Search member name, email, or @handle..." value="${esc(adminMemberSearch)}" style="flex:1;min-width:180px">
+    <div class="chips" style="margin:0">
+     <button data-mf="all" class="${adminMemberFilter==="all"?"on":""}">All (${MEMBERS_LOG.length})</button>
+     <button data-mf="new" class="${adminMemberFilter==="new"?"on":""}">🆕 New 7d (${newMemCount})</button>
+     <button data-mf="staff" class="${adminMemberFilter==="staff"?"on":""}">🛠️ Team &amp; Authors</button>
+     <button data-mf="supporters" class="${adminMemberFilter==="supporters"?"on":""}">⭐ Supporters</button>
+    </div>
    </div>
-  </div>`).join("")||`<p class="note">—</p>`}
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-   <h2>👤 ${tr("tauth")} (${allAuthors.length})</h2>
-   <button class="gold" id="admAddAuthorBtn">+ Add Author</button>
-  </div>
-  <div style="display:grid;gap:6px;max-height:260px;overflow-y:auto">
-   ${allAuthors.map(x=>{
-    const isLive=!!getAuthorOwnerUid(x.a);
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface2);flex-wrap:wrap">
-     <div><b>${esc(nm(x.a,x.ae))}</b> ${isAuthorVerified(x.a)?"✓":""} ${isLive?'<span class="pill-tag pill-ok">🟢 Active</span>':""} <small class="note">(${x.c} ${tr("st1")})</small></div>
-     <div style="display:flex;gap:5px;flex-wrap:wrap">
-      <button data-adm-addbk="${esc(x.a)}" data-adm-addbke="${esc(x.ae)}" style="padding:3px 9px;font-size:.78rem">+ 📖 Book</button>
-      <button data-eda="${esc(x.a)}" data-edae="${esc(x.ae)}" style="padding:3px 9px;font-size:.78rem">✏️ ${tr("edit")}</button>
-      <button data-adm-dela="${esc(x.a)}" data-adm-delae="${esc(x.ae)}" style="padding:3px 9px;font-size:.78rem;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)">
+    <input id="addMemName" placeholder="Member name or @username" style="flex:1.2;min-width:140px;padding:7px 10px">
+    <input id="addMemHandle" placeholder="Email or Telegram @handle" style="flex:1.2;min-width:150px;padding:7px 10px">
+    <select id="addMemRole" style="width:120px;padding:7px 10px">
+     <option value="reader">Reader</option>
+     <option value="author">Author</option>
+     <option value="editor">Editor</option>
+     <option value="admin">Admin</option>
+    </select>
+    <button class="gold" id="addMemBtn" style="padding:7px 14px">+ Add Member</button>
+   </div>
+   <div style="max-height:52vh;overflow-y:auto;display:grid;gap:8px">
+    ${filteredMembers.map(renderMemberRow).join("")||`<span class="note">No members match this filter yet.</span>`}
+   </div>
+  </div>`;
+ }else if(adminSubTab==="reqs"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>${tr("reqs")} &amp; Profile Claims (${rq.length})</h2><button id="admRefreshReqs" style="padding:3px 10px;font-size:.78rem">🔄 Refresh</button></div>
+   <p class="note" style="margin:0">Approve &amp; link an author's account to their profile so direct chat and book submissions unlock for them.</p>
+   ${rq.map((q,qi)=>{
+    const ok=VER.includes(q.id);
+    const linkedK=Object.keys(AUTH_META||{}).find(k=>AUTH_META[k]&&String(AUTH_META[k].ownerUid||"")===String(q.id))||"";
+    const defTarget=linkedK||q.targetAuthor||normAuthor(q.name);
+    return `<div style="display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div><b>${esc(q.name)}</b> ${q.email?`<small class="note">(${esc(q.email)})</small>`:""} <span class="pill-tag ${ok?"pill-ok":"pill-wait"}">${ok?(linkedK?`Linked → ${esc(linkedK)} ✓`:"Verified ✓"):"Pending"}</span></div>
+      <button data-v="${esc(q.id)}" data-vidx="${qi}" class="${ok?"":"gold"}" style="padding:5px 14px">${ok?tr("revoke"):`✓ ${tr("verify")} &amp; Link`}</button>
      </div>
+     ${q.proof?`<div class="note" style="margin:0">📋 Proof/Contact: <b>${esc(q.proof)}</b></div>`:""}
+     ${!ok?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <small class="note">Link to profile:</small>
+      <select id="rqTarget-${qi}" style="flex:1;min-width:180px;padding:5px 9px;font-size:.82rem">
+       <option value="${esc(defTarget)}">${esc(defTarget)} (Requested / New)</option>
+       ${allAuthors.filter(x=>x.a!==defTarget).map(x=>`<option value="${esc(x.a)}">${esc(nm(x.a,x.ae))} (${x.c} ${tr("st1")})</option>`).join("")}
+      </select>
+     </div>`:""}
     </div>`;
-   }).join("")}
-  </div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>🎙️ ${tr("critics")} (${CR.length})</h2>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button class="gold" id="admAddCr">+ Add Critic & Review</button>
-  </div>
-  ${CR.map((c,ci)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)">
-   <div><b>${esc(nm(c.n,c.e))}</b> <small class="note">(${esc(nm(c.s,c.se))} · ${c.rv.length} picks)</small></div>
-   <div style="display:flex;gap:6px">
-    <button data-ed-cr="${ci}" style="padding:3px 10px">${tr("edit")}</button>
-    <button data-del-cr="${ci}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
-   </div>
-  </div>`).join("")}
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>📍 ${tr("stores")} (${ST.length})</h2>
-  <div><button class="gold" id="admAddSt">+ Add Bookstore</button></div>
-  ${ST.map((s,si)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)">
-   <div><b>${esc(nm(s.n,s.e))}</b> <small class="note">(${esc(nm(s.c,s.ce))} · ${esc(s.ph)})</small></div>
-   <div style="display:flex;gap:6px">
-    <button data-ed-st="${si}" style="padding:3px 10px">${tr("edit")}</button>
-    <button data-del-st="${si}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
-   </div>
-  </div>`).join("")}
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>🏆 በአደፍርስ ምርጥ 10 — Top 10 on Adefrs Editor (${TOP10_IDS.length}/10 pinned)</h2>
-  <p class="note" style="margin:0">${li===0?"በዋናው ገጽ «በአደፍርስ ምርጥ 10» ላይ የሚታዩትን መጻሕፍት ይምረጡና ደረጃቸውን (#1–#10) ያስተካክሉ። አዲስ መጽሐፍ ሲጨምሩ በድንገት እዚህ ውስጥ አይገባም።":"Curate the official Top 10 on Adefrs (#1–#10). Separate from Fan Favorites (which only shows reader-rated books)."}</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <select id="top10BookSel" style="flex:1;min-width:200px">
-    ${books.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))} (${avg(b)})</option>`).join("")}
-   </select>
-   <button class="gold" id="addTop10Btn">+ Pin to Top 10</button>
-  </div>
-  <div id="top10List" style="display:grid;gap:8px">
-   ${TOP10_IDS.map((id,ti)=>{
-    const b=books.find(x=>String(x.id)===String(id));
-    if(!b)return "";
-    const cSrc=getCoverSrc(b);
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);flex-wrap:wrap">
-     <div style="display:flex;align-items:center;gap:10px;min-width:180px;flex:1">
-      <div style="width:34px;height:48px;border-radius:6px;overflow:hidden;background:${b.c||"#141B2D"};flex:none;display:grid;place-items:center;color:#fff;font-size:.65rem;font-weight:700">${cSrc?`<img src="${esc(cSrc)}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:`#${ti+1}`}</div>
-      <div><b>#${ti+1} · ${esc(bt(b))}</b><div class="note">${esc(ba(b))} · ★ ${avg(b)}</div></div>
+   }).join("")||`<p class="note">—</p>`}
+  </div>`;
+ }else if(adminSubTab==="subs"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>${tr("subs")} (${sb.length})</h2><button id="admRefreshReqs" style="padding:3px 10px;font-size:.78rem">🔄 Refresh</button></div>
+   ${sb.map(x=>`<div class="rev">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+     ${x.book&&x.book.img?`<img src="${esc(x.book.img)}" style="width:40px;height:56px;object-fit:cover;border-radius:6px">`:""}
+     <div>
+      <b>${esc(x.book.t||x.book.e)}</b> — <span class="note">${esc(x.book.a||x.uname)}</span> ${VER.includes(x.uid)?'<span class="pill-tag pill-ok">Verified ✓</span>':""}
+      <div class="note">Submitted by: ${esc(x.uname)} · ${x.book.y||""}</div>
      </div>
-     <div style="display:flex;gap:5px;flex-wrap:wrap">
-      <button data-up-t10="${ti}" ${ti===0?"disabled":""} style="padding:4px 9px;font-size:.8rem">↑</button>
-      <button data-dn-t10="${ti}" ${ti===TOP10_IDS.length-1?"disabled":""} style="padding:4px 9px;font-size:.8rem">↓</button>
-      <button data-rm-t10="${b.id}" style="padding:4px 10px;font-size:.8rem;color:var(--red);border-color:var(--red)">✕</button>
-     </div>
-    </div>`;
-   }).join("")||`<span class="note">Using automatic Editorial &amp; Buzz Top 10 (Critics' picks + Votes + Classics). Pick any book above to set your custom #1–#10!</span>`}
-  </div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-   <h2>🔥 አዳዲስ መጻሕፍት — New Drops Book Editor (${DROP_IDS.length} pinned)</h2>
-   <button class="gold" id="newDropBookBtn">+ Create New Drop Book</button>
-  </div>
-  <p class="note" style="margin:0">Add books to <b>New Drops</b>, edit their cover/title/details directly, reorder them (↑/↓), or remove them from the homepage spotlight.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <select id="dropBookSel" style="flex:1;min-width:200px">
-    ${books.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))} (${b.y||""})</option>`).join("")}
-   </select>
-   <button class="gold" id="addDropBtn">+ Pin to New Drops</button>
-  </div>
-  <div id="dropList" style="display:grid;gap:8px">
-   ${DROP_IDS.map((id,di)=>{
-    const b=books.find(x=>String(x.id)===String(id));
-    if(!b)return "";
-    const cSrc=getCoverSrc(b);
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);flex-wrap:wrap">
-     <div style="display:flex;align-items:center;gap:10px;min-width:180px;flex:1">
-      <div style="width:34px;height:48px;border-radius:6px;overflow:hidden;background:${b.c||"#141B2D"};flex:none;display:grid;place-items:center;color:#fff;font-size:.65rem;font-weight:700">${cSrc?`<img src="${esc(cSrc)}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:`#${b.id}`}</div>
-      <div><b>#${di+1} · ${esc(bt(b))}</b><div class="note">${esc(ba(b))} ${b.y?`· ${b.y}`:""}</div></div>
-     </div>
-     <div style="display:flex;gap:5px;flex-wrap:wrap">
-      <button data-edit-drop="${b.id}" style="padding:4px 10px;font-size:.8rem">✏️ ${tr("edit")}</button>
-      <button data-up-drop="${di}" ${di===0?"disabled":""} style="padding:4px 9px;font-size:.8rem">↑</button>
-      <button data-dn-drop="${di}" ${di===DROP_IDS.length-1?"disabled":""} style="padding:4px 9px;font-size:.8rem">↓</button>
-      <button data-rm-drop="${b.id}" style="padding:4px 10px;font-size:.8rem;color:var(--red);border-color:var(--red)">✕</button>
-     </div>
-    </div>`;
-   }).join("")||`<span class="note">Using automatic New &amp; Trending books (${fmtEthYear(currentEthYear())} &amp; top-rated/reviewed). Pick a book above or tap <b>+ Create New Drop Book</b> to pin custom drops.</span>`}
-  </div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>🌱 ከዚህ ጀምር — ለጀማሪዎች (Start Here — Beginners Shelf)</h2>
-  <p class="note" style="margin:0">ለጀማሪ አንባቢያን የሚመከሩ መጻሕፍትን ይጨምሩ ወይም ያስወግዱ (${BEGINNER_IDS.length} selected)።</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <select id="begBookSel" style="flex:1;min-width:200px">
-    ${books.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))}</option>`).join("")}
-   </select>
-   <button class="gold" id="addBegBtn">+ Add to Start Here</button>
-  </div>
-  <div id="begList" style="display:flex;gap:8px;flex-wrap:wrap">
-   ${BEGINNER_IDS.map(id=>{const b=books.find(x=>String(x.id)===String(id));return b?`<span class="pill-tag pill-ok" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px">${esc(bt(b))} <button data-rm-beg="${id}" style="border:none;background:none;color:var(--red);padding:0 2px;font-weight:800;cursor:pointer">✕</button></span>`:""}).join("")||`<span class="note">No beginner books selected yet.</span>`}
-  </div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>📅 ${tr("events")} (${EVENTS.length})</h2>
-  <div><button class="gold" id="admAddEv">+ Add Book Event (Review · Interview · Launch · Exhibition...)</button></div>
-  ${EVENTS.map(ev=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap">
-   <div style="display:flex;align-items:center;gap:8px">
-    ${ev.img?`<img src="${esc(ev.img)}" style="width:42px;height:32px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">`:""}
-    <div><span class="pill-tag pill-wait" style="margin-right:4px">${evTypeLabel(ev.type)}</span><b>${esc(ev.t)}</b> <small class="note">(${esc(ev.d)})</small></div>
+    </div>
+    <div style="margin-top:6px;display:flex;gap:8px">
+     <button data-ap="${x.id}" class="gold" style="padding:5px 14px">${tr("apprv")}</button>
+     <button data-rj="${x.id}" style="padding:5px 14px">${tr("rejct")}</button>
+    </div>
+   </div>`).join("")||`<p class="note">—</p>`}
+  </div>`;
+ }else if(adminSubTab==="authors"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <h2>👤 ${tr("tauth")} (${allAuthors.length})</h2>
+    ${hasPerm("authorsManage")?`<button class="gold" id="admAddAuthorBtn">+ Add Author</button>`:""}
    </div>
-   <div style="display:flex;gap:5px">
-    <button data-adm-edev="${ev.id}" style="padding:3px 10px">✏️ ${tr("edit")}</button>
-    <button data-del-ev="${ev.id}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
+   <div style="display:grid;gap:6px;max-height:58vh;overflow-y:auto">
+    ${allAuthors.map(x=>{
+     const isLive=!!getAuthorOwnerUid(x.a);
+     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface2);flex-wrap:wrap">
+      <div><b>${esc(nm(x.a,x.ae))}</b> ${isAuthorVerified(x.a)?"✓":""} ${isLive?'<span class="pill-tag pill-ok">🟢 Active</span>':""} <small class="note">(${x.c} ${tr("st1")})</small></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+       ${hasPerm("booksEdit")?`<button data-adm-addbk="${esc(x.a)}" data-adm-addbke="${esc(x.ae)}" style="padding:3px 9px;font-size:.78rem">+ 📖 Book</button>`:""}
+       ${hasPerm("authorsManage")?`<button data-eda="${esc(x.a)}" data-edae="${esc(x.ae)}" style="padding:3px 9px;font-size:.78rem">✏️ ${tr("edit")}</button>`:""}
+       ${hasPerm("authorsDelete")?`<button data-adm-dela="${esc(x.a)}" data-adm-delae="${esc(x.ae)}" style="padding:3px 9px;font-size:.78rem;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}
+      </div>
+     </div>`;
+    }).join("")}
    </div>
-  </div>`).join("")}
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>📢 Advertisement Banner Settings</h2>
-  <label><input type="checkbox" id="adOn" ${AD_CFG.enabled?"checked":""}> Show Advertisements to Free Users (Hidden for Premium)</label>
-  <label>Ad Headline</label><input id="adT" value="${esc(AD_CFG.title||"")}">
-  <label>Ad Description</label><input id="adB" value="${esc(AD_CFG.body||"")}">
-  <label>Button Text & Link URL</label>
-  <div style="display:flex;gap:8px"><input id="adCta" value="${esc(AD_CFG.cta||"")}" style="width:140px"><input id="adUrl" value="${esc(AD_CFG.url||"")}" placeholder="https://..." style="flex:1"></div>
-  <div><button class="primary" id="svAd">Save Ad</button></div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>${tr("books")} (${books.length})</h2>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button class="gold" id="ab">${tr("add")}</button>
-   <button class="gold" id="safeImpBtn">📥 ${li===0?"የተጣሩ መጻሕፍት በብዛት አስገባ (Safe Import)":"Safe Verified Book Importer"}</button>
-   <button id="imp" style="border-color:var(--green);color:var(--green);font-weight:700">📚 Load Full Catalog</button>
-   <button id="fcov" style="border-color:var(--gold);color:var(--ink);font-weight:700">🖼️ Fetch Book Covers</button>
-   <button id="fastCovBtn" style="border-color:var(--hero);color:var(--hero);font-weight:700">⚡ Fast Bulk Cover Manager</button>
-   <button id="expJsonBtn" style="border-color:var(--green);color:var(--ink);font-weight:600">💾 Backup Catalog JSON</button>
-  </div>
-  <p class="note" id="impStatus"></p>
-  <input id="af" type="search" placeholder="${tr("search")}" value="${esc(adminFilter)}">
-  <div id="ablist">${(adminFilter?fBooks:fBooks.slice(0,40)).map(row).join("")}${(!adminFilter&&fBooks.length>40)?`<div style="padding-top:8px"><button id="showAllAdmBooks">Show All (${fBooks.length}) Books</button></div>`:""}</div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>${tr("settings")} (Light &amp; Dark Mode Colors, Fonts &amp; Layout)</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
-   <div><label>${tr("sitename")}</label><input id="sn" style="width:100%" value="${esc(SET.name||"")}" placeholder="${tr("logo")}"></div>
-   <div><label>${tr("font")}</label><select id="sf" style="width:100%">${FONTS.map(f=>`<option ${SET.font===f?"selected":""}>${f}</option>`).join("")}</select></div>
-  </div>
-  <h3 style="margin-top:8px;font-size:1rem">Light Mode Colors</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-   <div><label>Light Page BG</label><input id="l_bg" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.bg)||SET.pageBg||"#F6F5F2")}"></div>
-   <div><label>Light Card BG</label><input id="l_sf" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.surface)||SET.cardBg||"#FFFFFF")}"></div>
-   <div><label>Light Header BG</label><input id="l_hr" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.hero)||SET.heroBg||"#141B2D")}"></div>
-   <div><label>Light Accent</label><input id="l_gd" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.gold)||SET.accent||"#D99B26")}"></div>
-  </div>
-  <h3 style="margin-top:8px;font-size:1rem">Dark Mode Colors</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-   <div><label>Dark Page BG</label><input id="d_bg" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.bg)||"#0B0F19")}"></div>
-   <div><label>Dark Card BG</label><input id="d_sf" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.surface)||"#131A2B")}"></div>
-   <div><label>Dark Header BG</label><input id="d_hr" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.hero)||"#101626")}"></div>
-   <div><label>Dark Accent</label><input id="d_gd" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.gold)||"#F0B43C")}"></div>
-  </div>
-  <h3 style="margin-top:8px;font-size:1rem">Home Sections</h3>
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-   <label><input type="checkbox" id="sShowSpot" ${SET.hideSpot?"":"checked"}> Featured Today</label>
-   <label><input type="checkbox" id="sShowDrops" ${SET.hideDrops?"":"checked"}> New Drops</label>
-   <label><input type="checkbox" id="sShowTop10" ${SET.hideTop10?"":"checked"}> Top 10</label>
-   <label><input type="checkbox" id="sShowBest" ${SET.hideBest?"":"checked"}> Best Selling</label>
-   <label><input type="checkbox" id="sShowPoe" ${SET.hidePoe?"":"checked"}> Poetry</label>
-   <label><input type="checkbox" id="sShowBeg" ${SET.hideBeg?"":"checked"}> Start Here</label>
-   <label><input type="checkbox" id="sShowWorld" ${SET.hideWorld?"":"checked"}> World Literature</label>
-   <label><input type="checkbox" id="sShowFans" ${SET.hideFans?"":"checked"}> Fan Favorites</label>
-   <label><input type="checkbox" id="sShowAuth" ${SET.hideAuth?"":"checked"}> Authors & Poets</label>
-   <label><input type="checkbox" id="sShowEv" ${SET.hideEv?"":"checked"}> Events</label>
-   <label><input type="checkbox" id="sShowPrem" ${SET.hidePrem?"":"checked"}> Premium Banner</label>
-   <label><input type="checkbox" id="sShowAward" ${SET.hideAward?"":"checked"}> Book of the Year Award</label>
-   <label><input type="checkbox" id="sShowComm" ${SET.hideComm?"":"checked"}> Community & Critics Picks</label>
-   <label><input type="checkbox" id="sShowStores" ${SET.hideStores?"":"checked"}> Bookstores</label>
-   <label><input type="checkbox" id="sShowLang" ${SET.hideLang?"":"checked"}> Explore by Language</label>
-   <label><input type="checkbox" id="sShowRecent" ${SET.hideRecent?"":"checked"}> Recently Viewed</label>
-  </div>
-    <h3 style="margin-top:8px;font-size:1rem">Featured Today Background &amp; Blurriness</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
-   <div><label>Background Art Source</label><select id="sSpotBgMode" style="width:100%">
-    <option value="auto" ${(SET.spotBgMode||"auto")==="auto"?"selected":""}>Auto (Author Photo / Book Cover)</option>
-    <option value="cover" ${SET.spotBgMode==="cover"?"selected":""}>Book Cover Only</option>
-    <option value="author" ${SET.spotBgMode==="author"?"selected":""}>Author Portrait Only</option>
-    <option value="none" ${SET.spotBgMode==="none"?"selected":""}>Clean Gradient (No Art)</option>
-   </select></div>
-   <div><label>Blurriness Level: <span id="sSpotBlurVal">${SET.spotBlur!==undefined?SET.spotBlur:28}</span>px</label>
-    <input id="sSpotBlur" type="range" min="0" max="60" step="2" style="width:100%" value="${SET.spotBlur!==undefined?SET.spotBlur:28}">
+  </div>`;
+ }else if(adminSubTab==="critics"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>🎙️ ${tr("critics")} (${CR.length})</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="gold" id="admAddCr">+ Add Critic &amp; Review</button>
    </div>
-   <div><label>Art Visibility (Opacity): <span id="sSpotOpVal">${Math.round((SET.spotBgOpacity!==undefined?SET.spotBgOpacity:.55)*100)}</span>%</label>
-    <input id="sSpotOp" type="range" min="0" max="100" step="5" style="width:100%" value="${Math.round((SET.spotBgOpacity!==undefined?SET.spotBgOpacity:.55)*100)}">
+   ${CR.map((c,ci)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)">
+    <div><b>${esc(nm(c.n,c.e))}</b> <small class="note">(${esc(nm(c.s,c.se))} · ${c.rv.length} picks)</small></div>
+    <div style="display:flex;gap:6px">
+     <button data-ed-cr="${ci}" style="padding:3px 10px">${tr("edit")}</button>
+     <button data-del-cr="${ci}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
+    </div>
+   </div>`).join("")}
+  </div>`;
+ }else if(adminSubTab==="stores"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>📍 ${tr("stores")} (${ST.length})</h2>
+   <div><button class="gold" id="admAddSt">+ Add Bookstore</button></div>
+   ${ST.map((s,si)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)">
+    <div><b>${esc(nm(s.n,s.e))}</b> <small class="note">(${esc(nm(s.c,s.ce))} · ${esc(s.ph)})</small></div>
+    <div style="display:flex;gap:6px">
+     <button data-ed-st="${si}" style="padding:3px 10px">${tr("edit")}</button>
+     <button data-del-st="${si}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>
+    </div>
+   </div>`).join("")}
+  </div>`;
+ }else if(adminSubTab==="top10"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>🏆 በአደፍርስ ምርጥ 10 — Top 10 on Adefrs Editor (${TOP10_IDS.length}/10 pinned)</h2>
+   <p class="note" style="margin:0">${li===0?"በዋናው ገጽ «በአደፍርስ ምርጥ 10» ላይ የሚታዩትን መጻሕፍት ይምረጡና ደረጃቸውን (#1–#10) ያስተካክሉ። አዲስ መጽሐፍ ሲጨምሩ በድንገት እዚህ ውስጥ አይገባም።":"Curate the official Top 10 on Adefrs (#1–#10). Separate from Fan Favorites (which only shows reader-rated books)."}</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="top10BookSel" style="flex:1;min-width:200px">
+     ${books.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))} (${avg(b)})</option>`).join("")}
+    </select>
+    <button class="gold" id="addTop10Btn">+ Pin to Top 10</button>
    </div>
-  </div>
-  <h3 style="margin-top:8px;font-size:1rem">Extra Display Settings</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
-   <div><label>Default Books Sort</label><select id="sDefSort" style="width:100%"><option value="top" ${SET.defSort==="top"?"selected":""}>Top Rated</option><option value="new" ${SET.defSort==="new"?"selected":""}>Newest</option><option value="az" ${SET.defSort==="az"?"selected":""}>A–Z</option></select></div>
-   <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
-    <label><input type="checkbox" id="sHideBeta" ${SET.hideBeta?"checked":""}> Hide Beta Badge</label>
-    <label><input type="checkbox" id="sCompact" ${SET.compact?"checked":""}> Compact Cards</label>
+   <div id="top10List" style="display:grid;gap:8px">
+    ${TOP10_IDS.map((id,ti)=>{
+     const b=books.find(x=>String(x.id)===String(id));
+     if(!b)return "";
+     const cSrc=getCoverSrc(b);
+     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px;min-width:180px;flex:1">
+       <div style="width:34px;height:48px;border-radius:6px;overflow:hidden;background:${b.c||"#141B2D"};flex:none;display:grid;place-items:center;color:#fff;font-size:.65rem;font-weight:700">${cSrc?`<img src="${esc(cSrc)}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:`#${ti+1}`}</div>
+       <div><b>#${ti+1} · ${esc(bt(b))}</b><div class="note">${esc(ba(b))} · ★ ${avg(b)}</div></div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+       <button data-up-t10="${ti}" ${ti===0?"disabled":""} style="padding:4px 9px;font-size:.8rem">↑</button>
+       <button data-dn-t10="${ti}" ${ti===TOP10_IDS.length-1?"disabled":""} style="padding:4px 9px;font-size:.8rem">↓</button>
+       <button data-rm-t10="${b.id}" style="padding:4px 10px;font-size:.8rem;color:var(--red);border-color:var(--red)">✕</button>
+      </div>
+     </div>`;
+    }).join("")||`<span class="note">Using automatic Editorial &amp; Buzz Top 10 (Critics' picks + Votes + Classics). Pick any book above to set your custom #1–#10!</span>`}
    </div>
-  </div>
-  <h3 style="margin-top:8px;font-size:1rem">Social Media Links</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
-   <input id="soc_TikTok" placeholder="TikTok URL" value="${esc((SET.socials&&SET.socials.TikTok)||"")}">
-   <input id="soc_Facebook" placeholder="Facebook URL" value="${esc((SET.socials&&SET.socials.Facebook)||"")}">
-   <input id="soc_Telegram" placeholder="Telegram URL" value="${esc((SET.socials&&SET.socials.Telegram)||"")}">
-   <input id="soc_Instagram" placeholder="Instagram URL" value="${esc((SET.socials&&SET.socials.Instagram)||"")}">
-   <input id="soc_YouTube" placeholder="YouTube URL" value="${esc((SET.socials&&SET.socials.YouTube)||"")}">
-   <input id="soc_X" placeholder="X URL" value="${esc((SET.socials&&SET.socials.X)||"")}">
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button class="primary" id="ss">${tr("save")}</button>
-   <button id="resetSet">Reset Default Colors</button>
-  </div>
- </div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>🛡️ Supabase Storage &amp; Security (RLS) Setup</h2>
-  <p class="note" style="margin:0">Run this SQL once in your Supabase <b>SQL Editor</b> to enable the fast <code>media</code> image bucket and lock <code>lib/*</code> writes to Admins &amp; Team members.</p>
-  <textarea id="rlsSqlBox" rows="6" readonly style="font-family:monospace;font-size:.78rem">-- 1. Create public Storage bucket 'media' for fast book covers & profile photos
+  </div>`;
+ }else if(adminSubTab==="drops"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h2>🔥 አዳዲስ መጻሕፍት — New Drops Book Editor (${DROP_IDS.length} pinned)</h2>
+    ${hasPerm("booksEdit")?`<button class="gold" id="newDropBookBtn">+ Create New Drop Book</button>`:""}
+   </div>
+   <p class="note" style="margin:0">Add books to <b>New Drops</b>, edit their cover/title/details directly, reorder them (↑/↓), or remove them from the homepage spotlight.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="dropBookSel" style="flex:1;min-width:200px">
+     ${books.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))} (${b.y||""})</option>`).join("")}
+    </select>
+    <button class="gold" id="addDropBtn">+ Pin to New Drops</button>
+   </div>
+   <div id="dropList" style="display:grid;gap:8px">
+    ${DROP_IDS.map((id,di)=>{
+     const b=books.find(x=>String(x.id)===String(id));
+     if(!b)return "";
+     const cSrc=getCoverSrc(b);
+     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px;min-width:180px;flex:1">
+       <div style="width:34px;height:48px;border-radius:6px;overflow:hidden;background:${b.c||"#141B2D"};flex:none;display:grid;place-items:center;color:#fff;font-size:.65rem;font-weight:700">${cSrc?`<img src="${esc(cSrc)}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:`#${b.id}`}</div>
+       <div><b>#${di+1} · ${esc(bt(b))}</b><div class="note">${esc(ba(b))} ${b.y?`· ${b.y}`:""}</div></div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+       ${hasPerm("booksEdit")?`<button data-edit-drop="${b.id}" style="padding:4px 10px;font-size:.8rem">✏️ ${tr("edit")}</button>`:""}
+       <button data-up-drop="${di}" ${di===0?"disabled":""} style="padding:4px 9px;font-size:.8rem">↑</button>
+       <button data-dn-drop="${di}" ${di===DROP_IDS.length-1?"disabled":""} style="padding:4px 9px;font-size:.8rem">↓</button>
+       <button data-rm-drop="${b.id}" style="padding:4px 10px;font-size:.8rem;color:var(--red);border-color:var(--red)">✕</button>
+      </div>
+     </div>`;
+    }).join("")||`<span class="note">Using automatic New &amp; Trending books (${fmtEthYear(currentEthYear())} &amp; top-rated/reviewed). Pick a book above or tap <b>+ Create New Drop Book</b> to pin custom drops.</span>`}
+   </div>
+  </div>`;
+ }else if(adminSubTab==="beginners"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>🌱 ከዚህ ጀምር — ለጀማሪዎች (Start Here — Beginners Shelf)</h2>
+   <p class="note" style="margin:0">ለጀማሪ አንባቢያን የሚመከሩ መጻሕፍትን ይጨምሩ ወይም ያስወግዱ (${BEGINNER_IDS.length} selected)።</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="begBookSel" style="flex:1;min-width:200px">
+     ${books.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))}</option>`).join("")}
+    </select>
+    <button class="gold" id="addBegBtn">+ Add to Start Here</button>
+   </div>
+   <div id="begList" style="display:flex;gap:8px;flex-wrap:wrap">
+    ${BEGINNER_IDS.map(id=>{const b=books.find(x=>String(x.id)===String(id));return b?`<span class="pill-tag pill-ok" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px">${esc(bt(b))} <button data-rm-beg="${id}" style="border:none;background:none;color:var(--red);padding:0 2px;font-weight:800;cursor:pointer">✕</button></span>`:""}).join("")||`<span class="note">No beginner books selected yet.</span>`}
+   </div>
+  </div>`;
+ }else if(adminSubTab==="events"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>📅 ${tr("events")} (${EVENTS.length})</h2>
+   ${hasPerm("eventsManage")?`<div><button class="gold" id="admAddEv">+ Add Book Event (Review · Interview · Launch · Exhibition...)</button></div>`:""}
+   ${EVENTS.map(ev=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:8px">
+     ${ev.img?`<img src="${esc(ev.img)}" style="width:42px;height:32px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">`:""}
+     <div><span class="pill-tag pill-wait" style="margin-right:4px">${evTypeLabel(ev.type)}</span><b>${esc(ev.t)}</b> <small class="note">(${esc(ev.d)})</small></div>
+    </div>
+    <div style="display:flex;gap:5px">
+     ${hasPerm("eventsManage")?`<button data-adm-edev="${ev.id}" style="padding:3px 10px">✏️ ${tr("edit")}</button>`:""}
+     ${hasPerm("eventsDelete")?`<button data-del-ev="${ev.id}" style="padding:3px 10px;color:var(--red);border-color:var(--red)">${tr("del")}</button>`:""}
+    </div>
+   </div>`).join("")}
+  </div>`;
+ }else if(adminSubTab==="ads"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>📢 Advertisement Banner Settings</h2>
+   <label><input type="checkbox" id="adOn" ${AD_CFG.enabled?"checked":""}> Show Advertisements to Free Users (Hidden for Premium)</label>
+   <label>Ad Headline</label><input id="adT" value="${esc(AD_CFG.title||"")}">
+   <label>Ad Description</label><input id="adB" value="${esc(AD_CFG.body||"")}">
+   <label>Button Text &amp; Link URL</label>
+   <div style="display:flex;gap:8px"><input id="adCta" value="${esc(AD_CFG.cta||"")}" style="width:140px"><input id="adUrl" value="${esc(AD_CFG.url||"")}" placeholder="https://..." style="flex:1"></div>
+   <div><button class="primary" id="svAd">Save Ad</button></div>
+  </div>`;
+ }else if(adminSubTab==="books"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>${tr("books")} (${books.length})</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    ${hasPerm("booksEdit")?`<button class="gold" id="ab">${tr("add")}</button>
+    <button class="gold" id="safeImpBtn">📥 ${li===0?"የተጣሩ መጻሕፍት በብዛት አስገባ (Safe Import)":"Safe Verified Book Importer"}</button>
+    <button id="imp" style="border-color:var(--green);color:var(--green);font-weight:700">📚 Load Full Catalog</button>`:""}
+    ${(hasPerm("booksEdit")&&canUploadMedia())?`<button id="fcov" style="border-color:var(--gold);color:var(--ink);font-weight:700">🖼️ Fetch Book Covers</button>
+    <button id="fastCovBtn" style="border-color:var(--hero);color:var(--hero);font-weight:700">⚡ Fast Bulk Cover Manager</button>`:""}
+    <button id="expJsonBtn" style="border-color:var(--green);color:var(--ink);font-weight:600">💾 Backup Catalog JSON</button>
+   </div>
+   <p class="note" id="impStatus"></p>
+   <input id="af" type="search" placeholder="${tr("search")}" value="${esc(adminFilter)}">
+   <div id="ablist">${(adminFilter?fBooks:fBooks.slice(0,40)).map(row).join("")}${(!adminFilter&&fBooks.length>40)?`<div style="padding-top:8px"><button id="showAllAdmBooks">Show All (${fBooks.length}) Books</button></div>`:""}</div>
+  </div>`;
+ }else if(adminSubTab==="settings"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>${tr("settings")} (Light &amp; Dark Mode Colors, Fonts &amp; Layout)</h2>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+    <div><label>${tr("sitename")}</label><input id="sn" style="width:100%" value="${esc(SET.name||"")}" placeholder="${tr("logo")}"></div>
+    <div><label>${tr("font")}</label><select id="sf" style="width:100%">${FONTS.map(f=>`<option ${SET.font===f?"selected":""}>${f}</option>`).join("")}</select></div>
+   </div>
+   <h3 style="margin-top:8px;font-size:1rem">Light Mode Colors</h3>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+    <div><label>Light Page BG</label><input id="l_bg" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.bg)||SET.pageBg||"#F6F5F2")}"></div>
+    <div><label>Light Card BG</label><input id="l_sf" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.surface)||SET.cardBg||"#FFFFFF")}"></div>
+    <div><label>Light Header BG</label><input id="l_hr" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.hero)||SET.heroBg||"#141B2D")}"></div>
+    <div><label>Light Accent</label><input id="l_gd" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.light&&SET.palettes.light.gold)||SET.accent||"#D99B26")}"></div>
+   </div>
+   <h3 style="margin-top:8px;font-size:1rem">Dark Mode Colors</h3>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+    <div><label>Dark Page BG</label><input id="d_bg" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.bg)||"#0B0F19")}"></div>
+    <div><label>Dark Card BG</label><input id="d_sf" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.surface)||"#131A2B")}"></div>
+    <div><label>Dark Header BG</label><input id="d_hr" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.hero)||"#101626")}"></div>
+    <div><label>Dark Accent</label><input id="d_gd" type="color" style="width:100%;height:38px" value="${esc((SET.palettes&&SET.palettes.dark&&SET.palettes.dark.gold)||"#F0B43C")}"></div>
+   </div>
+   <h3 style="margin-top:8px;font-size:1rem">Home Sections</h3>
+   <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <label><input type="checkbox" id="sShowSpot" ${SET.hideSpot?"":"checked"}> Featured Today</label>
+    <label><input type="checkbox" id="sShowDrops" ${SET.hideDrops?"":"checked"}> New Drops</label>
+    <label><input type="checkbox" id="sShowTop10" ${SET.hideTop10?"":"checked"}> Top 10</label>
+    <label><input type="checkbox" id="sShowBest" ${SET.hideBest?"":"checked"}> Best Selling</label>
+    <label><input type="checkbox" id="sShowPoe" ${SET.hidePoe?"":"checked"}> Poetry</label>
+    <label><input type="checkbox" id="sShowBeg" ${SET.hideBeg?"":"checked"}> Start Here</label>
+    <label><input type="checkbox" id="sShowWorld" ${SET.hideWorld?"":"checked"}> World Literature</label>
+    <label><input type="checkbox" id="sShowFans" ${SET.hideFans?"":"checked"}> Fan Favorites</label>
+    <label><input type="checkbox" id="sShowAuth" ${SET.hideAuth?"":"checked"}> Authors &amp; Poets</label>
+    <label><input type="checkbox" id="sShowEv" ${SET.hideEv?"":"checked"}> Events</label>
+    <label><input type="checkbox" id="sShowPrem" ${SET.hidePrem?"":"checked"}> Premium Banner</label>
+    <label><input type="checkbox" id="sShowAward" ${SET.hideAward?"":"checked"}> Book of the Year Award</label>
+    <label><input type="checkbox" id="sShowComm" ${SET.hideComm?"":"checked"}> Community &amp; Critics Picks</label>
+    <label><input type="checkbox" id="sShowStores" ${SET.hideStores?"":"checked"}> Bookstores</label>
+    <label><input type="checkbox" id="sShowLang" ${SET.hideLang?"":"checked"}> Explore by Language</label>
+    <label><input type="checkbox" id="sShowRecent" ${SET.hideRecent?"":"checked"}> Recently Viewed</label>
+   </div>
+   <h3 style="margin-top:8px;font-size:1rem">Featured Today Background &amp; Blurriness</h3>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+    <div><label>Background Art Source</label><select id="sSpotBgMode" style="width:100%">
+     <option value="auto" ${(SET.spotBgMode||"auto")==="auto"?"selected":""}>Auto (Author Photo / Book Cover)</option>
+     <option value="cover" ${SET.spotBgMode==="cover"?"selected":""}>Book Cover Only</option>
+     <option value="author" ${SET.spotBgMode==="author"?"selected":""}>Author Portrait Only</option>
+     <option value="none" ${SET.spotBgMode==="none"?"selected":""}>Clean Gradient (No Art)</option>
+    </select></div>
+    <div><label>Blurriness Level: <span id="sSpotBlurVal">${SET.spotBlur!==undefined?SET.spotBlur:28}</span>px</label>
+     <input id="sSpotBlur" type="range" min="0" max="60" step="2" style="width:100%" value="${SET.spotBlur!==undefined?SET.spotBlur:28}">
+    </div>
+    <div><label>Art Visibility (Opacity): <span id="sSpotOpVal">${Math.round((SET.spotBgOpacity!==undefined?SET.spotBgOpacity:.55)*100)}</span>%</label>
+     <input id="sSpotOp" type="range" min="0" max="100" step="5" style="width:100%" value="${Math.round((SET.spotBgOpacity!==undefined?SET.spotBgOpacity:.55)*100)}">
+    </div>
+   </div>
+   <h3 style="margin-top:8px;font-size:1rem">Extra Display Settings</h3>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+    <div><label>Default Books Sort</label><select id="sDefSort" style="width:100%"><option value="top" ${SET.defSort==="top"?"selected":""}>Top Rated</option><option value="new" ${SET.defSort==="new"?"selected":""}>Newest</option><option value="az" ${SET.defSort==="az"?"selected":""}>A–Z</option></select></div>
+    <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+     <label><input type="checkbox" id="sHideBeta" ${SET.hideBeta?"checked":""}> Hide Beta Badge</label>
+     <label><input type="checkbox" id="sCompact" ${SET.compact?"checked":""}> Compact Cards</label>
+    </div>
+   </div>
+   <h3 style="margin-top:8px;font-size:1rem">Social Media Links</h3>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
+    <input id="soc_TikTok" placeholder="TikTok URL" value="${esc((SET.socials&&SET.socials.TikTok)||"")}">
+    <input id="soc_Facebook" placeholder="Facebook URL" value="${esc((SET.socials&&SET.socials.Facebook)||"")}">
+    <input id="soc_Telegram" placeholder="Telegram URL" value="${esc((SET.socials&&SET.socials.Telegram)||"")}">
+    <input id="soc_Instagram" placeholder="Instagram URL" value="${esc((SET.socials&&SET.socials.Instagram)||"")}">
+    <input id="soc_YouTube" placeholder="YouTube URL" value="${esc((SET.socials&&SET.socials.YouTube)||"")}">
+    <input id="soc_X" placeholder="X URL" value="${esc((SET.socials&&SET.socials.X)||"")}">
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="primary" id="ss">${tr("save")}</button>
+    <button id="resetSet">Reset Default Colors</button>
+   </div>
+  </div>`;
+ }else if(adminSubTab==="security"){
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <h2>🛡️ Supabase Storage &amp; Security (RLS) Setup</h2>
+   <p class="note" style="margin:0">Run this SQL once in your Supabase <b>SQL Editor</b> to enable the fast <code>media</code> image bucket and lock <code>lib/*</code> writes to Admins &amp; Team members.</p>
+   <textarea id="rlsSqlBox" rows="8" readonly style="font-family:monospace;font-size:.78rem">-- 1. Create public Storage bucket 'media' for fast book covers &amp; profile photos
 insert into storage.buckets (id, name, public)
 values ('media', 'media', true)
 on conflict (id) do nothing;
@@ -3454,7 +3767,7 @@ alter table kv enable row level security;
 create policy "Public read kv" on kv
   for select using (true);
 
-create policy "Users manage own profile & requests" on kv
+create policy "Users manage own profile &amp; requests" on kv
   for all to authenticated
   using (
     path = ('data/users/' || auth.uid()::text || '/me')
@@ -3470,11 +3783,11 @@ create policy "Users manage own profile & requests" on kv
 create or replace function public.is_adefrs_editor()
 returns boolean language sql security definer stable set search_path = public as $$
   select exists (select 1 from public.admins where user_id = auth.uid())
-    or lower(coalesce(auth.jwt()->>'email','')) in ('amanuelytz@gmail.com','amanuelwhitez@gmail.com')
+    or lower(coalesce(auth.jwt()-&gt;&gt;'email','')) in ('amanuelytz@gmail.com','amanuelwhitez@gmail.com')
     or exists (
-      select 1 from public.kv t, jsonb_array_elements(case when jsonb_typeof(t.data->'list')='array' then t.data->'list' else '[]'::jsonb end) m
+      select 1 from public.kv t, jsonb_array_elements(case when jsonb_typeof(t.data-&gt;'list')='array' then t.data-&gt;'list' else '[]'::jsonb end) m
       where t.path = 'lib/team'
-        and lower(trim(both '@' from coalesce(m->>'email',''))) = lower(coalesce(auth.jwt()->>'email',''))
+        and lower(trim(both '@' from coalesce(m-&gt;&gt;'email',''))) = lower(coalesce(auth.jwt()-&gt;&gt;'email',''))
     );
 $$;
 grant execute on function public.is_adefrs_editor() to authenticated;
@@ -3483,26 +3796,78 @@ create policy "Admins and Team manage lib/*" on public.kv
   for all to authenticated
   using (public.is_adefrs_editor())
   with check (public.is_adefrs_editor());</textarea>
-  <div><button class="gold" id="copyRlsSqlBtn">📋 Copy Supabase SQL</button></div>
- </div>`;
+   <div><button class="gold" id="copyRlsSqlBtn">📋 Copy Supabase SQL</button></div>
+  </div>`;
+ }
 
- $("#addTeamBtn").onclick=async()=>{
+ v.innerHTML=`
+ ${window.lastErr?`<div class="panel" style="border-color:var(--red);background:rgba(184,59,59,.1);margin-top:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <div><b style="color:var(--red)">⚠️ Last Supabase Notice:</b> <span class="note" style="color:var(--ink)">${esc(window.lastErr)}</span></div>
+   <button id="clrLastErr" style="padding:3px 10px;font-size:.78rem">Dismiss</button>
+  </div>
+ </div>`:""}
+ <div class="adm-nav-card">
+  <div class="adm-nav-head">
+   <strong style="font-size:1.05rem">⚙️ ${tr("admin")}</strong>
+   <span class="pill-tag ${isCoOwner()?"pill-wait":"pill-ok"}">${isCoOwner()?(li===0?"👑 ባለቤት (Full Owner)":"👑 Full Owner"):(li===0?"🛠️ የቡድን አባል (Team)":"🛠️ Team Member")}</span>
+  </div>
+  <select id="admJumpMob" class="adm-jump-mob" aria-label="Jump to admin section">
+   ${ADM_TABS.map(t=>`<option value="${t.k}" ${t.k===adminSubTab?"selected":""}>${t.ic} ${li===0?t.am:t.en}${t.cnt!==""?` (${t.cnt})`:""}</option>`).join("")}
+  </select>
+  <div class="adm-tabs" id="admTabsBar">
+   ${ADM_TABS.map(t=>`<button type="button" data-admtab="${t.k}" class="${t.k===adminSubTab?"on":""}"><span>${t.ic} ${li===0?t.am:t.en}</span>${t.cnt!==""?`<span class="adm-cnt">${t.cnt}</span>`:""}</button>`).join("")}
+  </div>
+ </div>
+ ${sectionHtml}`;
+
+ // Center active admin tab on mobile scroll strip
+ const admBar=$("#admTabsBar");
+ const actAdmBtn=admBar&&admBar.querySelector("button.on");
+ if(actAdmBtn&&admBar.scrollWidth>admBar.clientWidth){
+  admBar.scrollLeft=Math.max(0,actAdmBtn.offsetLeft-(admBar.clientWidth-actAdmBtn.offsetWidth)/2);
+ }
+ const setAdmSub=k=>{
+  adminSubTab=k;
+  try{localStorage.setItem("adafrus_admin_tab",k)}catch(_){}
+  adminView(v);
+ };
+ v.querySelectorAll("[data-admtab]").forEach(b=>b.onclick=()=>setAdmSub(b.dataset.admtab));
+ if($("#admJumpMob"))$("#admJumpMob").onchange=e=>setAdmSub(e.target.value);
+ if($("#clrLastErr"))$("#clrLastErr").onclick=()=>{window.lastErr="";render()};
+ if($("#admRefreshReqs"))$("#admRefreshReqs").onclick=()=>{adminFetchAt=0;adminView(v);showToast(li===0?"🔄 በማደስ ላይ...":"🔄 Refreshing...",false,1500)};
+
+ // Bind handlers only for currently active partition
+ if($("#addTeamBtn"))$("#addTeamBtn").onclick=async()=>{
   const rawId=$("#tmEmail").value.trim();
   const cleanId=rawId.toLowerCase().replace(/^@/,"");
   if(!cleanId)return;
   const via=$("#tmVia").value;
   const nmVal=$("#tmName").value.trim()||rawId;
-  if(!TEAM.some(x=>String(x.email||"").toLowerCase().replace(/^@/,"")===cleanId))TEAM.push({email:rawId,via,name:nmVal,role:"editor",t:Date.now()});
-  await W("lib/team",{list:TEAM});
-  render();
+  const pre=$("#tmPreset").value;
+  let existingIdx=TEAM.findIndex(x=>String(x.email||"").toLowerCase().replace(/^@/,"")===cleanId);
+  if(existingIdx===-1){
+   let perms=defaultTeamPerms(false),isOwn=false,title="Editor";
+   if(pre==="owner"){isOwn=true;perms=defaultTeamPerms(true);title="Co-Owner"}
+   else if(pre==="moderator"){TEAM_PERMS.forEach(p=>{perms[p.k]=false});perms.moderateCommunity=true;perms.eventsManage=true;perms.postMedia=true;title="Moderator"}
+   else if(pre==="editor"){perms.booksEdit=true;perms.postMedia=true;perms.authorsManage=true;perms.eventsManage=true;perms.shelvesManage=true}
+   TEAM.push({email:rawId,via,name:nmVal,role:isOwn?"owner":"editor",title,isOwner:isOwn,perms,t:Date.now()});
+   existingIdx=TEAM.length-1;
+   await W("lib/team",{list:TEAM});
+   render();
+   if(pre==="custom")openTeamPermissionsModal(existingIdx);
+   else showToast(li===0?"✓ የቡድን አባሉ ተጨምሯል!":"✓ Team member added!");
+  }else{
+   openTeamPermissionsModal(existingIdx);
+  }
  };
+ v.querySelectorAll("[data-perm-tm]").forEach(b=>b.onclick=()=>openTeamPermissionsModal(+b.dataset.permTm));
  v.querySelectorAll("[data-del-tm]").forEach(b=>b.onclick=async()=>{
   TEAM.splice(+b.dataset.delTm,1);
   await W("lib/team",{list:TEAM});
   render();
  });
- if($("#clrLastErr"))$("#clrLastErr").onclick=()=>{window.lastErr="";render()};
- if($("#admRefreshReqs"))$("#admRefreshReqs").onclick=()=>{adminFetchAt=0;adminView(v);showToast(li===0?"🔄 በማደስ ላይ...":"🔄 Refreshing...",false,1500)};
+
  let msTimer=null;
  if($("#memSearch"))$("#memSearch").oninput=e=>{
   adminMemberSearch=e.target.value;
@@ -3533,7 +3898,8 @@ create policy "Admins and Team manage lib/*" on public.kv
   const idx=+b.dataset.delMem;
   if(idx>-1){MEMBERS_LOG.splice(idx,1);await W("lib/members",{list:MEMBERS_LOG.slice(0,300)});render()}
  });
- $("#ab").onclick=()=>{pendingNewDropMode=false;editBook(null)};
+
+ if($("#ab"))$("#ab").onclick=()=>{pendingNewDropMode=false;editBook(null)};
  if($("#newDropBookBtn"))$("#newDropBookBtn").onclick=()=>{pendingNewDropMode=true;editBook(null)};
  if($("#addTop10Btn"))$("#addTop10Btn").onclick=async()=>{
   const id=+$("#top10BookSel").value;
@@ -3558,7 +3924,8 @@ create policy "Admins and Team manage lib/*" on public.kv
   TOP10_IDS=TOP10_IDS.filter(x=>String(x)!==id);
   render();await W("lib/top10",{ids:TOP10_IDS});showToast(li===0?"✓ ከምርጥ 10 ተወግዷል":"✓ Removed from Top 10");
  });
- $("#addDropBtn").onclick=async()=>{
+
+ if($("#addDropBtn"))$("#addDropBtn").onclick=async()=>{
   const id=+$("#dropBookSel").value;
   if(id&&!DROP_IDS.some(x=>String(x)===String(id))){DROP_IDS.unshift(id);await W("lib/drops",{ids:DROP_IDS});render()}
  };
@@ -3577,7 +3944,8 @@ create policy "Admins and Team manage lib/*" on public.kv
   await W("lib/drops",{ids:DROP_IDS});
   render();
  });
- $("#addBegBtn").onclick=async()=>{
+
+ if($("#addBegBtn"))$("#addBegBtn").onclick=async()=>{
   const id=+$("#begBookSel").value;
   if(id&&!BEGINNER_IDS.includes(id)){BEGINNER_IDS.push(id);await W("lib/beginners",{ids:BEGINNER_IDS});render()}
  };
@@ -3587,32 +3955,38 @@ create policy "Admins and Team manage lib/*" on public.kv
   await W("lib/beginners",{ids:BEGINNER_IDS});
   render();
  });
- $("#admAddEv").onclick=()=>editEventModal(null);
+
+ if($("#admAddEv"))$("#admAddEv").onclick=()=>editEventModal(null);
  v.querySelectorAll("[data-adm-edev]").forEach(b=>b.onclick=()=>editEventModal(+b.dataset.admEdev));
- if($("#admAddAuthorBtn"))$("#admAddAuthorBtn").onclick=()=>openAddAuthorModal();
- $("#admAddCr").onclick=()=>editCriticModal(null);
- $("#admAddSt").onclick=()=>editStoreModal(null);
- v.querySelectorAll("[data-ed-cr]").forEach(b=>b.onclick=()=>editCriticModal(+b.dataset.edCr));
- v.querySelectorAll("[data-del-cr]").forEach(b=>b.onclick=async()=>{CR.splice(+b.dataset.delCr,1);await W("lib/critics",{list:CR});render()});
- v.querySelectorAll("[data-ed-st]").forEach(b=>b.onclick=()=>editStoreModal(+b.dataset.edSt));
- v.querySelectorAll("[data-del-st]").forEach(b=>b.onclick=async()=>{ST.splice(+b.dataset.delSt,1);await W("lib/stores",{list:ST});render()});
- let afTimer=null;
- if($("#showAllAdmBooks"))$("#showAllAdmBooks").onclick=()=>{$("#ablist").innerHTML=fBooks.map(row).join("");v.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>editBook(+x.dataset.e));v.querySelectorAll("[data-d]").forEach(x=>x.onclick=async()=>{const idx=books.findIndex(b=>b.id==x.dataset.d);if(idx>-1){books.splice(idx,1);render();await saveBooks()}})};
- $("#af").oninput=e=>{adminFilter=e.target.value;const p=e.target.selectionStart;clearTimeout(afTimer);afTimer=setTimeout(()=>adminView(v).then(()=>{if($("#af")){$("#af").focus();$("#af").setSelectionRange(p,p)}}),110)};
- v.querySelectorAll("[data-eda]").forEach(b=>b.onclick=()=>editAuthorMeta(b.dataset.eda,b.dataset.edae));
- v.querySelectorAll("[data-adm-addbk]").forEach(b=>b.onclick=()=>editBook(null,false,{a:b.dataset.admAddbk,ae:b.dataset.admAddbke}));
- v.querySelectorAll("[data-adm-dela]").forEach(b=>b.onclick=()=>openDeleteAuthorModal(b.dataset.admDela,b.dataset.admDelae));
  v.querySelectorAll("[data-del-ev]").forEach(b=>b.onclick=async()=>{
   const idx=EVENTS.findIndex(x=>x.id==b.dataset.delEv);
   if(idx>-1){EVENTS.splice(idx,1);await W("lib/events",{list:EVENTS});render()}
  });
- $("#svAd").onclick=async()=>{
+
+ if($("#admAddAuthorBtn"))$("#admAddAuthorBtn").onclick=()=>openAddAuthorModal();
+ v.querySelectorAll("[data-eda]").forEach(b=>b.onclick=()=>editAuthorMeta(b.dataset.eda,b.dataset.edae));
+ v.querySelectorAll("[data-adm-addbk]").forEach(b=>b.onclick=()=>editBook(null,false,{a:b.dataset.admAddbk,ae:b.dataset.admAddbke}));
+ v.querySelectorAll("[data-adm-dela]").forEach(b=>b.onclick=()=>openDeleteAuthorModal(b.dataset.admDela,b.dataset.admDelae));
+
+ if($("#admAddCr"))$("#admAddCr").onclick=()=>editCriticModal(null);
+ v.querySelectorAll("[data-ed-cr]").forEach(b=>b.onclick=()=>editCriticModal(+b.dataset.edCr));
+ v.querySelectorAll("[data-del-cr]").forEach(b=>b.onclick=async()=>{CR.splice(+b.dataset.delCr,1);await W("lib/critics",{list:CR});render()});
+
+ if($("#admAddSt"))$("#admAddSt").onclick=()=>editStoreModal(null);
+ v.querySelectorAll("[data-ed-st]").forEach(b=>b.onclick=()=>editStoreModal(+b.dataset.edSt));
+ v.querySelectorAll("[data-del-st]").forEach(b=>b.onclick=async()=>{ST.splice(+b.dataset.delSt,1);await W("lib/stores",{list:ST});render()});
+
+ if($("#svAd"))$("#svAd").onclick=async()=>{
   AD_CFG={enabled:$("#adOn").checked,title:$("#adT").value.trim(),body:$("#adB").value.trim(),cta:$("#adCta").value.trim(),url:$("#adUrl").value.trim()};
   await W("lib/ads",AD_CFG);
+  showToast(li===0?"✓ ማስታወቂያው ተቀምጧል!":"✓ Ad settings saved!");
   render();
  };
 
- $("#imp").onclick=async()=>{
+ let afTimer=null;
+ if($("#showAllAdmBooks"))$("#showAllAdmBooks").onclick=()=>{$("#ablist").innerHTML=fBooks.map(row).join("");v.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>editBook(+x.dataset.e));v.querySelectorAll("[data-d]").forEach(x=>x.onclick=async()=>{const idx=books.findIndex(b=>b.id==x.dataset.d);if(idx>-1){books.splice(idx,1);render();await saveBooks()}})};
+ if($("#af"))$("#af").oninput=e=>{adminFilter=e.target.value;const p=e.target.selectionStart;clearTimeout(afTimer);afTimer=setTimeout(()=>adminView(v).then(()=>{if($("#af")){$("#af").focus();$("#af").setSelectionRange(p,p)}}),110)};
+ if($("#imp"))$("#imp").onclick=async()=>{
   $("#imp").disabled=true;$("#imp").textContent="⏳ Merging...";
   const existingKeys=new Set();
   books.forEach(b=>{
@@ -3636,8 +4010,7 @@ create policy "Admins and Team manage lib/*" on public.kv
   showToast(added?(li===0?`✓ ${added} ተጨማሪ መጻሕፍት በደህና ገብተዋል`:`✓ Safely added ${added} missing starter books`):(li===0?"ሁሉም ቀድሞውኑ አሉ":"All starter books are already in your catalog"));
   render();
  };
-
- $("#fcov").onclick=async()=>{
+ if($("#fcov"))$("#fcov").onclick=async()=>{
   $("#fcov").disabled=true;
   let found=0;
   for(let i=0;i<books.length;i+=4){
@@ -3654,6 +4027,17 @@ create policy "Admins and Team manage lib/*" on public.kv
   $("#impStatus").textContent=`✓ Done! Found and saved ${found} book covers. Tap Edit on any book to search Ethio Book Review, Google Images, Facebook, or TikTok and paste its cover!`;
   $("#fcov").disabled=false;
   render();
+ };
+ v.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>editBook(+x.dataset.e));
+ v.querySelectorAll("[data-d]").forEach(x=>x.onclick=async()=>{
+  const idx=books.findIndex(b=>b.id==x.dataset.d);
+  if(idx>-1){books.splice(idx,1);render();await saveBooks()}
+ });
+ if($("#fastCovBtn"))$("#fastCovBtn").onclick=()=>openFastCoverManager();
+ if($("#safeImpBtn"))$("#safeImpBtn").onclick=()=>openSafeBookImporter();
+ if($("#expJsonBtn"))$("#expJsonBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify({books,events:EVENTS,critics:CR,stores:ST,settings:SET,authors:AUTH_META},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="adefrs-backup.json";a.click();
  };
 
  v.querySelectorAll("[data-v]").forEach(x=>x.onclick=async()=>{
@@ -3694,23 +4078,13 @@ create policy "Admins and Team manage lib/*" on public.kv
   await W("submissions/"+m.id,{...m,status:"rejected"});
   render();
  });
- v.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>editBook(+x.dataset.e));
- v.querySelectorAll("[data-d]").forEach(x=>x.onclick=async()=>{
-  const idx=books.findIndex(b=>b.id==x.dataset.d);
-  if(idx>-1){books.splice(idx,1);render();await saveBooks()}
- });
- $("#fastCovBtn").onclick=()=>openFastCoverManager();
- if($("#safeImpBtn"))$("#safeImpBtn").onclick=()=>openSafeBookImporter();
- $("#expJsonBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify({books,events:EVENTS,critics:CR,stores:ST,settings:SET,authors:AUTH_META},null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="adefrs-backup.json";a.click();
- };
- $("#resetSet").onclick=async()=>{SET={};document.documentElement.removeAttribute("style");await W("lib/settings",SET);render()};
+
+ if($("#resetSet"))$("#resetSet").onclick=async()=>{SET={};document.documentElement.removeAttribute("style");await W("lib/settings",SET);render()};
  if($("#copyRlsSqlBtn"))$("#copyRlsSqlBtn").onclick=()=>{navigator.clipboard.writeText($("#rlsSqlBox").value);$("#copyRlsSqlBtn").textContent="✓ Copied SQL!"};
  if($("#sSpotBgMode"))$("#sSpotBgMode").onchange=e=>{SET.spotBgMode=e.target.value;applySet()};
  if($("#sSpotBlur"))$("#sSpotBlur").oninput=e=>{SET.spotBlur=Number(e.target.value);if($("#sSpotBlurVal"))$("#sSpotBlurVal").textContent=e.target.value;applySet()};
  if($("#sSpotOp"))$("#sSpotOp").oninput=e=>{SET.spotBgOpacity=Number(e.target.value)/100;if($("#sSpotOpVal"))$("#sSpotOpVal").textContent=e.target.value;applySet()};
- $("#ss").onclick=async()=> {
+ if($("#ss"))$("#ss").onclick=async()=>{
   const socials={};
   ["TikTok","Facebook","Telegram","Instagram","YouTube","X"].forEach(s=>{const val=$("#soc_"+s).value.trim();if(val)socials[s]=val});
   const palettes={
@@ -3729,13 +4103,12 @@ create policy "Admins and Team manage lib/*" on public.kv
    defSort:$("#sDefSort").value,hideBeta:$("#sHideBeta").checked,compact:$("#sCompact").checked,socials};
   sort=SET.defSort||sort;
   applySet();render();await W("lib/settings",SET);
+  showToast(li===0?"✓ የድር ጣቢያ ቅንብር ተቀምጧል!":"✓ Site settings saved!");
  };
  }catch(err){
   v.innerHTML=`<div class="panel" style="margin-top:16px;border-color:var(--red)"><h2>⚠️ Admin View Error</h2><pre style="white-space:pre-wrap;font-size:.82rem">${esc(String(err&&err.stack||err))}</pre></div>`;
  }
-
 }
-
 let VER=[],subMode=false,fi=0,viewed=[];
 function loadLocal(){try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
  if(m["lib/books"]&&Array.isArray(m["lib/books"].list))books.splice(0,books.length,...m["lib/books"].list.map(b=>({...b,a:normAuthor(b.a)})));
@@ -4073,7 +4446,7 @@ const postH=p=>{
   <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
    <button data-lk="${p.i}" style="padding:3px 11px;font-size:.82rem">❤ ${p.l}</button>
    <button data-rep-toggle="${p.i}" style="padding:3px 11px;font-size:.82rem">💬 Reply (${replies.length})</button>
-   ${(canOwn||isAdmin)?`<button data-edit-post="${p.i}" style="padding:3px 10px;font-size:.78rem">✏️ ${tr("edit")}</button><button data-del-post="${p.i}" style="padding:3px 10px;font-size:.78rem;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}
+   ${(canOwn||hasPerm("moderateCommunity"))?`<button data-edit-post="${p.i}" style="padding:3px 10px;font-size:.78rem">✏️ ${tr("edit")}</button><button data-del-post="${p.i}" style="padding:3px 10px;font-size:.78rem;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}
   </div>
   ${replies.length?`<div style="margin-top:8px;padding-left:12px;border-left:2px solid var(--gold);display:grid;gap:4px">${replies.map(r=>`<div style="font-size:.85rem"><b>${esc(r.u)}:</b> ${esc(r.x)}</div>`).join("")}</div>`:""}
   <div id="repBox-${p.i}" style="display:none;margin-top:8px;gap:6px">
@@ -4160,7 +4533,7 @@ VIEWS.feed=v=>{v.innerHTML=`<h2 class="sec">${tr("feed")}</h2>
    ${feedDraftImgStatus?`<small class="note">${esc(feedDraftImgStatus)}</small>`:""}
   </div>`:""}
   <div class="composer-tools">
-   <label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Photo"}<input type="file" id="fdImgFile" accept="image/*" style="display:none"></label>
+   ${canUploadMedia()?`<label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Photo"}<input type="file" id="fdImgFile" accept="image/*" style="display:none"></label>`:""}
    <select id="fb" style="flex:1;min-width:170px"><option value="0">— Tag a book or poem (optional) —</option>${books.map(b=>`<option value="${b.id}" ${b.id==feedDraftBook?"selected":""}>${esc(bt(b))} (${esc(ba(b))})</option>`).join("")}</select>
    <button class="gold" id="fpost" ${feedUploading?"disabled":""}>${feedUploading?"⏳ Uploading...":tr("post")}</button>
   </div>
@@ -4210,7 +4583,7 @@ document.addEventListener("click",async e=>{
  const rs=e.target.closest("[data-rep-send]");if(rs){if(!user)return openLogin("in");const id=rs.dataset.repSend;const inp=document.getElementById("repIn-"+id);const txt=inp&&inp.value.trim();if(!txt)return;const p=feed.find(x=>x.i==id);if(p){p.c=p.c||[];p.c.push({u:user.name,x:txt});render()}return}
  const zm=e.target.closest("[data-zoom-img]");if(zm){openPhotoLightbox(zm.dataset.zoomImg);return}
  const ep=e.target.closest("[data-edit-post]");if(ep){openEditPostModal(ep.dataset.editPost);return}
- const dp=e.target.closest("[data-del-post]");if(dp){const pid=dp.dataset.delPost;const idx=feed.findIndex(x=>String(x.i)===String(pid));if(idx>-1){const p=feed[idx];const canOwn=!!(user&&((p.uid&&p.uid===user.id)||p.u===user.name));if(isAdmin||canOwn){feed.splice(idx,1);if(SB&&typeof pid==="string"&&pid.includes("-"))await SB.from("posts").delete().eq("id",pid);render()}}return}
+ const dp=e.target.closest("[data-del-post]");if(dp){const pid=dp.dataset.delPost;const idx=feed.findIndex(x=>String(x.i)===String(pid));if(idx>-1){const p=feed[idx];const canOwn=!!(user&&((p.uid&&p.uid===user.id)||p.u===user.name));if(hasPerm("moderateCommunity")||canOwn){feed.splice(idx,1);if(SB&&typeof pid==="string"&&pid.includes("-"))await SB.from("posts").delete().eq("id",pid);render()}}return}
  const k=e.target.closest("[data-lk]");if(k){const p=feed.find(x=>x.i==k.dataset.lk);if(p){p.l++;if(SB&&typeof p.i==="string")SB.rpc("bump_like",{pid:p.i});render()}}
 });
 
@@ -4413,14 +4786,31 @@ function homeView(v){
 
 // ===== Shared database (Supabase) =====
 const SB_URL="https://igjiwfnlnvlrwwjevesn.supabase.co",SB_KEY="sb_publishable_1wo3z5Am8fbmpM1HsmAWmQ_w-bz2ps0";
-let SB=null;try{if(window.supabase&&!SB_URL.startsWith("PASTE"))SB=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+const sbAuthStorage={
+ getItem:k=>{try{return rememberMe?(localStorage.getItem(k)||sessionStorage.getItem(k)):(sessionStorage.getItem(k)||localStorage.getItem(k))}catch(e){return null}},
+ setItem:(k,v)=>{try{if(rememberMe){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}}catch(e){}},
+ removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}
+};
+let SB=null;
+try{
+ if(window.supabase&&!SB_URL.startsWith("PASTE")){
+  SB=window.supabase.createClient(SB_URL,SB_KEY,{
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:sbAuthStorage}
+  });
+ }
+}catch(e){}
 const ago=t=>{const m=(Date.now()-new Date(t))/6e4;return m<60?Math.max(1,Math.round(m))+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
 const mkDB=()=>({doc:p=>({get:async()=>{const r=await SB.from("kv").select("data").eq("path",p).maybeSingle();return{exists:!!r.data,data:()=>r.data&&r.data.data}},set:async d=>{const r=await SB.from("kv").upsert({path:p,data:d});if(r.error)throw r.error}}),collection:c=>({get:async()=>{const r=await SB.from("kv").select("path,data").like("path",c+"/%");return{docs:(r.data||[]).map(x=>({id:x.path.split("/")[1],data:()=>x.data}))}}})});
 async function sbAuth(up,em,pw,n,role){
  const r=up?await SB.auth.signUp({email:em,password:pw,options:{data:{name:n,role}}}):await SB.auth.signInWithPassword({email:em,password:pw});
  if(r.error){$("#lerr").textContent=r.error.message;return}
  if(!r.data.session){$("#lerr").textContent="Check your email to confirm, then log in.";return}
- $("#login").close();await afterAuth(r.data.session)}
+ if(rememberMe&&window.PasswordCredential&&navigator.credentials&&navigator.credentials.store){
+  try{await navigator.credentials.store(new PasswordCredential({id:em,password:pw,name:n||em}))}catch(_){}
+ }
+ $("#login").close();await afterAuth(r.data.session);
+ showToast(rememberMe?(li===0?"✓ ገብተዋል — መለያዎ በዚህ መሣሪያ ላይ ታውሷል":"✓ Signed in — Remembered on this device"):(li===0?"✓ ገብተዋል (ለዚህ ጊዜ ብቻ)":"✓ Signed in (this session only)"));
+}
 const CORE_KV_PATHS=["lib/settings","lib/drops","lib/top10","lib/books","lib/covers","lib/beginners"];
 const EXTRA_KV_PATHS=["lib/authors","lib/notes","lib/verified","lib/events","lib/ads","lib/critics","lib/stores","lib/team","lib/members"];
 const LIVE_CACHE_VER="v2";
@@ -4528,11 +4918,14 @@ async function afterAuth(ses,preCore){
    const uMail=String(u.email||"").trim().toLowerCase();isAdmin=!!a.data||uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com";if(a.error)window.lastErr="admins: "+a.error.message;
    if(me.exists){const d=me.data();if(d.name&&!m.name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
    else{userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}
-   try{localStorage.setItem("adafrus_user",JSON.stringify(user))}catch(e){}
+   try{
+    if(rememberMe){localStorage.setItem("adafrus_user",JSON.stringify(user));sessionStorage.removeItem("adafrus_user")}
+    else{sessionStorage.setItem("adafrus_user",JSON.stringify(user));localStorage.removeItem("adafrus_user")}
+   }catch(e){}
    myVote=mv.data?mv.data.book_id:null;
   }else{
    user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;
-   try{localStorage.removeItem("adafrus_user")}catch(e){}
+   try{localStorage.removeItem("adafrus_user");sessionStorage.removeItem("adafrus_user")}catch(e){}
   }
   await loadShared(coreTask);
  }catch(e){window.lastErr=String(e&&e.message||e);try{loadLocal()}catch(_){}}
