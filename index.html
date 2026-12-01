@@ -370,11 +370,62 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 }
 
 /* Event Poster Media & Toast Notifications */
-.ev-poster{margin:-16px -16px 4px -16px;border-radius:15px 15px 0 0;overflow:hidden;background:var(--hero-dark);cursor:zoom-in;border-bottom:1px solid var(--line)}
-.ev-poster img{display:block;width:100%;max-height:260px;object-fit:cover}
-.ev-poster.fit-natural img{object-fit:contain;max-height:300px}
-.ev-poster.fit-wide img{aspect-ratio:16/9;object-fit:cover}
-.ev-poster.fit-square img{aspect-ratio:1/1;object-fit:cover;max-height:300px}
+.ev-card{overflow:hidden}
+.ev-poster{position:relative;width:100%;margin:0 0 4px 0;border-radius:12px;overflow:hidden;background:var(--surface2);cursor:zoom-in;border:1px solid var(--line)}
+.ev-poster img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--hero-dark)}
+.ev-poster.fit-natural img{width:100%;height:auto;max-height:520px;object-fit:contain}
+.ev-poster.fit-wide img{width:100%;aspect-ratio:16/9;object-fit:cover;max-height:360px}
+.ev-poster.fit-square img{width:100%;aspect-ratio:1/1;object-fit:cover;max-height:420px}
+.ev-poster .ev-zoom-pill{position:absolute;right:8px;bottom:8px;background:rgba(13,18,31,.78);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,.2)}
+
+/* Dark mode bottom nav active tab contrast */
+:root[data-theme="dark"] #bn button.on{color:var(--gold);background:rgba(240,180,60,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bn button.on{color:var(--gold);background:rgba(240,180,60,.16)}}
+
+/* Full Mobile-First Customization: Clean Swipeable Tabs, Full-Width Posters & Readable Cards */
+@media (max-width:860px){
+  #tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:10px 0 6px;scroll-snap-type:x proximity}
+  #tabs::-webkit-scrollbar{display:none}
+  #tabs button{flex:0 0 auto;white-space:nowrap;padding:6px 13px;font-size:.82rem;background:var(--surface);border-color:var(--line);scroll-snap-align:start}
+  #tabs button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+}
+@media (max-width:640px){
+  main{padding:0 12px 74px}
+  h2.sec{font-size:1.14rem;margin:22px 0 10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .row{gap:10px;padding-bottom:8px}
+  .row .card,.t10{width:142px}
+  .meta{padding:8px 9px;gap:2px}
+  .meta strong{font-size:.86rem}
+  .meta small{font-size:.75rem}
+  .authors{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .authors .card{padding:12px 10px!important}
+  .authors .av{width:64px!important;height:64px!important;font-size:1.3rem}
+  .ev-grid{grid-template-columns:1fr;gap:14px}
+  .ev-card{padding:14px}
+  .ev-poster,.ev-poster.fit-wide,.ev-poster.fit-square,.ev-poster.fit-natural{border-radius:12px}
+  .ev-poster img,.ev-poster.fit-wide img,.ev-poster.fit-natural img{width:100%;height:auto;aspect-ratio:auto;max-height:500px;object-fit:contain}
+  .ev-poster.fit-square img{width:100%;aspect-ratio:1/1;object-fit:cover;max-height:420px}
+  .post-media img{width:100%;height:auto;max-height:480px;object-fit:contain}
+  .panel{padding:14px;border-radius:14px;gap:10px}
+  .award,.prem-ban,.mapcard{padding:16px;border-radius:15px}
+  .award h3,.prem-ban h3{font-size:1.18rem}
+  dialog{width:calc(100% - 16px);max-height:92vh;border-radius:16px}
+  .dl{padding:15px;gap:12px}
+  .top{gap:12px;align-items:flex-start}
+  .top .cover{width:92px}
+  .top>div{min-width:0;flex:1}
+  .top h2{font-size:1.18rem;word-break:break-word}
+  .tools{gap:8px;margin:10px 0}
+  input,select,textarea{font-size:15px;padding:8px 11px}
+}
+/* Safe Verified Book Importer Modal Styling */
+.imp-item{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.imp-item.dup{opacity:.6;border-style:dashed}
+.imp-thumb{width:52px;height:76px;border-radius:6px;object-fit:cover;flex:none;background:var(--hero-dark);border:1px solid var(--line)}
+.imp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.imp-tabs button{padding:6px 12px;font-size:.82rem;background:var(--surface2)}
+.imp-tabs button.on{background:var(--hero);color:#fff;border-color:var(--hero);font-weight:700}
 #toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(16px);z-index:10000;background:var(--hero);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red);border-color:#FCA5A5}
@@ -1064,7 +1115,12 @@ function render(){
    whoEl.style.display=user?"inline-block":"none";
    whoEl.onclick=()=>{if(user){tab="profile";render();scrollTo(0,0)}};
   }
-  $("#tabs").innerHTML=tabsL().map(k=>`<button data-t="${k}" class="${k===tab?"on":""}">${tr(k)}</button>`).join("");
+  const tabsEl=$("#tabs");
+  tabsEl.innerHTML=tabsL().map(k=>`<button data-t="${k}" class="${k===tab?"on":""}">${tr(k)}</button>`).join("");
+  const actTabBtn=tabsEl.querySelector("button.on");
+  if(actTabBtn&&tabsEl.scrollWidth>tabsEl.clientWidth){
+   tabsEl.scrollLeft=Math.max(0,actTabBtn.offsetLeft-(tabsEl.clientWidth-actTabBtn.offsetWidth)/2);
+  }
   const v=$("#view");
   if(tab==="home"){homeView(v);clearTimeout(window._hydT);window._hydT=setTimeout(hydrateVisibleCovers,1800);return}
   if(VIEWS[tab]){VIEWS[tab](v);return}
@@ -1390,6 +1446,309 @@ function openFastCoverManager(){
   const id=+fi.dataset.fcmFile;
   fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=await uploadMediaFile(f,"covers",420);if(u)applyCov(id,u)};
  });
+ if(!$("#bk").open)$("#bk").showModal();
+}
+
+
+// Safe Verified Book & Author Bulk Importer (Append-Only — NEVER overwrites or deletes existing books!)
+function openSafeBookImporter(){
+ if(!canEditContent())return;
+ setModalEditing(true);
+ let impTab="search",qText="",mustCover=true,mustPub=true,skipDup=true,defLang="am",defGenre="fic",busy=false,statusMsg="",results=[],bulkRaw="",bulkPreview=[],jsonFileStatus="";
+ const normKey=s=>String(s||"").trim().toLowerCase().replace(/[\s\u200B]+/g," ");
+ const isDupBook=(t,e)=>{
+  const tk=normKey(t),ek=normKey(e);
+  return books.some(b=>{
+   const btK=normKey(b.t),beK=normKey(b.e);
+   return (tk&&(tk===btK||tk===beK))||(ek&&(ek===btK||ek===beK));
+  });
+ };
+ const detectLang=(title,apiLang)=>{
+  if(/[\u1200-\u137F]/.test(String(title||"")))return "am";
+  if(apiLang==="am"||apiLang==="om"||apiLang==="ti"||apiLang==="en")return apiLang;
+  return defLang;
+ };
+ const guessGenre=(cats)=>{
+  const c=String(cats||"").toLowerCase();
+  if(c.includes("poet"))return "poe";
+  if(c.includes("hist"))return "his";
+  if(c.includes("polit"))return "pol";
+  if(c.includes("bio")||c.includes("memoir"))return "aut";
+  if(c.includes("philos"))return "phi";
+  if(c.includes("relig")||c.includes("faith")||c.includes("christ")||c.includes("islam"))return "fai";
+  if(c.includes("sci-fi")||c.includes("science fiction"))return "sf";
+  if(c.includes("fantas"))return "fan";
+  if(c.includes("roman"))return "rom";
+  if(c.includes("myster")||c.includes("crime")||c.includes("thril"))return "mys";
+  if(c.includes("child")||c.includes("juven"))return "kid";
+  if(c.includes("self")||c.includes("psych"))return "slf";
+  if(c.includes("busin")||c.includes("econ"))return "biz";
+  if(c.includes("comp")||c.includes("tech"))return "tec";
+  if(c.includes("scien"))return "sci";
+  if(c.includes("folk")||c.includes("cultur"))return "fol";
+  if(c.includes("humor")||c.includes("comed"))return "hum";
+  return defGenre;
+ };
+ const safeAppendBooks=async(items)=>{
+  const toAdd=items.filter(x=>x&&x.checked&&!isDupBook(x.t,x.e));
+  if(!toAdd.length){showToast(li===0?"የሚገባ አዲስ መጽሐፍ አልተመረጠም":"No new books selected",true);return}
+  let addedCount=0;
+  const palette=["#141B2D","#1F4E46","#243B5E","#4A3728","#4A2535","#1E4D6B","#364536","#5E491E"];
+  toAdd.forEach((x,idx)=>{
+   const canonA=normAuthor(x.a||x.ae||"—");
+   const newB={
+    id:nid++,
+    t:(x.t||x.e||"").trim(),
+    e:(x.e&&x.e!==x.t)?x.e.trim():"",
+    a:canonA,
+    ae:(x.ae||canonA).trim(),
+    l:x.l||detectLang(x.t||x.e,x.apiLang),
+    g:x.g||defGenre,
+    y:Number(x.y)||currentEthYear(),
+    pages:Number(x.pages)||0,
+    pub:(x.pub||"").trim(),
+    isbn:(x.isbn||"").trim(),
+    c:palette[(nid+idx)%palette.length],
+    s:(x.s||"").trim(),
+    se:(x.se||"").trim(),
+    img:(x.img||"").trim(),
+    r:[0,0],r0:[0,0],rare:0
+   };
+   books.push(newB);
+   revs[newB.id]=[];
+   if(newB.img){
+    BOOK_COVERS[String(newB.id)]=newB.img;
+    if(newB.t)BOOK_COVERS[newB.t]=newB.img;
+    if(newB.e)BOOK_COVERS[newB.e]=newB.img;
+   }
+   if(canonA&&canonA!=="—"&&!AUTH_META[canonA]){
+    AUTH_META[canonA]={ae:newB.ae||canonA,ver:false,bio:"",img:"",bg:"#141B2D",bgImg:""};
+   }
+   addedCount++;
+  });
+  setModalEditing(false);
+  $("#bk").close();
+  render();
+  showToast(li===0?`⏳ ${addedCount} መጻሕፍት በማስቀመጥ ላይ...`:`⏳ Saving ${addedCount} verified books...`,false,6000);
+  window.lastErr="";
+  Promise.all([
+   saveBooks(false),
+   W("lib/covers",{map:BOOK_COVERS}),
+   W("lib/authors",AUTH_META)
+  ]).then(()=>{
+   if(window.lastErr)showToast("⚠️ Saved locally, Supabase notice: "+window.lastErr,true,5000);
+   else showToast(li===0?`✓ ${addedCount} የተረጋገጡ መጻሕፍት ሳይነኩ ተጨምረዋል!`:`✓ Safely imported ${addedCount} verified books!`);
+  });
+ };
+
+ const runVerifiedSearch=async(queryStr)=>{
+  const q=String(queryStr||"").trim();
+  if(!q)return;
+  busy=true;statusMsg=li===0?"🔍 Google Books እና Open Library ላይ የተረጋገጡ መጻሕፍትን በመፈለግ ላይ...":"🔍 Searching verified published books on Google Books & Open Library...";
+  results=[];drawImp();
+  const found=[],seenLocal=new Set();
+  const addCandidate=cand=>{
+   const k=normKey(cand.t||cand.e)+"|"+normKey(cand.a||cand.ae);
+   if(!cand.t||seenLocal.has(k))return;
+   if(mustCover&&!cand.img)return;
+   if(mustPub&&!cand.isbn&&!cand.pub&&!cand.pages)return;
+   seenLocal.add(k);
+   const dup=isDupBook(cand.t,cand.e);
+   if(skipDup&&dup)return;
+   found.push({...cand,dup,checked:!dup});
+  };
+  try{
+   const [gbRes,olRes]=await Promise.allSettled([
+    fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&printType=books&maxResults=20`).then(r=>r.ok?r.json():null),
+    fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=15`).then(r=>r.ok?r.json():null)
+   ]);
+   const gbData=gbRes.status==="fulfilled"?gbRes.value:null;
+   (gbData&&gbData.items||[]).forEach(item=>{
+    const vi=item&&item.volumeInfo;if(!vi||!vi.title)return;
+    const links=vi.imageLinks||{};
+    const imgRaw=links.thumbnail||links.smallThumbnail||"";
+    const imgUrl=imgRaw?imgRaw.replace(/^http:/,"https://").replace("&edge=curl",""):"";
+    const isbns=(vi.industryIdentifiers||[]).map(x=>x.identifier).filter(Boolean);
+    const yrM=String(vi.publishedDate||"").match(/\d{4}/);
+    const gregY=yrM?Number(yrM[0]):0;
+    const ethY=gregY>1900?(gregY-8):currentEthYear();
+    const authorName=(vi.authors&&vi.authors[0])||"—";
+    addCandidate({
+     src:"Google Books",
+     t:vi.title,e:"",a:normAuthor(authorName),ae:authorName,
+     y:ethY,pages:vi.pageCount||0,pub:vi.publisher||"",
+     isbn:isbns[0]||"",img:imgUrl,
+     l:detectLang(vi.title,vi.language),
+     g:guessGenre((vi.categories||[]).join(" ")),
+     s:vi.description?String(vi.description).slice(0,260):"",
+     se:vi.description?String(vi.description).slice(0,260):""
+    });
+   });
+   const olData=olRes.status==="fulfilled"?olRes.value:null;
+   (olData&&olData.docs||[]).forEach(doc=>{
+    if(!doc||!doc.title)return;
+    const imgUrl=doc.cover_i?`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`:"";
+    const authorName=(doc.author_name&&doc.author_name[0])||"—";
+    const gregY=Number(doc.first_publish_year)||0;
+    const ethY=gregY>1900?(gregY-8):currentEthYear();
+    addCandidate({
+     src:"Open Library",
+     t:doc.title,e:"",a:normAuthor(authorName),ae:authorName,
+     y:ethY,pages:doc.number_of_pages_median||0,pub:(doc.publisher&&doc.publisher[0])||"",
+     isbn:(doc.isbn&&doc.isbn[0])||"",img:imgUrl,
+     l:detectLang(doc.title,"en"),
+     g:guessGenre((doc.subject||[]).slice(0,4).join(" ")),
+     s:"",se:""
+    });
+   });
+   results=found;
+   statusMsg=found.length?(li===0?`✓ ${found.length} የተረጋገጡ መጻሕፍት ተገኝተዋል። የሚፈልጓቸውን መርጠው ያስገቡ።`:`✓ Found ${found.length} verified books. Review & check the ones you want to import.`):(li===0?"ምንም የተረጋገጠ ሽፋን ያለው አዲስ መጽሐፍ አልተገኘም። ሌላ ስም ይሞክሩ ወይም 'Bulk Ethiopian Books' ይጠቀሙ።":"No new verified books with covers found. Try another author/title or use Bulk Ethiopian Books tab.");
+  }catch(err){
+   statusMsg="⚠️ Search error: "+String(err&&err.message||err);
+  }finally{busy=false;drawImp()}
+ };
+
+ const parseBulkLines=()=>{
+  const lines=bulkRaw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  bulkPreview=lines.map(line=>{
+   const parts=line.split("|").map(p=>p.trim());
+   const t=parts[0]||"",a=normAuthor(parts[1]||"—"),y=Number(parts[2])||currentEthYear(),gRaw=(parts[3]||"").toLowerCase(),img=parts[4]||"";
+   const g=GK.includes(gRaw)?gRaw:defGenre;
+   const dup=isDupBook(t,"");
+   return {t,e:"",a,ae:a,y,g,l:detectLang(t,defLang),img,dup,checked:!!t&&!dup&&(!mustCover||!!img)};
+  }).filter(x=>x.t);
+  drawImp();
+ };
+
+ const drawImp=()=>{
+  const selCount=(impTab==="search"?results:bulkPreview).filter(x=>x.checked&&!x.dup).length;
+  $("#bkc").innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <h2>📥 ${li===0?"የተጣሩ መጻሕፍት ማስገቢያ (Safe Importer)":"Safe Verified Book & Author Importer"}</h2>
+   <button type="button" id="impCloseTop" style="padding:4px 12px">${tr("close")}</button>
+  </div>
+  <div class="panel" style="padding:10px 12px;background:var(--surface2);border-color:var(--green)">
+   <div style="font-size:.83rem"><b>🛡️ ${li===0?"100% ደህንነቱ የተጠበቀ (ነባር መጻሕፍት አይነኩም)":"100% Safe Append-Only Mode"}:</b> ${li===0?"ቀድሞ የጫንካቸውን መጻሕፍት እና ደራሲያን በፍጹም አይሰርዝም ወይም አያበላሽም። ድግግሞሽንና ሽፋን የሌላቸውን ራሱ ያጣራል።":"Existing books & authors are never modified or overwritten. Duplicates and unverified entries are filtered out before import."}</div>
+  </div>
+  <div class="imp-tabs">
+   <button type="button" data-imptab="search" class="${impTab==="search"?"on":""}">🔍 Google Books &amp; Open Library</button>
+   <button type="button" data-imptab="bulk" class="${impTab==="bulk"?"on":""}">📋 ${li===0?"የኢትዮጵያ መጻሕፍት በብዛት (Bulk List)":"Bulk Ethiopian Books"}</button>
+   <button type="button" data-imptab="json" class="${impTab==="json"?"on":""}">♻️ ${li===0?"JSON ባክአፕ አዋህድ":"Safe JSON Merge"}</button>
+  </div>
+
+  ${impTab==="search"?`
+  <div class="form">
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <input id="impQ" value="${esc(qText)}" placeholder="${li===0?"የደራሲ ስም፣ የመጽሐፍ ርዕስ ወይም ISBN ይጻፉ...":"Type author name, book title, or ISBN..."}" style="flex:1;min-width:180px">
+    <button type="button" class="gold" id="impGo" ${busy?"disabled":""}>${busy?"⏳...":"🔍 Search"}</button>
+   </div>
+   <div style="display:flex;gap:5px;flex-wrap:wrap">
+    ${["Maaza Mengiste","Haddis Alemayehu","Adam Reta","Bewketu Seyoum","Dinaw Mengestu","Ethiopian History","Amharic"].map(p=>`<button type="button" data-imp-preset="${esc(p)}" style="padding:3px 9px;font-size:.75rem;background:var(--surface2)">${esc(p)}</button>`).join("")}
+   </div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem">
+    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impMustCov" ${mustCover?"checked":""}> 🖼️ ${li===0?"ሽፋን (Cover) ያለው ብቻ":"Must have real cover"}</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impMustPub" ${mustPub?"checked":""}> ✅ ${li===0?"የታተመ መጽሐፍ ብቻ (ISBN/Publisher)":"Published books only"}</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="impSkipDup" ${skipDup?"checked":""}> 🚫 ${li===0?"ቀድሞ ያሉትን ዝለል":"Skip duplicates"}</label>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="impDefG" style="flex:1;min-width:130px;padding:6px 10px;font-size:.82rem">${GK.map(k=>`<option value="${k}" ${k===defGenre?"selected":""}>Default Genre: ${gn(k)}</option>`).join("")}</select>
+    <select id="impDefL" style="flex:1;min-width:130px;padding:6px 10px;font-size:.82rem">${LK.map(k=>`<option value="${k}" ${k===defLang?"selected":""}>Default Lang: ${LN[k]}</option>`).join("")}</select>
+   </div>
+  </div>
+  ${statusMsg?`<p class="note" style="margin:0">${esc(statusMsg)}</p>`:""}
+  ${results.length?`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <div style="display:flex;gap:6px">
+    <button type="button" id="impSelAll" style="padding:4px 10px;font-size:.78rem">☑ Select All</button>
+    <button type="button" id="impSelNone" style="padding:4px 10px;font-size:.78rem">☐ Clear</button>
+   </div>
+   <button type="button" class="gold" id="impCommitBtn" ${selCount?"":"disabled"}>✅ ${li===0?`የተመረጡትን (${selCount}) አስገባ`:`Import Selected (${selCount})`}</button>
+  </div>
+  <div style="display:grid;gap:8px;max-height:46vh;overflow-y:auto;padding-right:4px">
+   ${results.map((r,ri)=>`<label class="imp-item ${r.dup?"dup":""}" style="cursor:pointer">
+    <input type="checkbox" data-imp-chk="${ri}" ${r.checked?"checked":""} ${r.dup?"disabled":""} style="margin-top:4px">
+    ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.7rem;color:#fff">No Cover</div>`}
+    <div style="flex:1;min-width:0">
+     <div><b>${esc(r.t)}</b> ${r.dup?`<span class="pill-tag pill-wait">Already in Catalog</span>`:`<span class="pill-tag pill-ok">${esc(r.src)} ✓</span>`}</div>
+     <div class="note">${esc(r.a)} · ${r.y||""} ${r.pages?`· ${r.pages}p`:""} ${r.pub?`· ${esc(r.pub)}`:""}</div>
+     ${r.isbn?`<small class="note">ISBN: ${esc(r.isbn)}</small>`:""}
+    </div>
+   </label>`).join("")}
+  </div>`:""}
+  `:impTab==="bulk"?`
+  <div class="form">
+   <p class="note" style="margin:0">${li===0?"Facebook ቀጥታ አውቶማቲክ ዳታ መውሰድ ስለማይፈቅድና የመጽሐፍ ያልሆኑ ፖስቶችን ስለሚቀላቅል፣ ከFacebook ወይም ከአሳታሚ ገጾች ያረጋገጥካቸውን የኢትዮጵያ መጻሕፍት እዚህ በአንድ ጊዜ አስገባ (በአንድ መስመር አንድ መጽሐፍ)፦":"For Ethiopian books from publishers or Facebook pages, paste verified books below (one per line) and preview before safely appending:"}</p>
+   <code style="font-size:.78rem;padding:6px 9px;border-radius:8px;background:var(--surface2);display:block">ርዕስ | ደራሲ | ዓ.ም. | ዘርፍ (fic/poe/his/phi/rom/fai/slf) | የሽፋን ሊንክ (አማራጭ)</code>
+   <textarea id="impBulkTxt" rows="6" placeholder="ፈሪሳ | ዓለማየሁ ገላጋይ | 2018 | fic | https://...&#10;ሌላ መጽሐፍ | ደራሲ ስም | 2019 | poe | https://...">${esc(bulkRaw)}</textarea>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="primary" id="impParseBulk">🔍 ${li===0?"አጣራና አሳየኝ (Preview)":"Preview &amp; Check Duplicates"}</button>
+    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--ink)"><input type="checkbox" id="impMustCov2" ${mustCover?"checked":""}> 🖼️ ${li===0?"ሽፋን ያለውን ብቻ ምረጥ":"Auto-select only with cover"}</label>
+   </div>
+  </div>
+  ${bulkPreview.length?`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <span class="note">${bulkPreview.length} rows parsed (${selCount} ready to import)</span>
+   <button type="button" class="gold" id="impCommitBulk" ${selCount?"":"disabled"}>✅ ${li===0?`የተረጋገጡትን (${selCount}) አስገባ`:`Import Selected (${selCount})`}</button>
+  </div>
+  <div style="display:grid;gap:8px;max-height:38vh;overflow-y:auto">
+   ${bulkPreview.map((r,ri)=>`<div class="imp-item ${r.dup?"dup":""}">
+    <input type="checkbox" data-bimp-chk="${ri}" ${r.checked?"checked":""} ${r.dup?"disabled":""} style="margin-top:4px">
+    ${r.img?`<img class="imp-thumb" src="${esc(r.img)}" alt="" onerror="this.style.opacity='.2'">`:`<div class="imp-thumb" style="display:grid;place-items:center;font-size:.66rem;color:#fff;text-align:center">No Cover</div>`}
+    <div style="flex:1;min-width:0">
+     <div><b>${esc(r.t)}</b> ${r.dup?`<span class="pill-tag pill-wait">Duplicate (Skipped)</span>`:`<span class="pill-tag pill-ok">New ✓</span>`}</div>
+     <div class="note">${esc(r.a)} · ${r.y} · ${gn(r.g)}</div>
+     ${!r.img?`<a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.t+" "+r.a+" መጽሐፍ")}" style="font-size:.76rem;color:var(--gold);font-weight:700;text-decoration:none">🔍 Find cover on Google</a>`:""}
+    </div>
+   </div>`).join("")}
+  </div>`:""}
+  `:`
+  <div class="form">
+   <p class="note" style="margin:0">${li===0?"ከዚህ ቀደም ያስቀመጥከውን ወይም ከቡድን አባል የተላከልህን <code>adefrs-backup.json</code> ፋይል ምረጥ። የሌሉ መጻሕፍትን ብቻ በደህና ይጨምራል፤ አሁን ያሉትን በፍጹም አይነካም።":"Pick a previously exported <code>adefrs-backup.json</code> file. Only missing books &amp; covers will be merged—existing items stay untouched."}</p>
+   <input type="file" id="impJsonFile" accept=".json,application/json">
+   ${jsonFileStatus?`<p class="note" style="margin:0;color:var(--green);font-weight:700">${esc(jsonFileStatus)}</p>`:""}
+  </div>
+  `}`;
+
+  $("#impCloseTop").onclick=()=>{setModalEditing(false);$("#bk").close()};
+  $("#bkc").querySelectorAll("[data-imptab]").forEach(b=>b.onclick=()=>{impTab=b.dataset.imptab;drawImp()});
+  if(impTab==="search"){
+   $("#impQ").oninput=e=>{qText=e.target.value};
+   $("#impQ").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();runVerifiedSearch(qText)}};
+   $("#impGo").onclick=()=>runVerifiedSearch(qText);
+   $("#bkc").querySelectorAll("[data-imp-preset]").forEach(b=>b.onclick=()=>{qText=b.dataset.impPreset;runVerifiedSearch(qText)});
+   $("#impMustCov").onchange=e=>{mustCover=e.target.checked};
+   $("#impMustPub").onchange=e=>{mustPub=e.target.checked};
+   $("#impSkipDup").onchange=e=>{skipDup=e.target.checked};
+   $("#impDefG").onchange=e=>{defGenre=e.target.value};
+   $("#impDefL").onchange=e=>{defLang=e.target.value};
+   if($("#impSelAll"))$("#impSelAll").onclick=()=>{results.forEach(r=>{if(!r.dup)r.checked=true});drawImp()};
+   if($("#impSelNone"))$("#impSelNone").onclick=()=>{results.forEach(r=>{r.checked=false});drawImp()};
+   $("#bkc").querySelectorAll("[data-imp-chk]").forEach(cb=>cb.onchange=e=>{results[+cb.dataset.impChk].checked=e.target.checked;drawImp()});
+   if($("#impCommitBtn"))$("#impCommitBtn").onclick=()=>safeAppendBooks(results);
+  }else if(impTab==="bulk"){
+   $("#impBulkTxt").oninput=e=>{bulkRaw=e.target.value};
+   $("#impMustCov2").onchange=e=>{mustCover=e.target.checked};
+   $("#impParseBulk").onclick=parseBulkLines;
+   $("#bkc").querySelectorAll("[data-bimp-chk]").forEach(cb=>cb.onchange=e=>{bulkPreview[+cb.dataset.bimpChk].checked=e.target.checked;drawImp()});
+   if($("#impCommitBulk"))$("#impCommitBulk").onclick=()=>safeAppendBooks(bulkPreview);
+  }else if(impTab==="json"){
+   $("#impJsonFile").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=async()=>{
+     try{
+      const parsed=JSON.parse(rd.result);
+      const list=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.books)?parsed.books:[]);
+      const toAdd=list.filter(x=>x&&(x.t||x.e)&&!isDupBook(x.t,x.e)).map(x=>({...x,checked:true}));
+      if(!toAdd.length){jsonFileStatus=li===0?"ሁሉም መጻሕፍት ቀድሞውኑ አሉ (0 አዲስ)።":"All books in that file already exist (0 new).";drawImp();return}
+      await safeAppendBooks(toAdd);
+     }catch(err){jsonFileStatus="⚠️ Invalid JSON file: "+err.message;drawImp()}
+    };
+    rd.readAsText(f);
+   };
+  }
+ };
+ drawImp();
  if(!$("#bk").open)$("#bk").showModal();
 }
 
@@ -1968,8 +2327,8 @@ function openProfile(){
 const evTypeLabel=tp=>({exhibition:"🏛️ Exhibition",launch:"🚀 Book Launch",signing:"✒️ Book Signing"}[tp]||"📅 Event");
 function eventPosterHtml(ev){
  if(!ev||!ev.img)return "";
- const fCls=ev.fit==="natural"?" fit-natural":ev.fit==="square"?" fit-square":" fit-wide";
- return `<div class="ev-poster${fCls}" data-zoom-img="${esc(ev.img)}"><img src="${esc(ev.img)}" alt="${esc(li===0?ev.t:ev.e)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>`;
+ const fCls=ev.fit==="wide"?" fit-wide":ev.fit==="square"?" fit-square":" fit-natural";
+ return `<div class="ev-poster${fCls}" data-zoom-img="${esc(ev.img)}"><img src="${esc(ev.img)}" alt="${esc(li===0?ev.t:ev.e)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"><span class="ev-zoom-pill">🔍 ${li===0?"ሙሉ ፎቶ":"Zoom"}</span></div>`;
 }
 function eventsView(v){
  const list=EVENTS.filter(ev=>!evFilter||ev.type===evFilter);
@@ -2106,9 +2465,9 @@ function editEventModal(evId=null){
  setModalEditing(true);
  const existing=evId!==null?EVENTS.find(x=>String(x.id)===String(evId)):null;
  const isNew=!existing;
- const ev=existing?{...existing}:{id:Date.now(),type:"exhibition",t:"",e:"",d:"",loc:"",org:"Adefrs",desc:"",img:"",fit:"wide",likes:1};
+ const ev=existing?{...existing}:{id:Date.now(),type:"exhibition",t:"",e:"",d:"",loc:"",org:"Adefrs",desc:"",img:"",fit:"natural",likes:1};
  const nowEp=toEthParts(Date.now());
- let evImg=ev.img||"",evFit=ev.fit||"wide",evImgStatus="",evUpBusy=false;
+ let evImg=ev.img||"",evFit=ev.fit||"natural",evImgStatus="",evUpBusy=false;
  const drawEv=()=>{
   $("#bkc").innerHTML=`<h2>📅 ${isNew?(li===0?"አዲስ ዝግጅት ጨምር":"Add Book Event"):(li===0?"ዝግጅት አስተካክል":"Edit Book Event")}</h2>
   <div class="form">
@@ -2718,6 +3077,7 @@ async function adminView(v){
   <h2>${tr("books")} (${books.length})</h2>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
    <button class="gold" id="ab">${tr("add")}</button>
+   <button class="gold" id="safeImpBtn">📥 ${li===0?"የተጣሩ መጻሕፍት በብዛት አስገባ (Safe Import)":"Safe Verified Book Importer"}</button>
    <button id="imp" style="border-color:var(--green);color:var(--green);font-weight:700">📚 Load Full Catalog</button>
    <button id="fcov" style="border-color:var(--gold);color:var(--ink);font-weight:700">🖼️ Fetch Book Covers</button>
    <button id="fastCovBtn" style="border-color:var(--hero);color:var(--hero);font-weight:700">⚡ Fast Bulk Cover Manager</button>
@@ -2987,18 +3347,27 @@ create policy "Admins and Team manage lib/*" on public.kv
  };
 
  $("#imp").onclick=async()=>{
-  $("#imp").disabled=true;$("#imp").textContent="⏳ Loading...";
-  const custom=books.filter(b=>b.img&&!(b.e||"").toLowerCase().includes("sample")&&!(b.t||"").includes("ናሙና")).map(b=>({...b,a:normAuthor(b.a)}));
-  const merged=[...custom];
+  $("#imp").disabled=true;$("#imp").textContent="⏳ Merging...";
+  const existingKeys=new Set();
+  books.forEach(b=>{
+   if(b&&b.t)existingKeys.add(b.t.trim().toLowerCase());
+   if(b&&b.e)existingKeys.add(b.e.trim().toLowerCase());
+  });
+  let added=0;
   STARTER_BOOKS.forEach(sb=>{
    const clean=JSON.parse(JSON.stringify(sb));
    clean.a=normAuthor(clean.a);
-   if(!merged.some(x=>x.t===clean.t||x.e===clean.e))merged.push(clean);
+   const tk=(clean.t||"").trim().toLowerCase(),ek=(clean.e||"").trim().toLowerCase();
+   if((tk&&existingKeys.has(tk))||(ek&&existingKeys.has(ek)))return;
+   clean.id=nid++;
+   books.push(clean);
+   revs[clean.id]=revs[clean.id]||[];
+   recalc(clean);
+   if(tk)existingKeys.add(tk);if(ek)existingKeys.add(ek);
+   added++;
   });
-  merged.forEach((b,i)=>{b.id=i+1;b.a=normAuthor(b.a);revs[b.id]=revs[b.id]||[];recalc(b)});
-  books.splice(0,books.length,...merged);
-  nid=books.length+1;
-  await saveBooks();
+  if(added)await saveBooks();
+  showToast(added?(li===0?`✓ ${added} ተጨማሪ መጻሕፍት በደህና ገብተዋል`:`✓ Safely added ${added} missing starter books`):(li===0?"ሁሉም ቀድሞውኑ አሉ":"All starter books are already in your catalog"));
   render();
  };
 
@@ -3065,6 +3434,7 @@ create policy "Admins and Team manage lib/*" on public.kv
   if(idx>-1){books.splice(idx,1);render();await saveBooks()}
  });
  $("#fastCovBtn").onclick=()=>openFastCoverManager();
+ if($("#safeImpBtn"))$("#safeImpBtn").onclick=()=>openSafeBookImporter();
  $("#expJsonBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify({books,events:EVENTS,critics:CR,stores:ST,settings:SET,authors:AUTH_META},null,2)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="adefrs-backup.json";a.click();
