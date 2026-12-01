@@ -2173,8 +2173,14 @@ function editAuthorMeta(canon,ae){
  const m=AUTH_META[canon]||{};
  const curImg=getAuthorPhoto(canon);
  const curOwnerUid=m.ownerUid||"";
- $("#bkc").innerHTML=`<h2>⚙️ Edit Author: ${esc(nm(canon,ae))}</h2>
+ const curAe=ae||m.ae||canon;
+ $("#bkc").innerHTML=`<h2>⚙️ Edit Author: ${esc(nm(canon,curAe))}</h2>
  <div class="form">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
+   <div><label>${li===0?"የደራሲ ስም (አማርኛ / ዋና)":"Author Name (Amharic / Primary)"}</label><input id="aNameAm" value="${esc(canon)}" placeholder="ለምሳሌ፡ ደራሲ ስም" style="width:100%"></div>
+   <div><label>${li===0?"የደራሲ ስም (English)":"Author Name (English)"}</label><input id="aNameEn" value="${esc(curAe)}" placeholder="e.g. Author Name" style="width:100%"></div>
+  </div>
+  <small class="note" style="margin-top:-4px">${li===0?"ስሙን ሲቀይሩ በዚህ ደራሲ ስር ያሉ መጻሕፍት በሙሉ በአውቶማቲክ ይታደሳሉ።":"Renaming updates this profile and all books listed under this author automatically."}</small>
   <label><input type="checkbox" id="aver" ${isAuthorVerified(canon)?"checked":""}> Verified Author Badge (✓)</label>
   <label>🔗 Linked User Account (Unlocks Direct Chat &amp; Author Book Access)</label>
   <select id="aOwnerSel">
@@ -2184,7 +2190,7 @@ function editAuthorMeta(canon,ae){
   <label>Author Bio / Promotion Text</label><textarea id="abio" rows="2">${esc(m.bio||"")}</textarea>
   <label>Author Portrait Picture (Upload, URL, or Ctrl+V)</label>
   <div style="display:flex;gap:6px;flex-wrap:wrap">
-   <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(canon+" "+ae)}" style="text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--ink)">🔍 Search Author Photo</a>
+   <a id="aPhotoSearchLnk" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(canon+" "+curAe)}" style="text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--ink)">🔍 Search Author Photo</a>
   </div>
   <input id="afi" type="file" accept="image/*">
   <input id="afurl" type="url" placeholder="https://... portrait URL" value="${esc(curImg)}">
@@ -2203,6 +2209,12 @@ function editAuthorMeta(canon,ae){
  </div>`;
 
  let pImg=m.img||"",bgImg=m.bgImg||"",upBusy=0;
+ const syncPhotoSearch=()=>{
+  const lnk=$("#aPhotoSearchLnk");
+  if(lnk)lnk.href="https://www.google.com/search?tbm=isch&q="+encodeURIComponent((($("#aNameAm").value||"").trim()+" "+($("#aNameEn").value||"").trim()).trim());
+ };
+ $("#aNameAm").addEventListener("input",syncPhotoSearch);
+ $("#aNameEn").addEventListener("input",syncPhotoSearch);
  const setBusy=delta=>{
   upBusy=Math.max(0,upBusy+delta);
   if($("#asv")){$("#asv").disabled=upBusy>0;$("#asv").textContent=upBusy>0?"⏳ Uploading...":tr("save")}
@@ -2224,10 +2236,15 @@ function editAuthorMeta(canon,ae){
  $("#abgfi").onchange=e=>{if(e.target.files[0])readTo(e.target.files[0],u=>{bgImg=u;$("#abgurl").value=u.startsWith("http")?u:""})};
  $("#abgurl").oninput=e=>{bgImg=e.target.value.trim()};
  $("#acx").onclick=()=>openAuthor(canon);
- $("#aAddBk").onclick=()=>editBook(null,false,{a:canon,ae});
- $("#aDelBtn").onclick=()=>openDeleteAuthorModal(canon,ae);
+ $("#aAddBk").onclick=()=>editBook(null,false,{a:canon,ae:curAe});
+ $("#aDelBtn").onclick=()=>openDeleteAuthorModal(canon,curAe);
  $("#asv").onclick=async()=>{
   if($("#asv").disabled||upBusy>0)return;
+  const rawAm=$("#aNameAm").value.trim(),rawEn=$("#aNameEn").value.trim();
+  if(!rawAm&&!rawEn){if($("#aerr"))$("#aerr").textContent=li===0?"እባክዎ የደራሲውን ስም ያስገቡ።":"Please enter the author's name.";return}
+  const newCanon=normAuthor(rawAm||rawEn);
+  const newAe=rawEn||newCanon;
+  const nameChanged=(newCanon!==canon)||(newAe!==curAe);
   const urlField=$("#afurl").value.trim();
   const finalPImg=pImg||urlField||"";
   const finalBgImg=bgImg||$("#abgurl").value.trim()||"";
@@ -2236,19 +2253,40 @@ function editAuthorMeta(canon,ae){
   const ownerUid=(oSel&&oSel.value)||"";
   const ownerEmail=(selOpt&&selOpt.dataset.em)||"";
   const ownerName=(selOpt&&selOpt.dataset.nm)||"";
-  AUTH_META[canon]={...m,ae:ae||m.ae||canon,ver:$("#aver").checked||!!ownerUid,bio:$("#abio").value.trim(),img:finalPImg,bg:$("#abg").value,bgImg:finalBgImg,ownerUid,ownerEmail,ownerName};
+  const updatedMeta={...m,ae:newAe,ver:$("#aver").checked||!!ownerUid,bio:$("#abio").value.trim(),img:finalPImg,bg:$("#abg").value,bgImg:finalBgImg,ownerUid,ownerEmail,ownerName};
+  if(newCanon!==canon){
+   const existingTarget=AUTH_META[newCanon]||{};
+   AUTH_META[newCanon]={...existingTarget,...updatedMeta};
+   delete AUTH_META[canon];
+  }else{
+   AUTH_META[canon]=updatedMeta;
+  }
+  let booksUpdated=false;
+  if(nameChanged){
+   books.forEach(b=>{
+    if(b&&(normAuthor(b.a)===canon||b.a===canon)){
+     b.a=newCanon;b.ae=newAe;booksUpdated=true;
+    }
+   });
+  }
   if(ownerUid&&!VER.includes(ownerUid)){VER=[...VER,ownerUid]}
-  try{const kv=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");kv["lib/authors"]=AUTH_META;localStorage.setItem("adafrus_kv",JSON.stringify(kv))}catch(err){}
+  try{
+   const kv=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
+   kv["lib/authors"]=AUTH_META;
+   if(booksUpdated)kv["lib/books"]={list:JSON.parse(JSON.stringify(books))};
+   localStorage.setItem("adafrus_kv",JSON.stringify(kv));
+  }catch(err){}
   setModalEditing(false);
   render();
-  openAuthor(canon);
+  openAuthor(newCanon);
   showToast(li===0?"⏳ በማስቀመጥ ላይ...":"⏳ Saving...",false,6000);
   if(DB){
    Promise.all([
     DB.doc("lib/authors").set(AUTH_META),
-    ownerUid?DB.doc("lib/verified").set({ids:VER}):Promise.resolve()
+    ownerUid?DB.doc("lib/verified").set({ids:VER}):Promise.resolve(),
+    booksUpdated?saveBooks(false):Promise.resolve()
    ]).then(()=>{
-    showToast(li===0?"✓ የደራሲው መረጃ ተቀምጧል!":"✓ Author profile saved!");
+    showToast(li===0?"✓ የደራሲው ስም እና መረጃ ተቀምጧል!":"✓ Author profile & name saved!");
    }).catch(err=>{
     const msg=String(err&&err.message||err);
     window.lastErr="lib/authors: "+msg;
@@ -2512,43 +2550,81 @@ function openProfile(){
  $("#go").onclick=()=>{const n=$("#nm").value.trim();if(!n){$("#lerr").textContent=tr("e3");return}user={id:ME.id,name:n,role:$("#role").value};if(SB)SB.auth.updateUser({data:{name:n,role:user.role}});saveMe();$("#login").close();render()};
  if($("#lo"))$("#lo").onclick=()=>{if(SB)SB.auth.signOut();user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;try{localStorage.removeItem("adafrus_user")}catch(e){}$("#login").close();render()};$("#login").showModal()}
 
-// Events View: Book Exhibitions, Book Launches, Book Signings
-const evTypeLabel=tp=>({exhibition:"🏛️ Exhibition",launch:"🚀 Book Launch",signing:"✒️ Book Signing"}[tp]||"📅 Event");
+// Events View: Book Exhibitions, Launches, Signings, Book Reviews, Book Interviews, Poetry Nights & Book Clubs
+const EV_TYPES=[
+ {k:"exhibition",ic:"🏛️",en:"Book Exhibitions",am:"የመጻሕፍት ዐውደ ርዕይ",sEn:"Exhibition",sAm:"ዐውደ ርዕይ"},
+ {k:"launch",ic:"🚀",en:"Book Launches",am:"የመጽሐፍ ምረቃ",sEn:"Book Launch",sAm:"የመጽሐፍ ምረቃ"},
+ {k:"signing",ic:"✒️",en:"Book Signings",am:"የፊርማ ሥነ-ሥርዓት",sEn:"Book Signing",sAm:"የፊርማ ሥነ-ሥርዓት"},
+ {k:"review",ic:"📖",en:"Book Reviews",am:"የመጽሐፍ ዳሰሳ / ግምገማ",sEn:"Book Review",sAm:"የመጽሐፍ ዳሰሳ"},
+ {k:"interview",ic:"🎙️",en:"Book Interviews",am:"የደራሲ ቃለ-መጠይቅ",sEn:"Book Interview",sAm:"ቃለ-መጠይቅ"},
+ {k:"poetry",ic:"🪶",en:"Poetry & Reading Nights",am:"የግጥምና ንባብ ምሽት",sEn:"Poetry Night",sAm:"የግጥም ምሽት"},
+ {k:"club",ic:"☕",en:"Book Club & Discussions",am:"የንባብ ክበብና ውይይት",sEn:"Book Club",sAm:"የንባብ ክበብ"}
+];
+const evTypeMeta=tp=>EV_TYPES.find(x=>x.k===tp)||{k:tp||"other",ic:"📅",en:"Events",am:"ዝግጅቶች",sEn:"Event",sAm:"ዝግጅት"};
+const evTypeLabel=tp=>{const m=evTypeMeta(tp);return `${m.ic} ${li===0?m.sAm:m.sEn}`};
 function eventPosterHtml(ev){
  if(!ev||!ev.img)return "";
  const fCls=ev.fit==="wide"?" fit-wide":ev.fit==="square"?" fit-square":" fit-natural";
  return `<div class="ev-poster${fCls}" data-zoom-img="${esc(ev.img)}"><img src="${esc(ev.img)}" alt="${esc(li===0?ev.t:ev.e)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"><span class="ev-zoom-pill">🔍 ${li===0?"ሙሉ ፎቶ":"Zoom"}</span></div>`;
 }
+function renderEventCardHtml(ev){
+ return `<div class="ev-card">
+  ${eventPosterHtml(ev)}
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+   <span class="ev-date">${evTypeLabel(ev.type)} · ${esc(ev.d)}</span>
+   <div style="display:flex;gap:4px">
+    ${canEditContent()?`<button data-edev="${ev.id}" style="padding:2px 9px;font-size:.75rem">✏️ ${tr("edit")}</button>`:""}
+    ${isAdmin?`<button data-delev="${ev.id}" style="padding:2px 8px;font-size:.75rem;color:var(--red);border-color:var(--red)">✕</button>`:""}
+   </div>
+  </div>
+  <h3>${esc(li===0?ev.t:ev.e)}</h3>
+  ${ev.desc?`<div class="note" style="color:var(--ink)">${esc(ev.desc)}</div>`:""}
+  <div class="note">📍 ${esc(ev.loc)}</div>
+  <div class="note">Host: <b>${esc(ev.org)}</b></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button data-rsvp="${ev.id}" class="gold" style="padding:5px 14px;font-size:.82rem">🎟️ Interested (${ev.likes||0})</button>
+   ${ev.link?`<a href="${esc(ev.link)}" target="_blank" rel="noopener" style="text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:.8rem;font-weight:700">🔗 ${li===0?"ተመልከት / ተቀላቀል":"Watch / Join"} →</a>`:""}
+  </div>
+ </div>`;
+}
 function eventsView(v){
  const list=EVENTS.filter(ev=>!evFilter||ev.type===evFilter);
+ const activeMeta=evFilter?evTypeMeta(evFilter):null;
+ const countByType=k=>EVENTS.filter(ev=>ev.type===k).length;
+ let bodyHtml="";
+ if(!evFilter){
+  const knownKeys=new Set(EV_TYPES.map(x=>x.k));
+  const sections=EV_TYPES.map(t=>({meta:t,items:EVENTS.filter(ev=>ev.type===t.k)})).filter(s=>s.items.length);
+  const others=EVENTS.filter(ev=>!knownKeys.has(ev.type));
+  if(others.length)sections.push({meta:{k:"other",ic:"📅",en:"Other Book Events",am:"ሌሎች ዝግጅቶች"},items:others});
+  bodyHtml=sections.length?sections.map(s=>`
+   <h3 style="display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:1.08rem;color:var(--ink)">
+    <span>${s.meta.ic} ${li===0?s.meta.am:s.meta.en}</span>
+    <span class="pill-tag pill-wait">${s.items.length}</span>
+    ${canEditContent()?`<button data-add-evtype="${esc(s.meta.k)}" style="margin-left:auto;padding:3px 10px;font-size:.76rem">+ ${li===0?"ጨምር":"Add"}</button>`:""}
+   </h3>
+   <div class="ev-grid">${s.items.map(renderEventCardHtml).join("")}</div>
+  `).join(""):`<p class="note">${tr("nores")}</p>`;
+ }else{
+  bodyHtml=list.length?`<div class="ev-grid">${list.map(renderEventCardHtml).join("")}</div>`:`
+  <div class="panel" style="margin-top:12px;background:var(--surface2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <div>
+    <b>${activeMeta.ic} ${li===0?activeMeta.am:activeMeta.en}</b>
+    <div class="note">${li===0?"በዚህ ክፍል ገና የተመዘገበ ዝግጅት የለም።":"No events in this partition yet."}</div>
+   </div>
+   ${canEditContent()?`<button class="gold" data-add-evtype="${esc(evFilter)}">+ ${li===0?`${activeMeta.sAm} ጨምር`:`Add ${activeMeta.sEn}`}</button>`:""}
+  </div>`;
+ }
  v.innerHTML=`
  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px">
   <h2 class="sec" style="margin:0;flex:1">${tr("events")} (${list.length})</h2>
   ${canEditContent()?`<button class="gold" id="addEvBtn">+ ${li===0?"ዝግጅት ጨምር":"Add Event"}</button>`:""}
  </div>
  <div class="chips">
-  <button data-evf="" class="${!evFilter?"on":""}">All Events</button>
-  <button data-evf="exhibition" class="${evFilter==="exhibition"?"on":""}">🏛️ Book Exhibitions</button>
-  <button data-evf="launch" class="${evFilter==="launch"?"on":""}">🚀 Book Launches</button>
-  <button data-evf="signing" class="${evFilter==="signing"?"on":""}">✒️ Book Signings</button>
+  <button data-evf="" class="${!evFilter?"on":""}">${li===0?"ሁሉም ዝግጅቶች":"All Events"} (${EVENTS.length})</button>
+  ${EV_TYPES.map(t=>{const c=countByType(t.k);return `<button data-evf="${t.k}" class="${evFilter===t.k?"on":""}">${t.ic} ${li===0?t.am:t.en}${c?` (${c})`:""}</button>`}).join("")}
  </div>
- <div class="ev-grid">
-  ${list.map(ev=>`<div class="ev-card">
-   ${eventPosterHtml(ev)}
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-    <span class="ev-date">${evTypeLabel(ev.type)} · ${esc(ev.d)}</span>
-    <div style="display:flex;gap:4px">
-     ${canEditContent()?`<button data-edev="${ev.id}" style="padding:2px 9px;font-size:.75rem">✏️ ${tr("edit")}</button>`:""}
-     ${isAdmin?`<button data-delev="${ev.id}" style="padding:2px 8px;font-size:.75rem;color:var(--red);border-color:var(--red)">✕</button>`:""}
-    </div>
-   </div>
-   <h3>${esc(li===0?ev.t:ev.e)}</h3>
-   ${ev.desc?`<div class="note" style="color:var(--ink)">${esc(ev.desc)}</div>`:""}
-   <div class="note">📍 ${esc(ev.loc)}</div>
-   <div class="note">Host: <b>${esc(ev.org)}</b></div>
-   <div><button data-rsvp="${ev.id}" class="gold" style="padding:5px 14px;font-size:.82rem">🎟️ Interested (${ev.likes||0})</button></div>
-  </div>`).join("")||`<p class="note">${tr("nores")}</p>`}
- </div>`;
+ ${bodyHtml}`;
 
  v.querySelectorAll("[data-evf]").forEach(b=>b.onclick=()=>{evFilter=b.dataset.evf;render()});
  v.querySelectorAll("[data-rsvp]").forEach(b=>b.onclick=async()=>{
@@ -2560,7 +2636,8 @@ function eventsView(v){
   const idx=EVENTS.findIndex(x=>x.id==b.dataset.delev);
   if(idx>-1){EVENTS.splice(idx,1);await W("lib/events",{list:EVENTS});render()}
  });
- if($("#addEvBtn"))$("#addEvBtn").onclick=()=>editEventModal(null);
+ v.querySelectorAll("[data-add-evtype]").forEach(b=>b.onclick=()=>editEventModal(null,b.dataset.addEvtype));
+ if($("#addEvBtn"))$("#addEvBtn").onclick=()=>editEventModal(null,evFilter||"exhibition");
 }
 
 
@@ -2650,21 +2727,20 @@ function editStoreModal(idx){
  if(!$("#bk").open)$("#bk").showModal();
 }
 
-function editEventModal(evId=null){
+function editEventModal(evId=null,defaultType="exhibition"){
  setModalEditing(true);
  const existing=evId!==null?EVENTS.find(x=>String(x.id)===String(evId)):null;
  const isNew=!existing;
- const ev=existing?{...existing}:{id:Date.now(),type:"exhibition",t:"",e:"",d:"",loc:"",org:"Adefrs",desc:"",img:"",fit:"natural",likes:1};
+ const initType=EV_TYPES.some(x=>x.k===defaultType)?defaultType:"exhibition";
+ const ev=existing?{...existing}:{id:Date.now(),type:initType,t:"",e:"",d:"",loc:"",org:"Adefrs",desc:"",link:"",img:"",fit:"natural",likes:1};
  const nowEp=toEthParts(Date.now());
  let evImg=ev.img||"",evFit=ev.fit||"natural",evImgStatus="",evUpBusy=false;
  const drawEv=()=>{
   $("#bkc").innerHTML=`<h2>📅 ${isNew?(li===0?"አዲስ ዝግጅት ጨምር":"Add Book Event"):(li===0?"ዝግጅት አስተካክል":"Edit Book Event")}</h2>
   <div class="form">
-   <label>Event Type</label>
+   <label>${li===0?"የዝግጅት ክፍል (Event Partition)":"Event Partition / Type"}</label>
    <select id="evType">
-    <option value="exhibition" ${ev.type==="exhibition"?"selected":""}>🏛️ Book Exhibition (የመጻሕፍት ዐውደ ርዕይ)</option>
-    <option value="launch" ${ev.type==="launch"?"selected":""}>🚀 Book Launch (የመጽሐፍ ምረቃ)</option>
-    <option value="signing" ${ev.type==="signing"?"selected":""}>✒️ Book Signing (የፊርማ ሥነ-ሥርዓት)</option>
+    ${EV_TYPES.map(t=>`<option value="${t.k}" ${ev.type===t.k?"selected":""}>${t.ic} ${t.en} (${t.am})</option>`).join("")}
    </select>
    <label>Event Title (Amharic)</label><input id="evT" value="${esc(ev.t)}" placeholder="ለምሳሌ፡ የአዲስ አበባ የመጻሕፍት ዐውደ ርዕይ">
    <label>Event Title (English)</label><input id="evE" value="${esc(ev.e)}" placeholder="e.g. Addis Ababa Book Exhibition">
@@ -2680,6 +2756,7 @@ function editEventModal(evId=null){
    <label>Venue &amp; City</label><input id="evL" value="${esc(ev.loc)}" placeholder="e.g. Skylight Hotel / Exhibition Center, Addis Ababa">
    <label>Organizer / Author</label><input id="evO" value="${esc(ev.org)}" placeholder="e.g. Adefrs & Author Name">
    <label>Short Note / Details (Optional)</label><textarea id="evDesc" rows="2" placeholder="ስለ ዝግጅቱ አጭር መግለጫ...">${esc(ev.desc||"")}</textarea>
+   <label>🔗 Video / Live / Registration Link (Optional — YouTube, TikTok, Telegram, Zoom)</label><input id="evLink" type="url" value="${esc(ev.link||"")}" placeholder="https://...">
    <label>🖼️ Event Poster / Photo (Upload, URL, or Ctrl+V)</label>
    <div class="composer-tools">
     <label class="photo-attach-btn">📷 ${evImg?(li===0?"ፖስተር ቀይር":"Change Poster"):(li===0?"ፖስተር / ፎቶ ጨምር":"Add Poster / Photo")}<input type="file" id="evImgFile" accept="image/*" style="display:none"></label>
@@ -2705,9 +2782,9 @@ function editEventModal(evId=null){
   </div>`;
 
   const syncFormToEv=()=>{
-   ev.type=$("#evType").value;ev.t=$("#evT").value;ev.e=$("#evE").value;ev.d=$("#evD").value;ev.loc=$("#evL").value;ev.org=$("#evO").value;ev.desc=$("#evDesc").value;
+   ev.type=$("#evType").value;ev.t=$("#evT").value;ev.e=$("#evE").value;ev.d=$("#evD").value;ev.loc=$("#evL").value;ev.org=$("#evO").value;ev.desc=$("#evDesc").value;ev.link=($("#evLink")&&$("#evLink").value)||"";
   };
-  ["evType","evT","evE","evD","evL","evO","evDesc"].forEach(fid=>{const el=$("#"+fid);if(el)el.oninput=syncFormToEv});
+  ["evType","evT","evE","evD","evL","evO","evDesc","evLink"].forEach(fid=>{const el=$("#"+fid);if(el)el.oninput=syncFormToEv});
   $("#evApplyEthBtn").onclick=()=>{
    const m=$("#evEthM").value,d=$("#evEthD").value||1,y=$("#evEthY").value||nowEp.y,tm=$("#evEthTm").value.trim();
    const formatted=`${m} ${d}, ${y} ዓ.ም.${tm?" · "+tm:""}`;
@@ -2738,7 +2815,7 @@ function editEventModal(evId=null){
    if(!t&&!e){$("#evErr").textContent=li===0?"የዝግጅቱን ርዕስ ያስገቡ።":"Enter an event title.";return}
    const urlVal=($("#evImgUrl")&&$("#evImgUrl").value.trim())||"";
    const finalImg=evImg||urlVal||"";
-   const obj={...ev,t:t||e,e:e||t,d:ev.d.trim()||fmtEthDate(Date.now()),loc:ev.loc.trim()||"Addis Ababa",org:ev.org.trim()||"Adefrs",desc:(ev.desc||"").trim(),img:finalImg,fit:evFit};
+   const obj={...ev,t:t||e,e:e||t,d:ev.d.trim()||fmtEthDate(Date.now()),loc:ev.loc.trim()||"Addis Ababa",org:ev.org.trim()||"Adefrs",desc:(ev.desc||"").trim(),link:(ev.link||"").trim(),img:finalImg,fit:evFit};
    if(isNew)EVENTS.unshift(obj);
    else{const idx=EVENTS.findIndex(x=>String(x.id)===String(evId));if(idx>-1)EVENTS[idx]=obj;else EVENTS.unshift(obj)}
    setModalEditing(false);
@@ -3239,11 +3316,11 @@ async function adminView(v){
 
  <div class="panel" style="margin-top:14px">
   <h2>📅 ${tr("events")} (${EVENTS.length})</h2>
-  <div><button class="gold" id="admAddEv">+ Add Book Exhibition / Launch / Signing</button></div>
+  <div><button class="gold" id="admAddEv">+ Add Book Event (Review · Interview · Launch · Exhibition...)</button></div>
   ${EVENTS.map(ev=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap">
    <div style="display:flex;align-items:center;gap:8px">
     ${ev.img?`<img src="${esc(ev.img)}" style="width:42px;height:32px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">`:""}
-    <div><b>${esc(ev.t)}</b> <small class="note">(${esc(ev.d)})</small></div>
+    <div><span class="pill-tag pill-wait" style="margin-right:4px">${evTypeLabel(ev.type)}</span><b>${esc(ev.t)}</b> <small class="note">(${esc(ev.d)})</small></div>
    </div>
    <div style="display:flex;gap:5px">
     <button data-adm-edev="${ev.id}" style="padding:3px 10px">✏️ ${tr("edit")}</button>
