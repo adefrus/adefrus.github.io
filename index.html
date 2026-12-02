@@ -14,9 +14,14 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="አደፍርስ — Adefrs | የኢትዮጵያ መጻሕፍት ማህበረሰብ">
 <meta property="og:description" content="የኢትዮጵያ መጻሕፍትን ያግኙ፣ ደረጃ ይስጡ፣ ግምገማ ያንብቡ፣ ከደራሲያን ጋር ይገናኙ። Discover, rate &amp; review Ethiopian books and authors on Adefrs.">
+<meta property="og:image" content="https://adefrs.pages.dev/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="አደፍርስ — Adefrs | Ethiopian Books & Reviews">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="አደፍርስ — Adefrs | Ethiopian Books &amp; Reviews">
 <meta name="twitter:description" content="አደፍርስ (Adefrs) — የኢትዮጵያ መጻሕፍት፣ ደራሲያን፣ ግምገማዎችና የንባብ ማህበረሰብ።">
+<meta name="twitter:image" content="https://adefrs.pages.dev/og-cover.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,6 +46,13 @@
 }
 </script>
 <meta name="theme-color" content="#101626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="አደፍርስ">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101626'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F0B43C' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' font-weight='bold' fill='%23F0B43C'%3E%E1%8A%A0%3C/text%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -559,6 +571,9 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .soon-banner{background:linear-gradient(135deg,#1E2942,#2D1F46);color:#fff;border:1.5px solid rgba(240,180,60,.45);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .soon-banner .note{color:#CBD5E1}
 .soon-rel{display:inline-block;margin-top:3px;font-size:.74rem;font-weight:700;color:var(--gold)}
+#pwaTopBtn{border-color:rgba(240,180,60,.55);color:var(--gold);font-weight:700}
+.pwa-steps{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:.9rem}
+.forgot-link{border:none;background:none;padding:2px 4px;font-size:.78rem;color:var(--gold);font-weight:700;text-decoration:underline}
 #toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(16px);z-index:10000;background:var(--hero);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red);border-color:#FCA5A5}
@@ -571,6 +586,7 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
   <div class="logo" id="logo"></div>
   <input id="hq" type="search">
   <div class="hr">
+    <button id="pwaTopBtn" style="display:none" title="Install App">📲</button>
     <button id="admTopBtn" style="display:none">⚙️</button>
     <button id="proBtn"></button>
     <button id="listBtn"></button>
@@ -1486,11 +1502,79 @@ async function startOAuth(provName,btnEl){
  persistRememberChoice(remEl?remEl.checked:rememberMe,"",provName);
  if(btnEl){btnEl.disabled=true;btnEl.style.opacity=".7"}
  const redir=window.location.origin+window.location.pathname;
- const r=await SB.auth.signInWithOAuth({provider:sbProv,options:{redirectTo:redir}});
+ const opts={redirectTo:redir};
+ if(sbProv==="google")opts.queryParams={prompt:"select_account"};
+ if(sbProv==="facebook")opts.scopes="public_profile,email";
+ const r=await SB.auth.signInWithOAuth({provider:sbProv,options:opts});
  if(r&&r.error){
   if(btnEl){btnEl.disabled=false;btnEl.style.opacity=""}
-  $("#lerr").textContent=r.error.message;
+  const msg=String(r.error.message||"");
+  if(/not enabled|provider/i.test(msg)){
+   $("#lerr").textContent=li===0?`በ${provName} መግባት ገና በSupabase አልተከፈተም። እስከዛ በኢሜይል ይግቡ።`:`${provName} login is not enabled in Supabase yet. Please sign in with Email for now.`;
+  }else{
+   $("#lerr").textContent=msg;
+  }
  }
+}
+function openForgotPasswordModal(){
+ const preEm=($("#em")&&$("#em").value.trim())||getSavedAuthEmail()||"";
+ $("#lgc").innerHTML=`
+ <div class="auth-hdr">
+  <h2 style="font-size:1.22rem">🔑 ${li===0?"የይለፍ ቃል መመለሻ":"Reset Password"}</h2>
+  <button type="button" class="auth-x" id="fpClose" aria-label="${tr("close")}">✕</button>
+ </div>
+ <p class="note" style="margin:0">${li===0?"የተመዘገቡበትን ኢሜይል ያስገቡ፤ አዲስ የይለፍ ቃል መቀየሪያ ሊንክ እንልክልዎታለን።":"Enter your account email and we will send you a password reset link."}</p>
+ <form id="fpForm" class="form" novalidate>
+  <input id="fpEm" type="email" value="${esc(preEm)}" placeholder="${li===0?"ኢሜይል / Gmail":"Email address"}" autocomplete="email">
+  <p class="err" id="fpErr"></p>
+  <button type="submit" class="gold" id="fpSendBtn">${li===0?"መቀየሪያ ሊንክ ላክ":"Send Reset Link"}</button>
+  <button type="button" id="fpBackBtn">← ${tr("login")}</button>
+ </form>`;
+ $("#fpClose").onclick=()=>$("#login").close();
+ $("#fpBackBtn").onclick=()=>drawLogin();
+ $("#fpForm").onsubmit=async e=>{
+  e.preventDefault();
+  const em=($("#fpEm").value||"").trim().toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(em)){$("#fpErr").textContent=tr("e1");return}
+  if(!SB){$("#fpErr").textContent=li===0?"ግንኙነት አልተገኘም።":"Connection not active.";return}
+  $("#fpSendBtn").disabled=true;$("#fpSendBtn").textContent="⏳ ...";
+  const r=await SB.auth.resetPasswordForEmail(em,{redirectTo:window.location.origin+window.location.pathname});
+  if(r&&r.error){
+   $("#fpSendBtn").disabled=false;$("#fpSendBtn").textContent=li===0?"መቀየሪያ ሊንክ ላክ":"Send Reset Link";
+   $("#fpErr").textContent=r.error.message;return;
+  }
+  $("#lgc").innerHTML=`
+   <h2>✓ ${li===0?"ሊንኩ ተልኳል!":"Reset Link Sent!"}</h2>
+   <p>${li===0?`ወደ <b>${esc(em)}</b> የይለፍ ቃል መቀየሪያ ሊንክ ልከናል። ኢሜይልዎን (Inbox ወይም Spam) ይመልከቱ።`:`We sent a password reset link to <b>${esc(em)}</b>. Check your Inbox or Spam folder.`}</p>
+   <button class="primary" id="fpOkBtn">${tr("close")}</button>`;
+  $("#fpOkBtn").onclick=()=>$("#login").close();
+ };
+}
+function openSetNewPasswordModal(){
+ $("#lgc").innerHTML=`
+ <div class="auth-hdr">
+  <h2 style="font-size:1.22rem">🔐 ${li===0?"አዲስ የይለፍ ቃል ያስገቡ":"Set New Password"}</h2>
+  <button type="button" class="auth-x" id="npClose" aria-label="${tr("close")}">✕</button>
+ </div>
+ <form id="npForm" class="form" novalidate>
+  <input id="np1" type="password" placeholder="${li===0?"አዲስ የይለፍ ቃል (ቢያንስ 6 ቁምፊ)":"New password (6+ characters)"}" autocomplete="new-password">
+  <input id="np2" type="password" placeholder="${li===0?"አዲሱን የይለፍ ቃል ይድገሙት":"Confirm new password"}" autocomplete="new-password">
+  <p class="err" id="npErr"></p>
+  <button type="submit" class="gold" id="npSaveBtn">✓ ${tr("save")}</button>
+ </form>`;
+ $("#npClose").onclick=()=>$("#login").close();
+ $("#npForm").onsubmit=async e=>{
+  e.preventDefault();
+  const p1=$("#np1").value,p2=$("#np2").value;
+  if(p1.length<6){$("#npErr").textContent=tr("e2");return}
+  if(p1!==p2){$("#npErr").textContent=li===0?"ሁለቱ የይለፍ ቃሎች አይመሳሰሉም።":"Passwords do not match.";return}
+  $("#npSaveBtn").disabled=true;$("#npSaveBtn").textContent="⏳ ...";
+  const r=await SB.auth.updateUser({password:p1});
+  if(r&&r.error){$("#npSaveBtn").disabled=false;$("#npSaveBtn").textContent="✓ "+tr("save");$("#npErr").textContent=r.error.message;return}
+  $("#login").close();
+  showToast(li===0?"✓ የይለፍ ቃልዎ በስኬት ተቀይሯል!":"✓ Password updated successfully!");
+ };
+ if(!$("#login").open)$("#login").showModal();
 }
 function drawLogin(){
  const up=mode==="up";
@@ -1525,7 +1609,10 @@ function drawLogin(){
   ${up?`<select id="role"><option value="reader">${tr("reader")}</option><option value="author">${tr("author")}</option></select>`:""}
   <div class="remember-row">
    <label for="remMe"><input type="checkbox" id="remMe" ${rememberMe?"checked":""}> <span>${tr("remember")}</span></label>
-   ${hasSavedEmail?`<button type="button" id="clrSavedEmBtn" style="padding:2px 8px;font-size:.73rem;border-color:var(--line)">✕ ${tr("clrsaved")}</button>`:""}
+   <div style="display:flex;gap:6px;align-items:center">
+    ${(!up&&authProv==="Email")?`<button type="button" id="forgotPwBtn" class="forgot-link">${li===0?"የይለፍ ቃል ረሱ?":"Forgot password?"}</button>`:""}
+    ${hasSavedEmail?`<button type="button" id="clrSavedEmBtn" style="padding:2px 8px;font-size:.73rem;border-color:var(--line)">✕ ${tr("clrsaved")}</button>`:""}
+   </div>
   </div>
   <p class="err" id="lerr"></p>
   <button type="submit" class="gold" id="go" style="padding:10px 16px;font-size:.95rem">${up?tr("signup"):tr("login")}</button>
@@ -1548,6 +1635,7 @@ function drawLogin(){
   syncDraft();showPwText=!showPwText;drawLogin();
   if($("#pw")){$("#pw").value=curPw;$("#pw").focus()}
  };
+ if($("#forgotPwBtn"))$("#forgotPwBtn").onclick=()=>openForgotPasswordModal();
  if($("#clrSavedEmBtn"))$("#clrSavedEmBtn").onclick=()=>{
   loginDraftEmail="";
   try{localStorage.removeItem("adafrus_saved_email");localStorage.removeItem("adafrus_saved_prov")}catch(_){}
@@ -4752,13 +4840,83 @@ function loadLocal(){try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||
  const me=m["data/users/local/me"];if(me){mine=me.mine||{};goal=me.goal||12;isPremium=!!me.isPremium;isMember=!!me.isMember;if(me.charityPlan)charityPlan=me.charityPlan;if(me.myRatings)myRatings=me.myRatings;if(me.profile){userProfile={...userProfile,...me.profile};if(!userProfile.memberSince)userProfile.memberSince=Date.now()}}
  books.forEach(b=>{revs[b.id]=revs[b.id]||[];recalc(b)});nid=Math.max(...books.map(b=>b.id),140)+1}catch(e){}}
 
+let deferredPwaPrompt=null;
+const isPwaInstalled=()=>!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+const isIosDevice=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||"");
+function updatePwaInstallButtons(){
+ const btn=$("#pwaTopBtn");
+ if(!btn)return;
+ const canShow=!isPwaInstalled()&&(!!deferredPwaPrompt||isIosDevice());
+ btn.style.display=canShow?"inline-block":"none";
+ btn.textContent="📲 "+(li===0?"አፕ":"App");
+ btn.title=li===0?"አደፍርስን እንደ ስልክ አፕ ጫን":"Install Adefrs App";
+ btn.onclick=()=>triggerPwaInstall();
+}
+async function triggerPwaInstall(){
+ if(isPwaInstalled()){
+  showToast(li===0?"✓ አደፍርስ አፕ ቀድሞውኑ ተጭኗል!":"✓ Adefrs app is already installed!");
+  return;
+ }
+ if(deferredPwaPrompt){
+  deferredPwaPrompt.prompt();
+  try{
+   const res=await deferredPwaPrompt.userChoice;
+   if(res&&res.outcome==="accepted"){
+    deferredPwaPrompt=null;
+    updatePwaInstallButtons();
+    showToast(li===0?"🎉 አደፍርስ ስልክዎ ላይ ተጭኗል!":"🎉 Adefrs installed on your device!");
+    return;
+   }
+  }catch(_){}
+ }
+ const ios=isIosDevice();
+ $("#bkc").innerHTML=`
+  <div style="display:flex;align-items:center;gap:12px">
+   <img src="/icon-192.png" alt="Adefrs" style="width:56px;height:56px;border-radius:14px;border:1.5px solid var(--gold)" onerror="this.remove()">
+   <div>
+    <h2>📲 ${li===0?"አደፍርስን እንደ ስልክ አፕ ይጫኑ":"Install Adefrs App"}</h2>
+    <small class="note">${li===0?"ያለ ብራውዘር ባር በፍጥነት እንደ ዋና አፕ ይጠቀሙ":"Full-screen app experience on your home screen"}</small>
+   </div>
+  </div>
+  ${ios?`<div class="pwa-steps">
+   <b>🍎 iPhone / iPad (Safari):</b>
+   <div>1. ከስር ያለውን የ<b>Share ⬆️</b> ምልክት ይጫኑ።</div>
+   <div>2. ወደ ታች ሸብልለው <b>«Add to Home Screen» (ወደ መነሻ ማያ ገጽ አክል)</b> የሚለውን ይንኩ።</div>
+   <div>3. <b>Add</b> ሲሉ አደፍርስ ስልክዎ ፊት ገጽ ላይ እንደ አፕ ይቀመጣል ✓</div>
+  </div>`:`<div class="pwa-steps">
+   <b>🤖 Android / Chrome / Edge:</b>
+   <div>1. በብራውዘርዎ ላይ ከላይ በቀኝ ያለውን <b>⋮ (Menu)</b> ይጫኑ።</div>
+   <div>2. <b>«Install app»</b> ወይም <b>«Add to Home screen»</b> የሚለውን ይምረጡ።</div>
+   <div>3. <b>Install</b> ሲሉ አደፍርስ ስልክዎ ላይ እንደ አፕ ይጫናል ✓</div>
+  </div>`}
+  <button class="gold" id="pwaClsBtn">${tr("close")}</button>`;
+ $("#pwaClsBtn").onclick=()=>$("#bk").close();
+ if(!$("#bk").open)$("#bk").showModal();
+}
+window.addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();
+ deferredPwaPrompt=e;
+ updatePwaInstallButtons();
+});
+window.addEventListener("appinstalled",()=>{
+ deferredPwaPrompt=null;
+ updatePwaInstallButtons();
+ showToast(li===0?"🎉 አደፍርስ አፕ ተጭኗል!":"🎉 Adefrs app installed!");
+});
+window.addEventListener("offline",()=>showToast(li===0?"📡 ኢንተርኔት ተቋርጧል — ካሽ የተደረገ ዳታ እየታየ ነው":"📡 Offline — showing cached library",true,4000));
+window.addEventListener("online",()=>showToast(li===0?"✓ ኢንተርኔት ተመልሷል":"✓ Back online",false,2400));
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
+}
+
 function chrome(){
  $("#logo").onclick=()=>{tab="home";render();scrollTo(0,0)};
  $("#proBtn").textContent="✍️ "+tr("studio");$("#listBtn").textContent=tr("list");$("#hq").placeholder=tr("search");
+ updatePwaInstallButtons();
  const L=["help","siteidx","studio","events","premium","member","terms","privacy","adchoice"];
  const soc=SET.socials||{};
- $("#ft").innerHTML=`<b>${tr("followus")}</b><div class="fl">${["TikTok","Facebook","Telegram","Instagram","YouTube","X"].map(x=>soc[x]?`<a href="${esc(soc[x])}" target="_blank" rel="noopener" style="color:#CBD5E1;text-decoration:none;padding:4px 10px;font-weight:600">${x}</a>`:`<button data-i="${x}">${x}</button>`).join("")}</div><b>${tr("getapp")}</b><div class="fl"><button data-i="Google Play">Google Play</button><button data-i="App Store">App Store</button></div><div class="fl">${L.map(k=>`<button data-i="${k}">${tr(k)}</button>`).join("")}</div><div style="font-size:.85rem">© Adefrs — አደፍርስ</div>`;
- $("#ft").querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{const k=x.dataset.i;if(["studio","events","premium","member"].includes(k)){tab=k;render();scrollTo(0,0);return}$("#bkc").innerHTML=`<h2>${esc(x.textContent)}</h2><p>${tr("soonmsg")}</p><button id="cl">${tr("close")}</button>`;$("#cl").onclick=()=>$("#bk").close();if(!$("#bk").open)$("#bk").showModal()})}
+ $("#ft").innerHTML=`<b>${tr("followus")}</b><div class="fl">${["TikTok","Facebook","Telegram","Instagram","YouTube","X"].map(x=>soc[x]?`<a href="${esc(soc[x])}" target="_blank" rel="noopener" style="color:#CBD5E1;text-decoration:none;padding:4px 10px;font-weight:600">${x}</a>`:`<button data-i="${x}">${x}</button>`).join("")}</div><b>${tr("getapp")}</b><div class="fl"><button data-i="InstallApp" style="color:var(--gold);font-weight:700">📲 ${li===0?"አፑን ስልክዎ ላይ ይጫኑ (Android / iOS)":"Install App (Android / iOS)"}</button></div><div class="fl">${L.map(k=>`<button data-i="${k}">${tr(k)}</button>`).join("")}</div><div style="font-size:.85rem">© Adefrs — አደፍርስ</div>`;
+ $("#ft").querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{const k=x.dataset.i;if(k==="InstallApp"){triggerPwaInstall();return}if(["studio","events","premium","member"].includes(k)){tab=k;render();scrollTo(0,0);return}$("#bkc").innerHTML=`<h2>${esc(x.textContent)}</h2><p>${tr("soonmsg")}</p><button id="cl">${tr("close")}</button>`;$("#cl").onclick=()=>$("#bk").close();if(!$("#bk").open)$("#bk").showModal()})}
 
 const bcard=(b,bd)=>{
  const inList=!!mine[b.id];
@@ -5105,6 +5263,7 @@ function openMenu(){
   <div class="mhead"><b style="font-size:1.15rem">${tr("menu")}</b><button class="mclose" id="mxTop" aria-label="${tr("close")}">✕</button></div>
   ${tabsL().map(k=>`<button class="mi ${tab===k?"on":""}" data-t="${k}">${tr(k)}</button>`).join("")}
   <button class="mi" id="mInb">💬 Messages</button>
+  ${!isPwaInstalled()?`<button class="mi" id="mInstallPwa" style="color:var(--gold);font-weight:700">📲 ${li===0?"አፑን ጫን (Install App)":"Install App"}</button>`:""}
   <button class="mi" id="th">◐ ${tr("theme")}</button>
   <h3 style="margin-top:8px">${tr("popint")}</h3>${GK.map(k=>`<button class="mi" data-g="${k}">${gn(k)}</button>`).join("")}
   <h3 style="margin-top:8px">${tr("explore")}</h3>${LK.map(k=>`<button class="mi" data-l="${k}">${LN[k]}</button>`).join("")}
@@ -5113,7 +5272,7 @@ function openMenu(){
  m.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=x.dataset.t;c();render()});
  m.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{gen=x.dataset.g;lang="";term="";tab="books";c();render()});
  m.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>{lang=x.dataset.l;gen="";term="";tab="books";c();render()});
- $("#mInb").onclick=()=>{c();openInbox()};$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";applySet();};
+ $("#mInb").onclick=()=>{c();openInbox()};if($("#mInstallPwa"))$("#mInstallPwa").onclick=()=>{c();triggerPwaInstall()};$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";applySet();};
  $("#mx").onclick=c;$("#mxTop").onclick=c;
  $("#menu").showModal();
 }
@@ -5649,15 +5808,21 @@ async function afterAuth(ses,preCore){
  try{
   const coreTask=preCore||fetchCoreKv();
   if(ses){
-   const u=ses.user,m=u.user_metadata||{};ME={id:u.id,name:m.name||u.email};user={id:u.id,name:m.name||u.email,email:u.email,role:m.role||"reader"};
+   const u=ses.user,m=u.user_metadata||{};
+   const socialName=m.full_name||m.name||m.user_name||u.email;
+   const socialPic=m.avatar_url||m.picture||"";
+   ME={id:u.id,name:socialName};user={id:u.id,name:socialName,email:u.email,role:m.role||"reader"};
    const [a,me,mv]=await Promise.all([
     SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),
     DB.doc("data/users/"+u.id+"/me").get(),
     SB.from("votes").select("book_id").eq("year",2026).maybeSingle()
    ]);
    const uMail=String(u.email||"").trim().toLowerCase();isAdmin=!!a.data||uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com";if(a.error)window.lastErr="admins: "+a.error.message;
-   if(me.exists){const d=me.data();if(d.name&&!m.name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
-   else{userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}
+   if(me.exists){const d=me.data();if(d.name&&!m.name&&!m.full_name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.avatar&&socialPic)userProfile.avatar=socialPic;if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
+   else{userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now();if(socialPic&&!userProfile.avatar)userProfile.avatar=socialPic}
+   if((location.search&&location.search.includes("code="))||(location.hash&&location.hash.includes("access_token="))){
+    try{history.replaceState(null,"",location.pathname)}catch(_){}
+   }
    try{
     if(rememberMe){localStorage.setItem("adafrus_user",JSON.stringify(user));sessionStorage.removeItem("adafrus_user")}
     else{sessionStorage.setItem("adafrus_user",JSON.stringify(user));localStorage.removeItem("adafrus_user")}
@@ -5700,10 +5865,25 @@ async function init(){
  books.forEach(b=>{b.r0=b.r0||[...(b.r||[0,0])]});
  if(!SB){loadLocal();isAdmin=location.hash==="#owner";applyHashRoute();bootHashReady=true;render();hideBootVeil();return}
  DB=mkDB();
+ const qp=new URLSearchParams(location.search);
+ const oauthCode=qp.get("code");
+ const oauthErr=qp.get("error_description")||qp.get("error")||new URLSearchParams((location.hash||"").replace(/^#/,"")).get("error_description");
+ if(oauthErr){showToast("⚠️ "+oauthErr,true,5000);try{history.replaceState(null,"",location.pathname)}catch(_){}}
+ if(oauthCode&&SB.auth.exchangeCodeForSession){
+  try{
+   const ex=await SB.auth.exchangeCodeForSession(oauthCode);
+   if(ex&&ex.error){showToast("⚠️ Google login: "+ex.error.message,true,5000)}
+   try{history.replaceState(null,"",location.pathname)}catch(_){}
+  }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e)}
+ }
  let initDone=false;
  SB.auth.onAuthStateChange(async(ev,ses)=>{
   if(!initDone)return;
   if(ev==="TOKEN_REFRESHED")return;
+  if(ev==="PASSWORD_RECOVERY"){
+   openSetNewPasswordModal();
+   return;
+  }
   if(ev==="SIGNED_IN"){
    const newUid=ses&&ses.user?String(ses.user.id):"";
    const curUid=user?String(user.id||""):"";
