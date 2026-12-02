@@ -337,8 +337,11 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .rich-body p.passage:last-child{margin-bottom:0}
 .post-media{margin:10px 0 8px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface2);cursor:zoom-in;position:relative}
 .post-media img{display:block;width:100%;max-height:460px;object-fit:contain;background:var(--hero-dark)}
-.post-media.fit-wide img{aspect-ratio:16/9;object-fit:cover;max-height:380px}
-.post-media.fit-square img{aspect-ratio:1/1;object-fit:cover;max-height:420px}
+.post-media.fit-wide img{aspect-ratio:16/9;object-fit:cover;max-height:400px}
+.post-media.fit-square img{aspect-ratio:1/1;object-fit:cover;max-height:440px}
+.post-media.fit-portrait img{aspect-ratio:4/5;object-fit:cover;max-height:520px;margin:auto}
+.post-media.fit-book img{aspect-ratio:2/3;object-fit:cover;max-height:520px;margin:auto}
+.post-media.fit-tall img{aspect-ratio:9/16;object-fit:cover;max-height:540px;margin:auto}
 .composer-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .photo-attach-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:.83rem;font-weight:600;cursor:pointer}
 .photo-attach-btn:hover{border-color:var(--gold)}
@@ -346,6 +349,12 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .photo-prev-wrap img{width:100%;max-height:240px;object-fit:contain;border-radius:10px;background:var(--hero-dark)}
 .photo-prev-wrap.fit-wide img{aspect-ratio:16/9;object-fit:cover}
 .photo-prev-wrap.fit-square img{aspect-ratio:1/1;object-fit:cover;max-width:260px;margin:auto}
+.photo-prev-wrap.fit-portrait img{aspect-ratio:4/5;object-fit:cover;max-width:240px;margin:auto}
+.photo-prev-wrap.fit-book img{aspect-ratio:2/3;object-fit:cover;max-width:210px;margin:auto}
+.photo-prev-wrap.fit-tall img{aspect-ratio:9/16;object-fit:cover;max-width:190px;margin:auto}
+.cover.cov-contain img.cov-img{object-fit:contain;background:rgba(0,0,0,.35)}
+.cover.cov-top img.cov-img{object-position:top center}
+.cover.cov-bottom img.cov-img{object-position:bottom center}
 .photo-fit-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .photo-fit-bar button{padding:4px 10px;font-size:.76rem}
 .photo-fit-bar button.on{background:var(--hero);color:#fff;border-color:var(--hero)}
@@ -376,6 +385,9 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .ev-poster.fit-natural img{width:100%;height:auto;max-height:520px;object-fit:contain}
 .ev-poster.fit-wide img{width:100%;aspect-ratio:16/9;object-fit:cover;max-height:360px}
 .ev-poster.fit-square img{width:100%;aspect-ratio:1/1;object-fit:cover;max-height:420px}
+.ev-poster.fit-portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;max-height:480px}
+.ev-poster.fit-book img{width:100%;aspect-ratio:2/3;object-fit:cover;max-height:480px}
+.ev-poster.fit-tall img{width:100%;aspect-ratio:9/16;object-fit:cover;max-height:500px}
 .ev-poster .ev-zoom-pill{position:absolute;right:8px;bottom:8px;background:rgba(13,18,31,.78);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;pointer-events:none;border:1px solid rgba(255,255,255,.2)}
 
 /* Dark mode bottom nav active tab contrast */
@@ -430,10 +442,49 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .pw-wrap input{width:100%;padding-right:44px}
 .pw-eye{position:absolute;right:6px;border:none;background:transparent;padding:5px 8px;font-size:.95rem;color:var(--muted);border-radius:8px}
 .pw-eye:hover{background:var(--surface2);color:var(--ink)}
-.remember-box{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
-.remember-box label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;font-weight:700;color:var(--ink);margin:0}
-.remember-box input[type="checkbox"]{width:18px;height:18px;accent-color:var(--gold);margin:0;flex:none;cursor:pointer}
-.remember-box small{color:var(--muted);font-size:.76rem;line-height:1.4;padding-left:26px}
+.remember-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px}
+.remember-row label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--ink);margin:0}
+.remember-row input[type="checkbox"]{width:17px;height:17px;accent-color:var(--gold);margin:0;flex:none;cursor:pointer}
+.auth-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.auth-x{width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:800}
+.auth-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.auth-seg button{border:none;padding:7px 12px;font-size:.86rem;font-weight:700;border-radius:999px;color:var(--muted)}
+.auth-seg button.on{background:var(--hero);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.soc-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:.86rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.soc-btn:hover{border-color:var(--gold);background:var(--surface2)}
+.soc-btn.fb{background:#1877F2;border-color:#1877F2;color:#fff}
+.soc-btn.fb:hover{filter:brightness(1.07);background:#1877F2}
+.auth-div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;font-weight:600}
+.auth-div:before,.auth-div:after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-via{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.auth-via button{padding:6px 10px;font-size:.8rem;font-weight:600;border-radius:10px;background:var(--surface2);border:1px solid var(--line)}
+.auth-via button.on{border-color:var(--gold);background:var(--surface);color:var(--gold);font-weight:700}
+.charity-ban{border-radius:18px;padding:22px;color:#FFFFFF;background:linear-gradient(135deg,#1A365D,#2B4C7E 55%,#142642);border:1.5px solid rgba(240,180,60,.45);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.charity-ban h3{font-size:1.35rem;color:#FFFFFF}
+.charity-ban p{margin:4px 0 0;color:#DBEAFE}
+.auth-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.auth-gal-item{background:var(--surface2);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.auth-gal-pic{width:100%;background:var(--hero-dark);cursor:zoom-in;overflow:hidden}
+.auth-gal-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.auth-gal-pic.r-natural img{height:auto;max-height:240px;object-fit:contain}
+.auth-gal-pic.r-square{aspect-ratio:1/1}
+.auth-gal-pic.r-portrait{aspect-ratio:4/5}
+.auth-gal-pic.r-book{aspect-ratio:2/3}
+.auth-gal-pic.r-wide{aspect-ratio:16/9}
+.auth-gal-pic.r-tall{aspect-ratio:9/16}
+.prof-cov-box{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-mid),var(--hero-dark))}
+.prof-cov-box.r-banner{height:175px}
+.prof-cov-box.r-wide{aspect-ratio:16/9;max-height:340px;width:100%}
+.prof-cov-box.r-tall{aspect-ratio:4/3;max-height:380px;width:100%}
+.prof-cov-box.r-natural{min-height:170px}
+.prof-cov-box.r-natural img.prof-cov-img{position:relative;height:auto;max-height:420px;object-fit:contain;background:var(--hero-dark)}
+.prof-cov-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.av.av-rounded{border-radius:18px}
+.av.av-portrait{border-radius:16px;height:112px!important}
+.ratio-pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ratio-pills button{padding:4px 9px;font-size:.75rem;background:var(--surface2)}
+.ratio-pills button.on{background:var(--hero);color:#fff;border-color:var(--hero);font-weight:700}
 /* Admin Partition Tabs & Telegram-Style Permission Toggles */
 .adm-nav-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;display:grid;gap:10px}
 .adm-nav-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -462,6 +513,22 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .tg-sw input:checked+.tg-sl{background:var(--green)}
 .tg-sw input:checked+.tg-sl:before{transform:translateX(20px)}
 .tg-row.owner-row .tg-sw input:checked+.tg-sl{background:var(--gold)}
+/* IMDb-Style Anonymous Rating Summary & Histogram */
+.imdb-rate-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.imdb-rate-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.imdb-score-big{display:flex;align-items:baseline;gap:6px}
+.imdb-score-big .sc-star{color:var(--gold);font-size:1.55rem;line-height:1}
+.imdb-score-big strong{font-size:1.45rem;font-weight:800;color:var(--ink)}
+.imdb-score-big span{font-size:.86rem;color:var(--muted);font-weight:600}
+.imdb-hist{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+.imdb-hbar{display:grid;grid-template-columns:28px 1fr 30px;align-items:center;gap:8px;font-size:.76rem;color:var(--muted)}
+.imdb-htrack{height:7px;background:var(--surface);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.imdb-hfill{height:100%;background:linear-gradient(90deg,var(--gold),#F7CA54);border-radius:999px}
+.priv-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(28,110,82,.14);color:var(--green)}
+/* Coming Soon Banner & Badges */
+.soon-banner{background:linear-gradient(135deg,#1E2942,#2D1F46);color:#fff;border:1.5px solid rgba(240,180,60,.45);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.soon-banner .note{color:#CBD5E1}
+.soon-rel{display:inline-block;margin-top:3px;font-size:.74rem;font-weight:700;color:var(--gold)}
 #toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(16px);z-index:10000;background:var(--hero);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red);border-color:#FCA5A5}
@@ -560,9 +627,8 @@ ft:["Amharic title","English title","Author (Amharic)","Author (English)","Langu
 note:["የኢትዮጵያ መጻሕፍትና ሥነ-ግጥም ማህበረሰብ — አደፍርስ።","Adefrs — Ethiopian books, poetry & reading community.","Adefrs — Hawaasa dubbisaa kitaabota Itoophiyaa.","ኣደፍርስ — ማሕበረሰብ መጻሕፍቲ ኢትዮጵያ።"],
 member:["የበጎ አድራጎት አባልነት","Charity Membership","Miseensummaa Arjoomaa","ኣባልነት ግብረ ሰናይ"],
 newb:["አዲስ","New","Haaraa","ሓድሽ"],pwn:["መለያዎ በአስተማማኝ ሁኔታ ይቀመጣል።","Accounts are stored securely in Supabase.","Akkaawuntiin kee nageenyaan olkaa'ama.","ኣካውንትኩም ብውሑስ ይዕቀብ።"],
-remember:["አስታውሰኝ (ሁሌ እንደገባሁ ልቆይ)","Remember me (stay signed in)","Na yaadadhu (seenee turuuf)","ዘክረኒ (ኩሉ ግዜ ኣትየ ክጸንሕ)"],
-remnote:["በዚህ ስልክ/ኮምፒውተር ላይ ሳይወጡ እንዲቆዩ እና ኢሜይልዎ እንዲታወስ (ብራውዘርዎ የይለፍ ቃልዎን በደህና እንዲያስቀምጥ ያግዛል)። የጋራ ኮምፒውተር ከሆነ ምልክቱን ያንሱ።","Stay signed in on this device, remember your email, and let your browser securely save your password. Uncheck on shared devices.","Meeshaa kana irratti seentee turuuf mallattoo kaa'i.","ኣብዚ መሳርሒ ብዘይ ምውጻእ ንምጽናሕ ምልክት ግበሩ።"],
-clrsaved:["የተቀመጠውን አጥፋ","Clear saved","Kan olkaa'ame haqi","ዝተዓቀበ ኣጥፍእ"]};
+remember:["አስታውሰኝ","Remember me","Na yaadadhu","ዘክረኒ"],
+clrsaved:["አጥፋ","Clear","Haqi","ኣጥፍእ"]};
 
 // Genres [am,en,om,ti]
 const GN={fic:["ልብ ወለድ","Fiction","Seenaa uumamaa","ልብ ወለድ"],his:["ታሪክ","History","Seenaa","ታሪኽ"],poe:["ግጥም","Poetry","Walaloo","ግጥሚ"],pol:["ፖለቲካ","Politics","Siyaasa","ፖለቲካ"],
@@ -737,11 +803,46 @@ const books=JSON.parse(JSON.stringify(STARTER_BOOKS));
 const revs={};books.forEach(b=>revs[b.id]=[]);
 let notes=[],user=null,tab="home",lang="",gen="",sort="top",term="",mine={},goal=12,nid=books.length+1,accts={},mode="in";
 let isPremium=false,isMember=false,AD_CFG={enabled:true,title:"Advertise on Adefrs — አደፍርስ",body:"Reach thousands of Ethiopian readers, authors, and book lovers.",cta:"Contact Us",url:""};
-let userProfile={avatar:"",cover:"",bio:"",city:"",memberSince:Date.now()};let myRatings={};
+let userProfile={avatar:"",cover:"",bio:"",city:"",memberSince:Date.now(),avatarRatio:"circle",avatarPos:"center",coverRatio:"banner",coverPos:"center"};let myRatings={};
 let BEGINNER_IDS=[1,43,57,69,77,87,119];
 let DROP_IDS=[];
 let TOP10_IDS=[];
 let MEMBERS_LOG=[];
+let CHARITY_LOG=[];
+let adminCharityFilter="all";
+function mergeIntoCharityLog(entry){
+ if(!entry||(!entry.id&&!entry.uid&&!entry.name&&!entry.email))return;
+ const norm={
+  id:String(entry.id||entry.uid||("ch_"+Date.now()+"_"+Math.random().toString(36).slice(2,5))),
+  uid:String(entry.uid||""),
+  name:entry.name||entry.email||"Member",
+  email:entry.email||"",
+  phone:entry.phone||"",
+  plan:String(entry.plan||"100"),
+  payMethod:entry.payMethod||"Telebirr",
+  note:entry.note||"",
+  status:entry.status||"pending",
+  joinedAt:parseTs(entry.joinedAt||entry.t),
+  approvedAt:entry.approvedAt?parseTs(entry.approvedAt):0
+ };
+ const idx=CHARITY_LOG.findIndex(x=>(norm.uid&&x.uid&&x.uid===norm.uid)||(norm.id&&x.id===norm.id)||(norm.email&&x.email&&x.email.toLowerCase()===norm.email.toLowerCase()));
+ if(idx>-1){
+  const prev=CHARITY_LOG[idx];
+  const stOrder={active:3,paused:2,pending:1};
+  CHARITY_LOG[idx]={
+   ...prev,...norm,
+   joinedAt:Math.min(parseTs(prev.joinedAt),norm.joinedAt),
+   status:entry._forceStatus?norm.status:((stOrder[norm.status]||0)>=(stOrder[prev.status]||0)?norm.status:prev.status)
+  };
+ }else{
+  CHARITY_LOG.push(norm);
+ }
+}
+function getMyCharityRecord(){
+ if(!user)return null;
+ const uId=String(user.id||""),uEm=String(user.email||"").trim().toLowerCase();
+ return CHARITY_LOG.find(c=>(uId&&c.uid===uId)||(uEm&&c.email&&c.email.toLowerCase()===uEm))||null;
+}
 let adminMemberSearch="",adminMemberFilter="all",pendingNewDropMode=false,bootHashReady=false;
 function parseTs(v){
  if(typeof v==="number"&&!Number.isNaN(v)&&v>0)return v;
@@ -879,14 +980,47 @@ const stars=n=>{const f=Math.min(10,Math.max(0,Math.round(n||0)));return '<span 
 const avg=b=>(b&&b.r&&b.r[1])?Number(b.r[0]).toFixed(1)+"/10":"–";
 const rateLabel10=n=>{if(!n)return "";if(n>=10)return li===0?"ድንቅ!":"Masterpiece!";if(n>=8)return li===0?"እጅግ በጣም ጥሩ":"Great";if(n>=6)return li===0?"ጥሩ":"Good";if(n>=4)return li===0?"መካከለኛ":"Average";return li===0?"ደካማ":"Weak"};
 function unpackReview10(rawStars,rawBody){
- let s=String(rawBody||""),n=Number(rawStars)||0;
+ let s=String(rawBody||""),n=Number(rawStars)||0,anon=false;
  const m=s.match(/(?:\r?\n)?\[r10:(10|[1-9])\]\s*$/);
  if(m){n=Number(m[1]);s=s.slice(0,m.index).replace(/\s+$/,"")}
- return {n:Math.min(10,Math.max(1,n||1)),x:s};
+ const am=s.match(/(?:\r?\n)?\[anon\]\s*$/i);
+ if(am){anon=true;s=s.slice(0,am.index).replace(/\s+$/,"")}
+ const m2=s.match(/(?:\r?\n)?\[r10:(10|[1-9])\]\s*$/);
+ if(m2){n=Number(m2[1]);s=s.slice(0,m2.index).replace(/\s+$/,"")}
+ return {n:Math.min(10,Math.max(1,n||1)),x:s,anon};
+}
+function packReviewMeta(body,isAnon){
+ const clean=String(body||"").replace(/(?:\r?\n)?\[anon\]\s*$/i,"").replace(/\s+$/,"");
+ if(!isAnon)return clean;
+ return (clean?clean+"\n":"")+"[anon]";
 }
 function packFallback10(n,body){
  const clean=String(body||"").replace(/(?:\r?\n)?\[r10:(10|[1-9])\]\s*$/,"").replace(/\s+$/,"");
  return (clean?clean+"\n":"")+`[r10:${n}]`;
+}
+function hasReviewContent(raw){
+ const {text,img}=splitMediaBody(String(raw||"").replace(/(?:\r?\n)?\[anon\]\s*$/ig,""));
+ return !!(text.trim()||img);
+}
+let soonNotified={};
+try{soonNotified=JSON.parse(localStorage.getItem("adafrus_soon_notify")||"{}")}catch(e){}
+function toggleSoonNotify(bookId){
+ const b=books.find(x=>String(x.id)===String(bookId));
+ if(!b)return;
+ const k=String(b.id);
+ if(soonNotified[k]){
+  delete soonNotified[k];
+  b.notifyCount=Math.max(0,(Number(b.notifyCount)||1)-1);
+  showToast(li===0?"🔕 ማሳወቂያው ተነስቷል":"🔕 Notification removed");
+ }else{
+  soonNotified[k]=1;
+  b.notifyCount=(Number(b.notifyCount)||0)+1;
+  if(user&&!mine[b.id]){mine[b.id]="s0";saveMe()}
+  showToast(li===0?"🔔 ሲወጣ እናሳውቅዎታለን! (ወደ ዝርዝርዎ ተጨምሯል)":"🔔 We'll notify you when it releases!");
+ }
+ try{localStorage.setItem("adafrus_soon_notify",JSON.stringify(soonNotified))}catch(e){}
+ if(canEditContent())saveBooks(false);
+ render();
 }
 const bt=b=>b.t||"",ba=b=>li===0?normAuthor(b.a):(b.ae||normAuthor(b.a)),bs=b=>li===0?(b.s||b.se):(b.se||b.s);
 const GENRE_ICONS={fic:"📖",his:"🏛️",poe:"🪶",pol:"🗳️",aut:"🖋️",phi:"🧠",tec:"💻",fan:"🐉",sf:"🚀",rom:"💞",mys:"🔍",fai:"🕊️",kid:"🧸",slf:"🌱",biz:"💼",sci:"🔬",fol:"🏺",hum:"😄"};
@@ -932,14 +1066,25 @@ function showToast(msg,isErr=false,ms=2600){
  clearTimeout(_toastTimer);
  if(ms>0)_toastTimer=setTimeout(()=>{t.classList.remove("show")},ms);
 }
+const PHOTO_RATIOS=[
+ {k:"natural",am:"ሙሉ (Original)",en:"Full"},
+ {k:"square",am:"1:1 ካሬ",en:"1:1 Square"},
+ {k:"portrait",am:"4:5 ቁመት",en:"4:5 Portrait"},
+ {k:"book",am:"2:3 መጽሐፍ",en:"2:3 Book"},
+ {k:"wide",am:"16:9 ሰፊ",en:"16:9 Wide"},
+ {k:"tall",am:"9:16 ስቶሪ",en:"9:16 Tall"}
+];
+const mediaFitClass=fit=>({wide:" fit-wide",square:" fit-square",portrait:" fit-portrait",book:" fit-book",tall:" fit-tall"}[fit]||"");
+const ratioButtonsHtml=(attrName,activeFit)=>PHOTO_RATIOS.map(r=>`<button type="button" ${attrName}="${r.k}" class="${activeFit===r.k?"on":""}">${li===0?r.am:r.en}</button>`).join("");
 function splitMediaBody(raw){
  let s=String(raw||"");
  let img="",fit="natural";
- const fitM=s.match(/(?:\r?\n)?\[imgfit:(natural|wide|square)\]\s*$/i);
+ const fitRe=/(?:\r?\n)?\[imgfit:(natural|wide|square|portrait|book|tall)\]\s*$/i;
+ const fitM=s.match(fitRe);
  if(fitM){fit=fitM[1].toLowerCase();s=s.slice(0,fitM.index)}
  const imgM=s.match(/(?:\r?\n)?\[img:(https?:\/\/[^\]\s]+|data:image\/[^\]\s]+)\]\s*$/i);
  if(imgM){img=imgM[1];s=s.slice(0,imgM.index)}
- const fitM2=s.match(/(?:\r?\n)?\[imgfit:(natural|wide|square)\]\s*$/i);
+ const fitM2=s.match(fitRe);
  if(fitM2){fit=fitM2[1].toLowerCase();s=s.slice(0,fitM2.index)}
  return {text:s.replace(/\s+$/,""),img,fit};
 }
@@ -953,7 +1098,7 @@ function formatPassagesHtml(raw){
  const {text,img,fit}=splitMediaBody(raw);
  const paras=text?text.split(/\n\s*\n+/).map(p=>p.trim()).filter(Boolean):[];
  const textHtml=paras.length?`<div class="rich-body">${paras.map(p=>`<p class="passage">${esc(p).replace(/\n/g,"<br>")}</p>`).join("")}</div>`:"";
- const fitCls=fit==="wide"?" fit-wide":fit==="square"?" fit-square":"";
+ const fitCls=mediaFitClass(fit);
  const imgHtml=img?`<div class="post-media${fitCls}" data-zoom-img="${esc(img)}"><img src="${esc(img)}" alt="Attached photo" loading="lazy" decoding="async"></div>`:"";
  return textHtml+imgHtml;
 }
@@ -975,18 +1120,23 @@ const saveBookCovers=async()=>{
  if(canEditContent()){await W("lib/covers",{map:BOOK_COVERS})}
 };
 
-async function uploadMediaFile(file,folder="covers",maxW=480,onPreview=null){
+async function uploadMediaFile(file,folder="covers",maxW=1080,onPreview=null,quality=0.88){
  if(!file)return "";
  return new Promise(resolve=>{
   const r=new FileReader();
   r.onload=()=>{
    const im=new Image();
    im.onload=()=>{
-    const k=Math.min(1,maxW/im.width),c=document.createElement("canvas");
+    const targetW=Math.max(320,Number(maxW)||1080);
+    const k=Math.min(1,targetW/Math.max(1,im.width));
+    const c=document.createElement("canvas");
     c.width=Math.max(1,Math.round(im.width*k));
     c.height=Math.max(1,Math.round(im.height*k));
-    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-    const dataUrl=c.toDataURL("image/jpeg",.8);
+    const ctx=c.getContext("2d");
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality="high";
+    ctx.drawImage(im,0,0,c.width,c.height);
+    const dataUrl=c.toDataURL("image/jpeg",quality);
     if(onPreview)onPreview(dataUrl);
     if(!SB||!user){resolve(dataUrl);return}
     c.toBlob(async blob=>{
@@ -1003,7 +1153,7 @@ async function uploadMediaFile(file,folder="covers",maxW=480,onPreview=null){
       }
      }catch(err){window.lastStorageHint=String(err&&err.message||err)}
      resolve(dataUrl);
-    },"image/jpeg",.8);
+    },"image/jpeg",quality);
    };
    im.src=r.result;
   };
@@ -1084,7 +1234,9 @@ const cover=(b,badge,eager=false)=>{
   const src=getCoverSrc(b);
   const rb=b.rare?`<div class="badge" style="top:${badge?"30px":"8px"};background:#141B2D;color:#F0B43C">👑 Rare</div>`:"";
   const emptyHint=(!src&&isAdmin)?`<span style="font-size:.68rem;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px;width:fit-content">+ Add Cover</span>`:"";
-  return `<div class="cover ${!src?"cov-empty":""}" data-cov-id="${b.id}" data-empty-id="${!src?b.id:""}" style="background-color:${b.c||"#1E293B"}">
+  const fitCls=b.covFit==="contain"?" cov-contain":b.covFit==="top"?" cov-top":b.covFit==="bottom"?" cov-bottom":"";
+  const arStyle=b.covRatio==="square"?"aspect-ratio:1/1;":b.covRatio==="portrait"?"aspect-ratio:3/4;":"";
+  return `<div class="cover ${!src?"cov-empty":""}${fitCls}" data-cov-id="${b.id}" data-empty-id="${!src?b.id:""}" style="${arStyle}background-color:${b.c||"#1E293B"}">
     ${badge?`<div class="badge">${badge}</div>`:""}${rb}
     <div class="cov-txt"><b>${esc(bt(b))}</b>${emptyHint}<span>${esc(ba(b))}</span></div>
     ${src?`<img class="cov-img" src="${esc(src)}" alt="${esc(bt(b))}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" onerror="this.remove()">`:""}
@@ -1181,16 +1333,23 @@ function render(){
    whoEl.onclick=()=>{if(user){tab="profile";render();scrollTo(0,0)}};
   }
   const tabsEl=$("#tabs");
+  const prevTabScroll=tabsEl.scrollLeft;
   tabsEl.innerHTML=tabsL().map(k=>`<button data-t="${k}" class="${k===tab?"on":""}">${tr(k)}</button>`).join("");
   const actTabBtn=tabsEl.querySelector("button.on");
-  if(actTabBtn&&tabsEl.scrollWidth>tabsEl.clientWidth){
-   tabsEl.scrollLeft=Math.max(0,actTabBtn.offsetLeft-(tabsEl.clientWidth-actTabBtn.offsetWidth)/2);
+  if(window._lastTabCentered!==tab){
+   window._lastTabCentered=tab;
+   if(actTabBtn&&tabsEl.scrollWidth>tabsEl.clientWidth){
+    tabsEl.scrollLeft=Math.max(0,actTabBtn.offsetLeft-(tabsEl.clientWidth-actTabBtn.offsetWidth)/2);
+   }
+  }else{
+   tabsEl.scrollLeft=prevTabScroll;
   }
   const v=$("#view");
   if(tab==="home"){homeView(v);clearTimeout(window._hydT);window._hydT=setTimeout(hydrateVisibleCovers,1800);return}
   if(VIEWS[tab]){VIEWS[tab](v);return}
   if(tab==="profile"){profileView(v);return}
   if(tab==="studio"){studioView(v);return}
+  if(tab==="soon"){soonView(v);return}
   if(tab==="events"){eventsView(v);return}
   if(tab==="premium"){premiumView(v);return}
   if(tab==="member"){memberView(v);return}
@@ -1270,61 +1429,69 @@ function bindCards(root){
  });
 }
 
-let authProv=getSavedAuthProv()||"Email";
+let authProv=(getSavedAuthProv()==="Telegram"?"Telegram":"Email");
 let loginDraftEmail="",loginDraftName="",showPwText=false;
 function openLogin(m){
  if(DB&&user)return openProfile();
  mode=m;
  showPwText=false;
- const sp=getSavedAuthProv();if(sp)authProv=sp;
+ const sp=getSavedAuthProv();authProv=(sp==="Telegram"?"Telegram":"Email");
  loginDraftEmail=rememberMe?getSavedAuthEmail():"";
  drawLogin();
  $("#login").showModal();
 }
-const OAUTH_MAP={"Google / Gmail":"google","Facebook":"facebook"};
-async function startOAuth(provName){
+const OAUTH_MAP={"Google":"google","Facebook":"facebook"};
+async function startOAuth(provName,btnEl){
  const sbProv=OAUTH_MAP[provName];
  if(!sbProv)return;
- if(!SB){$("#lerr").textContent="Supabase connection not active.";return}
+ if(!SB){$("#lerr").textContent=li===0?"የኢንተርኔት ግንኙነት አልተገኘም።":"Connection not active.";return}
  const remEl=$("#remMe");
  persistRememberChoice(remEl?remEl.checked:rememberMe,"",provName);
+ if(btnEl){btnEl.disabled=true;btnEl.style.opacity=".7"}
  const redir=window.location.origin+window.location.pathname;
  const r=await SB.auth.signInWithOAuth({provider:sbProv,options:{redirectTo:redir}});
- if(r&&r.error){$("#lerr").textContent=r.error.message;}
+ if(r&&r.error){
+  if(btnEl){btnEl.disabled=false;btnEl.style.opacity=""}
+  $("#lerr").textContent=r.error.message;
+ }
 }
 function drawLogin(){
  const up=mode==="up";
  const hasSavedEmail=!!getSavedAuthEmail();
- $("#lgc").innerHTML=`<h2>${up?tr("signup"):tr("login")}</h2>
- <div style="display:flex;gap:6px;flex-wrap:wrap">
-  <button type="button" data-prov="Google / Gmail" style="padding:6px 12px;font-size:.82rem;background:${authProv==="Google / Gmail"?"var(--hero)":"var(--surface2)"};color:${authProv==="Google / Gmail"?"#fff":"var(--ink)"}">🌐 Gmail / Google</button>
-  <button type="button" data-prov="Facebook" style="padding:6px 12px;font-size:.82rem;background:${authProv==="Facebook"?"var(--hero)":"var(--surface2)"};color:${authProv==="Facebook"?"#fff":"var(--ink)"}">📘 Facebook</button>
-  <button type="button" data-prov="Telegram" style="padding:6px 12px;font-size:.82rem;background:${authProv==="Telegram"?"var(--hero)":"var(--surface2)"};color:${authProv==="Telegram"?"#fff":"var(--ink)"}">✈️ Telegram</button>
-  <button type="button" data-prov="Email" style="padding:6px 12px;font-size:.82rem;background:${authProv==="Email"?"var(--hero)":"var(--surface2)"};color:${authProv==="Email"?"#fff":"var(--ink)"}">✉️ Email</button>
+ const gSvg=`<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.5 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4 9.6-9.7 0-.7-.1-1.3-.2-2.1H12z"/></svg>`;
+ const fSvg=`<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12z"/></svg>`;
+ $("#lgc").innerHTML=`
+ <div class="auth-hdr">
+  <h2 style="font-size:1.3rem">${up?tr("signup"):tr("login")}</h2>
+  <button type="button" class="auth-x" id="lc" aria-label="${tr("close")}">✕</button>
  </div>
- ${OAUTH_MAP[authProv]?`<div class="panel" style="background:var(--surface2);padding:12px;gap:8px">
-  <div class="note" style="margin:0">በቀጥታ በ <b>${esc(authProv)}</b> ይግቡ (Supabase OAuth)።</div>
-  <button type="button" class="gold" id="oauthDirectBtn">🚀 Continue with ${esc(authProv)}</button>
- </div>`:""}
+ <div class="auth-seg">
+  <button type="button" id="swIn" class="${!up?"on":""}">${tr("login")}</button>
+  <button type="button" id="swUp" class="${up?"on":""}">${tr("signup")}</button>
+ </div>
+ <div class="social-grid">
+  <button type="button" class="soc-btn" id="oauthGoogleBtn">${gSvg}<span>Google</span></button>
+  <button type="button" class="soc-btn fb" id="oauthFbBtn">${fSvg}<span>Facebook</span></button>
+ </div>
+ <div class="auth-div">${li===0?"ወይም":"or"}</div>
+ <div class="auth-via">
+  <button type="button" data-prov="Email" class="${authProv==="Email"?"on":""}">✉️ ${li===0?"ኢሜይል":"Email"}</button>
+  <button type="button" data-prov="Telegram" class="${authProv==="Telegram"?"on":""}">✈️ Telegram</button>
+ </div>
  <form id="authForm" class="form" autocomplete="on" novalidate>
   ${up?`<input id="nm" name="name" value="${esc(loginDraftName)}" placeholder="${tr("name")}" autocomplete="name">`:""}
-  <input id="em" name="username" type="${authProv==="Telegram"?"text":"email"}" value="${esc(loginDraftEmail)}" placeholder="${authProv==="Telegram"?"Telegram username (e.g. @username) or email":authProv==="Facebook"?"Facebook email or profile name":"Gmail / Email address"}" autocomplete="username">
+  <input id="em" name="username" type="${authProv==="Telegram"?"text":"email"}" value="${esc(loginDraftEmail)}" placeholder="${authProv==="Telegram"?(li===0?"የTelegram ስም (ለምሳሌ @username)":"Telegram @username"):(li===0?"ኢሜይል / Gmail":"Email address")}" autocomplete="username">
   <div class="pw-wrap">
    <input id="pw" name="password" type="${showPwText?"text":"password"}" placeholder="${tr("pw")}" autocomplete="${up?"new-password":"current-password"}">
    <button type="button" class="pw-eye" id="togglePwBtn" aria-label="Toggle password visibility">${showPwText?"🙈":"👁️"}</button>
   </div>
   ${up?`<select id="role"><option value="reader">${tr("reader")}</option><option value="author">${tr("author")}</option></select>`:""}
-  <div class="remember-box">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-    <label for="remMe"><input type="checkbox" id="remMe" ${rememberMe?"checked":""}> <span>${tr("remember")}</span></label>
-    ${hasSavedEmail?`<button type="button" id="clrSavedEmBtn" style="padding:2px 9px;font-size:.73rem;border-color:var(--line)">✕ ${tr("clrsaved")}</button>`:""}
-   </div>
-   <small>${tr("remnote")}</small>
+  <div class="remember-row">
+   <label for="remMe"><input type="checkbox" id="remMe" ${rememberMe?"checked":""}> <span>${tr("remember")}</span></label>
+   ${hasSavedEmail?`<button type="button" id="clrSavedEmBtn" style="padding:2px 8px;font-size:.73rem;border-color:var(--line)">✕ ${tr("clrsaved")}</button>`:""}
   </div>
-  <p class="err" id="lerr"></p><p class="note" style="margin:0">${tr("pwn")} · ${esc(authProv)}</p>
-  <button type="submit" class="primary" id="go">${up?tr("signup"):tr("login")} (${esc(authProv)})</button>
-  <button type="button" id="sw">${up?tr("haveacc"):tr("noacc")}</button>
-  <button type="button" id="lc">${tr("cancel")}</button>
+  <p class="err" id="lerr"></p>
+  <button type="submit" class="gold" id="go" style="padding:10px 16px;font-size:.95rem">${up?tr("signup"):tr("login")}</button>
  </form>`;
 
  const syncDraft=()=>{
@@ -1332,10 +1499,12 @@ function drawLogin(){
   if($("#nm"))loginDraftName=$("#nm").value;
   if($("#remMe"))rememberMe=$("#remMe").checked;
  };
+ $("#swIn").onclick=()=>{if(mode!=="in"){syncDraft();mode="in";drawLogin()}};
+ $("#swUp").onclick=()=>{if(mode!=="up"){syncDraft();mode="up";drawLogin()}};
+ $("#oauthGoogleBtn").onclick=()=>startOAuth("Google",$("#oauthGoogleBtn"));
+ $("#oauthFbBtn").onclick=()=>startOAuth("Facebook",$("#oauthFbBtn"));
  $("#lgc").querySelectorAll("[data-prov]").forEach(b=>b.onclick=()=>{syncDraft();authProv=b.dataset.prov;drawLogin()});
- if($("#oauthDirectBtn"))$("#oauthDirectBtn").onclick=()=>startOAuth(authProv);
  $("#lc").onclick=()=>$("#login").close();
- $("#sw").onclick=()=>{syncDraft();mode=up?"in":"up";drawLogin()};
  $("#remMe").onchange=e=>{rememberMe=e.target.checked;try{localStorage.setItem("adafrus_remember",rememberMe?"1":"0")}catch(_){}};
  $("#togglePwBtn").onclick=()=>{
   const curPw=$("#pw")?$("#pw").value:"";
@@ -1353,22 +1522,23 @@ function drawLogin(){
   const rawEm=$("#em").value.trim();
   const em=rawEm.toLowerCase();
   const pw=$("#pw").value,er=m=>{$("#lerr").textContent=tr(m)};
-  const isTg=authProv==="Telegram"&&rawEm.replace(/^@/,"").length>=2;
+  const isTg=authProv==="Telegram"||(rawEm.startsWith("@")&&rawEm.length>=3);
   if(!isTg&&!/^\S+@\S+\.\S+$/.test(em))return er("e1");
+  if(isTg&&rawEm.replace(/^@/,"").length<2)return er("e1");
   const normLoginEmail=isTg?rawEm.replace(/^@/,"").toLowerCase()+"@tg.adefris.local":em;
   if(pw.length<6)return er("e2");
   const n=up?$("#nm").value.trim():"";
   if(up&&!n)return er("e3");
-  persistRememberChoice($("#remMe").checked,rawEm,authProv);
+  persistRememberChoice($("#remMe").checked,rawEm,isTg?"Telegram":"Email");
   if(SB){
    const goBtn=$("#go");
    if(goBtn){goBtn.disabled=true;goBtn.textContent="⏳ ..."}
    try{await sbAuth(up,normLoginEmail,pw,n,up?$("#role").value:"")}
-   finally{if($("#go")){$("#go").disabled=false;$("#go").textContent=`${up?tr("signup"):tr("login")} (${authProv})`}}
+   finally{if($("#go")){$("#go").disabled=false;$("#go").textContent=up?tr("signup"):tr("login")}}
    return;
   }
-  if(up){accts[normLoginEmail]={pw,name:n,role:$("#role").value};user={name:n,email:rawEm,role:accts[normLoginEmail].role,provider:authProv}}
-  else{const a=accts[normLoginEmail];if(!a||a.pw!==pw)return er("e4");user={name:a.name,email:rawEm,role:a.role,provider:authProv}}
+  if(up){accts[normLoginEmail]={pw,name:n,role:$("#role").value};user={name:n,email:rawEm,role:accts[normLoginEmail].role,provider:isTg?"Telegram":"Email"}}
+  else{const a=accts[normLoginEmail];if(!a||a.pw!==pw)return er("e4");user={name:a.name,email:rawEm,role:a.role,provider:isTg?"Telegram":"Email"}}
   user.id=ME?ME.id:"local";
   isStaff=!!(TEAM.some(m=>{const t=String(m.email||"").trim().toLowerCase().replace(/^@/,"");return t&&(t===em||t===rawEm.toLowerCase().replace(/^@/,"")||t===String(user.name||"").toLowerCase())}));
   try{(rememberMe?localStorage:sessionStorage).setItem("adafrus_user",JSON.stringify(user))}catch(_){}
@@ -1380,7 +1550,7 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
  const pfA=(prefill&&prefill.a)||(user&&user.role==="author"?(getMyClaimedAuthor()||user.name):"");
  const pfAe=(prefill&&prefill.ae)||"";
  setModalEditing(true);
- const nb=id===null,b=nb?{t:"",e:"",a:pfA,ae:pfAe,l:"am",g:"fic",y:currentEthYear(),c:"#141B2D",s:"",se:"",r:[0,0],rare:0}:books.find(x=>x.id===id);
+ const nb=id===null,b=nb?{t:"",e:"",a:pfA,ae:pfAe,l:"am",g:"fic",y:currentEthYear(),c:"#141B2D",s:"",se:"",r:[0,0],rare:0,up:(prefill&&prefill.up)?1:0,relDate:""}:books.find(x=>x.id===id);
  const o=(arr,f,c)=>arr.map(x=>`<option value="${x}" ${x===c?"selected":""}>${f(x)}</option>`).join(""),L=T.ft;
  const curSrc=getCoverSrc(b);
  $("#bkc").innerHTML=`<h2>${nb?tr("nb"):tr("eb")}</h2><div class="form">
@@ -1398,6 +1568,10 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
  </div>
  <label>${L[7]}</label><textarea id="f8" rows="2">${esc(b.s)}</textarea><label>${L[8]}</label><textarea id="f9" rows="2">${esc(b.se)}</textarea>
  ${isCoOwner()?`<label><input type="checkbox" id="frare" ${b.rare?"checked":""}> 👑 Rare / Premium Book (Requires Premium Subscription)</label>`:""}
+ <div class="panel" style="padding:10px 12px;background:var(--surface2);gap:6px">
+  <label style="display:flex;align-items:center;gap:7px;color:var(--ink);cursor:pointer;margin:0"><input type="checkbox" id="fup" ${b.up?"checked":""}> <span>⏳ ${li===0?"በቅርቡ የሚወጣ መጽሐፍ (Coming Soon)":"Coming Soon (Upcoming Book)"}</span></label>
+  <input id="fRel" value="${esc(b.relDate||"")}" placeholder="${li===0?"የሚወጣበት ቀን (ለምሳሌ፡ መጋቢት 2019 ዓ.ም.)":"Expected release date (e.g. Megabit 2019 E.C.)"}" style="display:${b.up?"block":"none"}">
+ </div>
  <label>${L[9]}</label>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
   <a id="sgImg" target="_blank" rel="noopener" style="text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);background:var(--surface2)">🔍 Google Images</a>
@@ -1406,7 +1580,20 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
  </div>
  ${canUploadMedia()?`<input id="fi" type="file" accept="image/*">
  <input id="furl" type="url" placeholder="Paste image link OR press Ctrl+V to paste copied cover" value="${esc(b.img&&b.img.startsWith("http")?b.img:"")}">`:`<input id="fi" type="file" accept="image/*" style="display:none"><input id="furl" type="hidden" value="${esc(b.img&&b.img.startsWith("http")?b.img:"")}"><span class="pill-tag pill-no">🚫 ${li===0?"ፎቶ መጫን አልተፈቀደልዎትም":"Photo upload disabled by admin"}</span>`}
- <img id="pv" alt="" src="${esc(curSrc)}" style="max-height:160px;border-radius:8px;display:${curSrc?"block":"none"}"></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <select id="fCovFit" style="flex:1;min-width:130px;padding:6px 10px;font-size:.82rem">
+   <option value="cover" ${(b.covFit||"cover")==="cover"?"selected":""}>🖼️ Crop Center (Standard)</option>
+   <option value="contain" ${b.covFit==="contain"?"selected":""}>📐 Full / No Crop</option>
+   <option value="top" ${b.covFit==="top"?"selected":""}>⬆️ Align Top</option>
+   <option value="bottom" ${b.covFit==="bottom"?"selected":""}>⬇️ Align Bottom</option>
+  </select>
+  <select id="fCovRatio" style="flex:1;min-width:130px;padding:6px 10px;font-size:.82rem">
+   <option value="book" ${(b.covRatio||"book")==="book"?"selected":""}>📖 2:3 Book Ratio</option>
+   <option value="portrait" ${b.covRatio==="portrait"?"selected":""}>📱 3:4 Portrait</option>
+   <option value="square" ${b.covRatio==="square"?"selected":""}>⬜ 1:1 Square</option>
+  </select>
+ </div>
+ <img id="pv" alt="" src="${esc(curSrc)}" style="max-height:180px;border-radius:8px;object-fit:${b.covFit==="contain"?"contain":"cover"};display:${curSrc?"block":"none"}"></div>
  ${subMode?`<div class="panel" style="background:var(--surface2);padding:12px;border-color:var(--gold)">
   <b>📋 ${li===0?"የደራሲ መጽሐፍ ማረጋገጫ":"Author Book Confirmation"}</b>
   <p class="note" style="margin:0">${li===0?"መጽሐፍዎ ለአስተዳዳሪ/ቡድን ማረጋገጫ ይላካል፤ ሲረጋገጥ በቀጥታ በደራሲ ገጽዎ ላይ ይታያል።":"Your book will be sent to the Adefrs Admin/Team for quick confirmation and published straight to your author profile."}</p>
@@ -1443,13 +1630,14 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
  };
  updSearchLinks();
  ["f1","f2","f3","f4"].forEach(fid=>$("#"+fid).addEventListener("input",updSearchLinks));
+ if($("#fup"))$("#fup").onchange=e=>{if($("#fRel"))$("#fRel").style.display=e.target.checked?"block":"none"};
  let covUploading=false;
  const compressBlob=async file=>{
   if(!file)return;
   covUploading=true;
   if($("#sv")){$("#sv").disabled=true;$("#sv").textContent="⏳ Uploading..."}
   try{
-   const finalUrl=await uploadMediaFile(file,"covers",480,previewUrl=>{
+   const finalUrl=await uploadMediaFile(file,"covers",840,previewUrl=>{
     setCoverInstant(previewUrl,"⏳ Uploading cover...");
    });
    if(finalUrl){
@@ -1481,7 +1669,7 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
   const selStores=[...$("#bkc").querySelectorAll('input[name="f_stores"]:checked')].map(el=>+el.value);
   const pgVal=+$("#f_pages").value||0;
   const pubVal=$("#f_pub").value.trim();
-  Object.assign(b,{t:t||"",e:e||"",a:canonA,ae:$("#f4").value.trim()||canonA,l:$("#f5").value,g:$("#f6").value,y:+$("#f7").value||currentEthYear(),pages:pgVal,pub:pubVal,storeIds:selStores,s:$("#f8").value.trim(),se:$("#f9").value.trim(),img:finalImg,rare:isCoOwner()&&$("#frare")?($("#frare").checked?1:0):(b.rare||0)});
+  Object.assign(b,{t:t||"",e:e||"",a:canonA,ae:$("#f4").value.trim()||canonA,l:$("#f5").value,g:$("#f6").value,y:+$("#f7").value||currentEthYear(),pages:pgVal,pub:pubVal,storeIds:selStores,s:$("#f8").value.trim(),se:$("#f9").value.trim(),img:finalImg,covFit:($("#fCovFit")&&$("#fCovFit").value)||"cover",covRatio:($("#fCovRatio")&&$("#fCovRatio").value)||"book",up:($("#fup")&&$("#fup").checked)?1:0,relDate:($("#fRel")&&$("#fRel").value.trim())||"",rare:isCoOwner()&&$("#frare")?($("#frare").checked?1:0):(b.rare||0)});
   if(subMode&&nb){pendingNewDropMode=false;setModalEditing(false);submit(b);return}
   if(nb){b.id=nid++;books.unshift(b);revs[b.id]=[];notes.unshift({k:"nnew",id:b.id,u:1})}
   if(finalImg){
@@ -2095,6 +2283,18 @@ function openAuthor(rawName,focusChat=false){
   </div>
   <div class="row">${aBooks.map(b=>bcard(b)).join("")||`<p class="note">${li===0?"ገና የተመዘገበ መጽሐፍ የለም።":"No books listed yet."}</p>`}</div>
 
+  ${((meta.photos&&meta.photos.length)||isOwner||hasPerm("authorsManage"))?`<div class="panel" style="background:var(--surface2);padding:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h3>📸 ${li===0?"የደራሲው ፎቶዎች":"Author Photos"} (${(meta.photos||[]).length})</h3>
+    ${(isOwner||hasPerm("authorsManage"))?`<button id="addAuthPhotoBtn" class="gold" style="padding:4px 12px;font-size:.8rem">📷 + ${li===0?"ፎቶ ፖስት አድርግ":"Post Photo"}</button>`:""}
+   </div>
+   ${(meta.photos&&meta.photos.length)?`<div class="auth-gal">${meta.photos.map((ph,pi)=>`<div class="auth-gal-item">
+    <div class="auth-gal-pic r-${esc(ph.ratio||"portrait")}" data-zoom-img="${esc(ph.url)}"><img src="${esc(ph.url)}" alt="${esc(ph.cap||canon)}" loading="lazy" decoding="async" onerror="this.closest('.auth-gal-item').remove()"></div>
+    ${ph.cap?`<div style="padding:6px 8px;font-size:.78rem;line-height:1.35">${esc(ph.cap)}</div>`:""}
+    ${(isOwner||hasPerm("authorsManage"))?`<button data-del-aph="${pi}" style="position:absolute;top:5px;right:5px;padding:2px 7px;font-size:.7rem;background:rgba(13,18,31,.82);color:#fff;border:none">✕</button>`:""}
+   </div>`).join("")}</div>`:`<p class="note" style="margin:0">${li===0?"ደራሲው የራሱን ፎቶዎች (የፊርማ ሥነ-ሥርዓት፣ የንባብ ጊዜ፣ አዲስ መጽሐፍ) እዚህ ፖስት ማድረግ ይችላል።":"Post behind-the-scenes photos, book signing moments, or updates here."}</p>`}
+  </div>`:""}
+
   ${ownerUid?`<div class="panel" style="background:var(--surface2)">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
     <h3>💬 ${tr("ctact")} — ${esc(nm(canon,ae))}</h3>
@@ -2126,6 +2326,17 @@ function openAuthor(rawName,focusChat=false){
  if($("#addBkAuthBtn2"))$("#addBkAuthBtn2").onclick=()=>editBook(null,false,{a:canon,ae});
  if($("#ownerAddBkBtn"))$("#ownerAddBkBtn").onclick=()=>editBook(null,true,{a:canon,ae});
  if($("#ownerAddBkBtn2"))$("#ownerAddBkBtn2").onclick=()=>editBook(null,true,{a:canon,ae});
+ if($("#addAuthPhotoBtn"))$("#addAuthPhotoBtn").onclick=()=>openAuthorPhotoPostModal(canon,ae);
+ $("#bkc").querySelectorAll("[data-del-aph]").forEach(btn=>btn.onclick=async()=>{
+  const pi=+btn.dataset.delAph;
+  const cur=AUTH_META[canon]||{};
+  const arr=[...(cur.photos||[])];
+  arr.splice(pi,1);
+  AUTH_META[canon]={...cur,photos:arr};
+  openAuthor(canon);
+  await W("lib/authors",AUTH_META);
+  showToast(li===0?"✓ ፎቶው ተሰርዟል":"✓ Photo removed");
+ });
  if($("#claimAuthBtn"))$("#claimAuthBtn").onclick=()=>openClaimAuthorModal(canon,ae);
  if($("#linkAuthQuickBtn"))$("#linkAuthQuickBtn").onclick=()=>editAuthorMeta(canon,ae);
  if($("#discussAuthFeedBtn"))$("#discussAuthFeedBtn").onclick=()=>{$("#bk").close();tab="feed";render();scrollTo(0,0)};
@@ -2290,6 +2501,78 @@ function openDeleteAuthorModal(canon,ae){
  if(!$("#bk").open)$("#bk").showModal();
 }
 
+function openAuthorPhotoPostModal(canon,ae){
+ if(!isMyAuthorProfile(canon)&&!hasPerm("authorsManage"))return;
+ setModalEditing(true);
+ let phUrl="",phCap="",phRatio="portrait",phRes=1280,phShare=true,phStat="",phBusy=false;
+ const drawPh=()=>{
+  $("#bkc").innerHTML=`<h2>📸 ${li===0?"የደራሲ ፎቶ ፖስት አድርግ":"Post Author Photo"} — ${esc(nm(canon,ae))}</h2>
+  <div class="form">
+   <div class="composer-tools">
+    <label class="photo-attach-btn">📷 ${li===0?"ፎቶ ምረጥ (HD)":"Choose HD Photo"}<input type="file" id="apFile" accept="image/*" style="display:none"></label>
+    <select id="apRes" style="padding:6px 10px;font-size:.8rem">
+     <option value="1440" ${phRes===1440?"selected":""}>✨ Ultra HD (1440px)</option>
+     <option value="1280" ${phRes===1280?"selected":""}>HD (1280px)</option>
+     <option value="840" ${phRes===840?"selected":""}>Standard (840px)</option>
+    </select>
+   </div>
+   <input id="apUrlIn" type="url" value="${esc(phUrl&&phUrl.startsWith("http")?phUrl:"")}" placeholder="Or paste image link (https://...)">
+   ${phUrl?`<div class="photo-prev-wrap${mediaFitClass(phRatio)}">
+    <img src="${esc(phUrl)}" alt="Preview">
+    <div class="photo-fit-bar">
+     <div class="ratio-pills">${ratioButtonsHtml("data-ap-fit",phRatio)}</div>
+     <button type="button" id="apRm" style="color:var(--red);border-color:var(--red)">✕</button>
+    </div>
+    ${phStat?`<small class="note">${esc(phStat)}</small>`:""}
+   </div>`:""}
+   <label>${li===0?"መግለጫ / ጽሑፍ (አማራጭ)":"Caption (Optional)"}</label>
+   <textarea id="apCap" rows="2" placeholder="${li===0?"ስለ ፎቶው አጭር መግለጫ ይጻፉ...":"Write a short caption..."}">${esc(phCap)}</textarea>
+   <label style="display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--ink);cursor:pointer"><input type="checkbox" id="apShare" ${phShare?"checked":""}> 📣 ${li===0?"ማህበረሰብ (Feed) ላይም አጋራ":"Also share to Community Feed"}</label>
+  </div>
+  <p class="err" id="apErr"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="gold" id="apPostBtn" ${phBusy?"disabled":""}>${phBusy?"⏳ Uploading...":(li===0?"✓ ፎቶውን ፖስት አድርግ":"✓ Publish Photo")}</button>
+   <button id="apBack">${tr("cancel")}</button>
+  </div>`;
+  $("#apRes").onchange=e=>{phRes=Number(e.target.value)||1280};
+  $("#apCap").oninput=e=>{phCap=e.target.value};
+  $("#apShare").onchange=e=>{phShare=e.target.checked};
+  $("#apUrlIn").oninput=e=>{const u=e.target.value.trim();if(u){phUrl=u;phStat="✓ Link loaded";drawPh()}};
+  $("#apFile").onchange=async e=>{
+   const f=e.target.files[0];if(!f)return;
+   phBusy=true;phStat="⏳ Uploading HD photo...";drawPh();
+   try{
+    const u=await uploadMediaFile(f,"authors",phRes,prev=>{phUrl=prev;drawPh()},0.90);
+    if(u){phUrl=u;phStat=u.startsWith("http")?"✓ HD Photo uploaded":"✓ Photo ready"}
+   }finally{phBusy=false;drawPh()}
+  };
+  $("#bkc").querySelectorAll("[data-ap-fit]").forEach(b=>b.onclick=()=>{phRatio=b.dataset.apFit;drawPh()});
+  if($("#apRm"))$("#apRm").onclick=()=>{phUrl="";phStat="";drawPh()};
+  $("#apBack").onclick=()=>openAuthor(canon);
+  $("#apPostBtn").onclick=async()=>{
+   if(phBusy)return;
+   const finalUrl=phUrl||($("#apUrlIn")&&$("#apUrlIn").value.trim())||"";
+   if(!finalUrl){$("#apErr").textContent=li===0?"እባክዎ መጀመሪያ ፎቶ ይምረጡ።":"Please select a photo first.";return}
+   const cur=AUTH_META[canon]||{ae};
+   const photos=[{url:finalUrl,cap:phCap.trim(),ratio:phRatio,ts:Date.now()},...(cur.photos||[])].slice(0,24);
+   AUTH_META[canon]={...cur,ae:cur.ae||ae||canon,photos};
+   if(phShare&&user){
+    const packed=packMediaBody(phCap.trim()||`📸 ${nm(canon,ae)}`,finalUrl,phRatio);
+    const it={i:Date.now(),u:nm(canon,ae),uid:user.id,t:packed,b:0,l:0,d:"now",c:[]};
+    feed.unshift(it);
+    if(SB)SB.from("posts").insert({user_name:nm(canon,ae),body:packed,book_id:null}).select().single().then(x=>{if(x.data)it.i=x.data.id});
+   }
+   setModalEditing(false);
+   openAuthor(canon);
+   showToast(li===0?"⏳ በማስቀመጥ ላይ...":"⏳ Publishing...",false,4000);
+   await W("lib/authors",AUTH_META);
+   showToast(li===0?"✓ ፎቶው በደራሲ ገጽዎ ላይ ታትሟል!":"✓ Photo published to author profile!");
+  };
+ };
+ drawPh();
+ if(!$("#bk").open)$("#bk").showModal();
+}
+
 function editAuthorMeta(canon,ae){
  setModalEditing(true);
  const m=AUTH_META[canon]||{};
@@ -2345,7 +2628,7 @@ function editAuthorMeta(canon,ae){
   setBusy(1);
   if($("#astat"))$("#astat").textContent="⏳ Uploading image...";
   try{
-   const u=await uploadMediaFile(file,"authors",480,cb);
+   const u=await uploadMediaFile(file,"authors",960,cb,0.90);
    if(u){cb(u);if($("#astat"))$("#astat").textContent=u.startsWith("http")?"✓ Uploaded to cloud storage — click Save":"✓ Image ready — click Save"}
   }finally{setBusy(-1)}
  };
@@ -2494,45 +2777,102 @@ function openBook(id){
  const b=books.find(x=>x.id===id);if(!b)return;
  try{history.replaceState(null,"","#book/"+id)}catch(e){}
  const canonA=normAuthor(b.a);
- const rv=revs[id]||(revs[id]=[]);let pick=0,editRevIdx=-1,draftText="",draftImg="",draftFit="natural",draftImgStatus="",draftShareFeed=false,rvUploading=false;viewed=[id,...viewed.filter(x=>x!==id)].slice(0,8);
+ const rv=revs[id]||(revs[id]=[]);
+ const findMyExistingIdx=()=>user?rv.findIndex(r=>(r.uid&&r.uid===user.id)||r.u===user.name):-1;
+ const initMyIdx=findMyExistingIdx();
+ let pick=(initMyIdx>-1?rv[initMyIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
+ let editRevIdx=-1,draftText="",draftImg="",draftFit="natural",draftImgStatus="",draftShareFeed=false,draftAnon=false,showHist=false,rvUploading=false;
+ viewed=[id,...viewed.filter(x=>x!==id)].slice(0,8);
  const need=()=>{$("#bk").close();openLogin("in")};
  const locked=b.rare&&!isPremium&&!isAdmin;
  const availStores=(b.storeIds||[]).map(sid=>ST.find(x=>x.id===sid)).filter(Boolean);
+
  const draw=()=>{
-  $("#bkc").innerHTML=`<div class="top">${cover(b)}<div><h2>${esc(bt(b))}</h2><p class="note"><button id="openAuthFromBk" style="border:none;padding:0;font-weight:700;color:var(--gold)">${esc(ba(b))}${isAuthorVerified(canonA)?'<span class="vbadge" title="Verified Author">✓</span>':""}</button><br>${LN[b.l]} · ${gn(b.g)} · ${b.y}${b.pages?` · 📄 ${b.pages} pages`:""}${b.pub?` · 🏢 ${esc(b.pub)}`:""}</p><div>${stars(b.r[0])} <b>${avg(b)}</b> <small>(${b.r[1]})</small></div>${hasPerm("booksEdit")?`<button id="ed" style="margin-top:8px;padding:4px 12px">${tr("edit")}</button>`:""}${hasPerm("booksDelete")?`<button id="delBkDirect" style="margin-top:8px;margin-left:6px;padding:4px 12px;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}<button id="sh" style="margin-top:8px;margin-left:6px;padding:4px 12px">🔗 ${tr("share")}</button></div></div>
-  ${availStores.length?`<div class="panel" style="padding:10px 12px;background:var(--surface2)"><b>📍 Where to Buy</b><div style="display:flex;gap:6px;flex-wrap:wrap">${availStores.map(stItem=>`<a href="https://www.google.com/maps/search/?api=1&query=${stItem.la},${stItem.lo}" target="_blank" rel="noopener" style="text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--ink);font-weight:600">📍 ${esc(nm(stItem.n,stItem.e))} (${esc(nm(stItem.a,stItem.ae))})</a>`).join("")}</div></div>`:""}
-  ${locked?`<div class="panel" style="border-color:var(--gold);background:var(--surface2)"><b>👑 Rare & Archival Edition</b><p class="note" style="margin:0">This rare Ethiopian literary work is available exclusively to Adefrs Premium members.</p><div><button class="gold" id="goPrem">⭐ ${tr("join")}</button></div></div>`:`<p>${esc(bs(b))}</p>`}
-  <div><b>${tr("addl")}</b><div class="chips">${["s0","s1","s2"].map(x=>`<button data-s="${x}" class="${mine[id]===x?"on":""}">${tr(x)}</button>`).join("")}</div></div>
-  <div><b>${tr("rate")} (${li===0?"ከ10":"out of 10"})</b><div class="rate">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-n="${n}" class="${n<=pick?"on":""}" aria-label="${n}/10" title="${n}/10">★</button>`).join("")}<span class="rate-val">${pick?`${pick}/10 · ${rateLabel10(pick)}`:(li===0?"ከ10 ይምረጡ":"Pick /10")}</span></div>
-  <textarea id="rt" rows="4" placeholder="${tr("ph")} (${li===0?"ለአዲስ አንቀጽ ሁለት ጊዜ Enter ይጫኑ":"Press Enter twice for a gap between passages"})" style="width:100%">${esc(draftText)}</textarea>
-  <div class="composer-tools" style="margin-top:8px">
-   ${canUploadMedia()?`<label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Add Photo"}<input type="file" id="rvImgFile" accept="image/*" style="display:none"></label>`:""}
-   <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvShareFeed" ${draftShareFeed?"checked":""}> 📣 ${li===0?"ማህበረሰብ (Feed) ላይም አጋራ":"Also share to Feed"}</label>
-  </div>
-  ${draftImg?`<div class="photo-prev-wrap ${draftFit==="wide"?"fit-wide":draftFit==="square"?"fit-square":""}" style="margin-top:8px">
-   <img src="${esc(draftImg)}" alt="Preview">
-   <div class="photo-fit-bar">
-    <div style="display:flex;gap:5px;flex-wrap:wrap">
-     <button type="button" data-rv-fit="natural" class="${draftFit==="natural"?"on":""}">Full</button>
-     <button type="button" data-rv-fit="wide" class="${draftFit==="wide"?"on":""}">Wide 16:9</button>
-     <button type="button" data-rv-fit="square" class="${draftFit==="square"?"on":""}">Square 1:1</button>
-    </div>
-    <button type="button" id="rvRmImg" style="color:var(--red);border-color:var(--red)">✕ Remove</button>
+  const myIdx=findMyExistingIdx();
+  const mySavedScore=(myIdx>-1?rv[myIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
+  const writtenRevs=rv.map((r,i)=>({r,i})).filter(({r})=>hasReviewContent(r.x));
+  const ratedEntries=rv.filter(r=>r.real&&r.n>=1);
+  const totalVotes=Math.max(ratedEntries.length,(b.r&&b.r[1])||0);
+  const hasDraftBody=!!(draftText.trim()||draftImg);
+  const isNotified=!!soonNotified[String(b.id)];
+
+  let histHtml="";
+  if(showHist&&ratedEntries.length){
+   const counts={};for(let k=1;k<=10;k++)counts[k]=0;
+   ratedEntries.forEach(r=>{const k=Math.min(10,Math.max(1,Math.round(r.n)));counts[k]=(counts[k]||0)+1});
+   const maxC=Math.max(1,...Object.values(counts));
+   histHtml=`<div class="imdb-hist">${[10,9,8,7,6,5,4,3,2,1].map(k=>`<div class="imdb-hbar"><b>★ ${k}</b><div class="imdb-htrack"><div class="imdb-hfill" style="width:${Math.round((counts[k]/maxC)*100)}%"></div></div><span style="text-align:right">${counts[k]}</span></div>`).join("")}</div>`;
+  }
+
+  $("#bkc").innerHTML=`<div class="top">${cover(b,b.up?tr("soon"):"")}<div><h2>${esc(bt(b))}</h2><p class="note"><button id="openAuthFromBk" style="border:none;padding:0;font-weight:700;color:var(--gold)">${esc(ba(b))}${isAuthorVerified(canonA)?'<span class="vbadge" title="Verified Author">✓</span>':""}</button><br>${LN[b.l]} · ${gn(b.g)} · ${b.up?(b.relDate?esc(b.relDate):tr("soon")):b.y}${b.pages?` · 📄 ${b.pages} pages`:""}${b.pub?` · 🏢 ${esc(b.pub)}`:""}</p>
+  ${!b.up?`<div>${stars(b.r[0])} <b>${avg(b)}</b> <small>(${totalVotes})</small></div>`:`<span class="pill-tag pill-wait">⏳ ${tr("soon")}</span>`}
+  ${hasPerm("booksEdit")?`<button id="ed" style="margin-top:8px;padding:4px 12px">${tr("edit")}</button>`:""}${hasPerm("booksDelete")?`<button id="delBkDirect" style="margin-top:8px;margin-left:6px;padding:4px 12px;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}<button id="sh" style="margin-top:8px;margin-left:6px;padding:4px 12px">🔗 ${tr("share")}</button></div></div>
+
+  ${b.up?`<div class="soon-banner">
+   <div>
+    <b>⏳ ${li===0?"በቅርቡ የሚወጣ መጽሐፍ (Coming Soon)":"Coming Soon"}</b>
+    <div class="note">${b.relDate?(li===0?`የሚጠበቀው ቀን፦ ${esc(b.relDate)}`:`Expected release: ${esc(b.relDate)}`):(li===0?"ይህ መጽሐፍ በቅርቡ ለንባብ ይቀርባል። ሲወጣ እንዲያውቁ አሳውቀኝን ይጫኑ።":"This book is releasing soon. Tap Notify Me to get alerted on release.")}</div>
    </div>
-   ${draftImgStatus?`<small class="note">${esc(draftImgStatus)}</small>`:""}
-  </div>`:""}
-  <p class="err" id="re"></p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-   <button class="primary" id="sub" ${rvUploading?"disabled":""}>${rvUploading?"⏳ Uploading...":editRevIdx>-1?`✓ ${tr("save")}`:tr("post")}</button>
-   ${editRevIdx>-1?`<button type="button" id="cancelEditRev">${tr("cancel")}</button>`:""}
-  </div></div>
-  <h3>${tr("revs")} (${rv.length})</h3>${rv.map((r,i)=>{
+   <button class="gold" id="bkSoonNotifyBtn">${isNotified?(li===0?`✓ እናሳውቅዎታለን (${b.notifyCount||1})`:`✓ Notifying (${b.notifyCount||1})`):(li===0?`🔔 ሲወጣ አሳውቀኝ (${b.notifyCount||0})`:`🔔 Notify Me (${b.notifyCount||0})`)}</button>
+  </div>`:`
+  <div class="imdb-rate-box">
+   <div class="imdb-rate-top">
+    <div class="imdb-score-big">
+     <span class="sc-star">★</span>
+     <strong>${(b.r&&b.r[1])?Number(b.r[0]).toFixed(1):"–"}</strong>
+     <span>/ 10 · ${totalVotes} ${li===0?"ደረጃዎች":"ratings"}</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+     <span class="priv-badge" title="Star ratings never display your name">🔒 ${li===0?"ደረጃዎች ሚስጥራዊ ናቸው":"Anonymous Ratings"}</span>
+     ${mySavedScore?`<span class="pill-tag pill-wait">★ ${li===0?`የእርስዎ፦ ${mySavedScore}/10`:`You: ${mySavedScore}/10`}</span>`:""}
+     ${ratedEntries.length?`<button type="button" id="toggleHistBtn" style="padding:3px 10px;font-size:.76rem">${showHist?"▲":"📊"} ${li===0?"ዝርዝር":"Breakdown"}</button>`:""}
+    </div>
+   </div>
+   ${histHtml}
+  </div>`}
+
+  ${availStores.length?`<div class="panel" style="padding:10px 12px;background:var(--surface2)"><b>📍 Where to Buy</b><div style="display:flex;gap:6px;flex-wrap:wrap">${availStores.map(stItem=>`<a href="https://www.google.com/maps/search/?api=1&query=${stItem.la},${stItem.lo}" target="_blank" rel="noopener" style="text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--ink);font-weight:600">📍 ${esc(nm(stItem.n,stItem.e))} (${esc(nm(stItem.a,stItem.ae))})</a>`).join("")}</div></div>`:""}
+  ${locked?`<div class="panel" style="border-color:var(--gold);background:var(--surface2)"><b>👑 Rare &amp; Archival Edition</b><p class="note" style="margin:0">This rare Ethiopian literary work is available exclusively to Adefrs Premium members.</p><div><button class="gold" id="goPrem">⭐ ${tr("join")}</button></div></div>`:`<p>${esc(bs(b))}</p>`}
+  <div><b>${tr("addl")}</b><div class="chips">${(b.up?["s0"]:["s0","s1","s2"]).map(x=>`<button data-s="${x}" class="${mine[id]===x?"on":""}">${tr(x)}</button>`).join("")}</div></div>
+
+  ${!b.up?`<div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+    <b>${tr("rate")} (${li===0?"ከ10":"out of 10"})</b>
+    <small class="note">🔒 ${li===0?"ኮከብ ብቻ ሲሰጡ ስምዎ በፍጹም አይታይም":"Star-only ratings stay 100% private"}</small>
+   </div>
+   <div class="rate">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-n="${n}" class="${n<=pick?"on":""}" aria-label="${n}/10" title="${n}/10">★</button>`).join("")}<span class="rate-val">${pick?`${pick}/10 · ${rateLabel10(pick)}`:(li===0?"ከ10 ይምረጡ":"Pick /10")}</span></div>
+   <textarea id="rt" rows="3" placeholder="${li===0?"ግምገማ መጻፍ ከፈለጉ እዚህ ይጻፉ (ባዶ ቢተዉት ኮከብዎ ብቻ በሚስጥር ይመዘገባል)":"Optional written review (leave blank to submit a private star rating only)"}" style="width:100%">${esc(draftText)}</textarea>
+   <div class="composer-tools" style="margin-top:8px">
+    ${canUploadMedia()?`<label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Add Photo"}<input type="file" id="rvImgFile" accept="image/*" style="display:none"></label>`:""}
+    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvAnon" ${draftAnon?"checked":""}> 🕶️ ${li===0?"ስሜ አይታይ (Anonymous)":"Post Anonymously"}</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvShareFeed" ${draftShareFeed?"checked":""}> 📣 ${li===0?"Feed ላይም አጋራ":"Share to Feed"}</label>
+   </div>
+   ${draftImg?`<div class="photo-prev-wrap${mediaFitClass(draftFit)}" style="margin-top:8px">
+    <img src="${esc(draftImg)}" alt="Preview">
+    <div class="photo-fit-bar">
+     <div class="ratio-pills">${ratioButtonsHtml("data-rv-fit",draftFit)}</div>
+     <button type="button" id="rvRmImg" style="color:var(--red);border-color:var(--red)">✕ Remove</button>
+    </div>
+    ${draftImgStatus?`<small class="note">${esc(draftImgStatus)}</small>`:""}
+   </div>`:""}
+   <p class="err" id="re"></p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+    <button class="primary" id="sub" ${rvUploading?"disabled":""}>${rvUploading?"⏳ Uploading...":editRevIdx>-1?`✓ ${tr("save")}`:(hasDraftBody?tr("post"):(li===0?"🔒 ደረጃ ብቻ ስጥ (ስም ሳይታይ)":"🔒 Submit Private Rating"))}</button>
+    ${editRevIdx>-1?`<button type="button" id="cancelEditRev">${tr("cancel")}</button>`:""}
+   </div>
+  </div>
+  <h3>${tr("revs")} (${writtenRevs.length})</h3>${writtenRevs.map(({r,i})=>{
    const canOwn=!!(user&&((r.uid&&r.uid===user.id)||r.u===user.name));
-   return `<div class="rev"><span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${stars(r.n)} <b style="font-size:.82rem;color:var(--ink)">${r.n}/10</b></span> <button data-chat-u="${esc(r.uid||"")}" data-chat-n="${esc(r.u)}" style="border:none;padding:0 6px;font-weight:700;color:var(--gold);font-size:.85rem">👤 ${esc(r.u)} 💬</button>${formatPassagesHtml(r.x)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="${i}">👍 ${tr("help")} (${r.h})</button>${(canOwn||hasPerm("moderateCommunity"))?`<button data-ed-rev="${i}">✏️ ${tr("edit")}</button><button data-del-rev="${i}" style="color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}</div></div>`;
-  }).join("")||`<p>${tr("none")}</p>`}
+   const isAnonRev=!!r.anon;
+   const authorTag=isAnonRev?`<span style="font-weight:700;color:var(--muted);font-size:.84rem;padding:0 6px">🕶️ ${li===0?"አንባቢ (Anonymous)":"Anonymous Reader"}</span>`:`<button data-chat-u="${esc(r.uid||"")}" data-chat-n="${esc(r.u)}" style="border:none;padding:0 6px;font-weight:700;color:var(--gold);font-size:.85rem">👤 ${esc(r.u)} 💬</button>`;
+   return `<div class="rev"><span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${stars(r.n)} <b style="font-size:.82rem;color:var(--ink)">${r.n}/10</b></span> ${authorTag}${formatPassagesHtml(r.x)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="${i}">👍 ${tr("help")} (${r.h})</button>${(canOwn||hasPerm("moderateCommunity"))?`<button data-ed-rev="${i}">✏️ ${tr("edit")}</button><button data-del-rev="${i}" style="color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}</div></div>`;
+  }).join("")||`<p class="note">${totalVotes?(li===0?`${totalVotes} አንባቢዎች ደረጃ ሰጥተዋል — የጽሑፍ ግምገማ ገና የለም። የመጀመሪያውን ግምገማ ይጻፉ!`:`${totalVotes} private rating(s) recorded — no written reviews yet. Be the first to share your thoughts!`):tr("none")}</p>`}`:`<p class="note">${li===0?"መጽሐፉ ሲወጣ ደረጃ መስጠትና ግምገማ መጻፍ ይከፈታል።":"Ratings and reviews open once this book is released."}</p>`}
   <button id="cl">${tr("close")}</button>`;
+
   $("#cl").onclick=()=>$("#bk").close();
   $("#openAuthFromBk").onclick=()=>openAuthor(canonA);
+  if($("#bkSoonNotifyBtn"))$("#bkSoonNotifyBtn").onclick=()=>{toggleSoonNotify(b.id);draw()};
+  if($("#toggleHistBtn"))$("#toggleHistBtn").onclick=()=>{showHist=!showHist;draw()};
   if($("#goPrem"))$("#goPrem").onclick=()=>{$("#bk").close();tab="premium";render()};
   if($("#ed"))$("#ed").onclick=()=>editBook(id);
   if($("#delBkDirect"))$("#delBkDirect").onclick=async()=>{
@@ -2541,20 +2881,28 @@ function openBook(id){
    $("#bk").close();
   };
   $("#sh").onclick=()=>shareDirectLink("#book/"+b.id,bt(b),$("#sh"));
-  if($("#rt"))$("#rt").oninput=e=>{draftText=e.target.value};
+  if($("#rt"))$("#rt").oninput=e=>{
+   const prevHas=!!(draftText.trim()||draftImg);
+   draftText=e.target.value;
+   const nowHas=!!(draftText.trim()||draftImg);
+   if(prevHas!==nowHas&&$("#sub")&&editRevIdx===-1&&!rvUploading){
+    $("#sub").textContent=nowHas?tr("post"):(li===0?"🔒 ደረጃ ብቻ ስጥ (ስም ሳይታይ)":"🔒 Submit Private Rating");
+   }
+  };
+  if($("#rvAnon"))$("#rvAnon").onchange=e=>{draftAnon=e.target.checked};
   if($("#rvShareFeed"))$("#rvShareFeed").onchange=e=>{draftShareFeed=e.target.checked};
   if($("#rvImgFile"))$("#rvImgFile").onchange=async e=>{
    const f=e.target.files[0];if(!f)return;
    if(!user)return need();
    rvUploading=true;draftImgStatus="⏳ Uploading photo...";draw();
    try{
-    const url=await uploadMediaFile(f,"reviews",760,prev=>{draftImg=prev;draw()});
+    const url=await uploadMediaFile(f,"reviews",1200,prev=>{draftImg=prev;draw()});
     if(url){draftImg=url;draftImgStatus=url.startsWith("http")?"✓ Photo ready":"✓ Photo ready (compressed)"}
    }finally{rvUploading=false;draw()}
   };
   document.querySelectorAll("[data-rv-fit]").forEach(btn=>btn.onclick=()=>{draftFit=btn.dataset.rvFit;draw()});
   if($("#rvRmImg"))$("#rvRmImg").onclick=()=>{draftImg="";draftImgStatus="";draftFit="natural";draw()};
-  if($("#cancelEditRev"))$("#cancelEditRev").onclick=()=>{editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";pick=0;draw()};
+  if($("#cancelEditRev"))$("#cancelEditRev").onclick=()=>{editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftAnon=false;pick=mySavedScore||0;draw()};
   document.querySelectorAll("[data-chat-n]").forEach(x=>x.onclick=()=>openChat(x.dataset.chatU,x.dataset.chatN));
   document.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{if(!user)return need();mine[id]=x.dataset.s;saveMe();draw();render()});
   document.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{pick=+x.dataset.n;draw()});
@@ -2562,47 +2910,58 @@ function openBook(id){
   document.querySelectorAll("[data-ed-rev]").forEach(x=>x.onclick=()=>{
    const idx=+x.dataset.edRev,r=rv[idx];if(!r)return;
    const parsed=splitMediaBody(r.x);
-   editRevIdx=idx;pick=r.n||8;draftText=parsed.text;draftImg=parsed.img;draftFit=parsed.fit;draftImgStatus="";
+   editRevIdx=idx;pick=r.n||8;draftText=parsed.text;draftImg=parsed.img;draftFit=parsed.fit;draftAnon=!!r.anon;draftImgStatus="";
    draw();
    if($("#rt")){$("#rt").focus();$("#rt").scrollIntoView({behavior:"smooth",block:"center"})}
   });
   document.querySelectorAll("[data-del-rev]").forEach(x=>x.onclick=async()=>{const idx=+x.dataset.delRev;const r=rv[idx];if(!r)return;rv.splice(idx,1);if(editRevIdx===idx)editRevIdx=-1;recalc(b);if(SB&&r.id)await SB.from("reviews").delete().eq("id",r.id);else saveRev(id);render();draw()});
-  $("#sub").onclick=async()=>{
+  if($("#sub"))$("#sub").onclick=async()=>{
    if(!user)return need();
    if(rvUploading)return;
    if(!pick){$("#re").textContent=tr("e5");return}
    const rx=packMediaBody($("#rt").value,draftImg,draftFit);
-   if(editRevIdx>-1&&rv[editRevIdx]){
-    const target=rv[editRevIdx];
-    target.n=pick;target.x=rx;
+   const isWritten=hasReviewContent(rx);
+   const useAnon=isWritten?!!draftAnon:true;
+   // Update existing entry if editing OR if user already left a star-only rating (prevents duplicate votes!)
+   const starOnlyIdx=(!isWritten&&editRevIdx===-1)?rv.findIndex(r=>((r.uid&&r.uid===user.id)||r.u===user.name)&&!hasReviewContent(r.x)):-1;
+   const targetIdx=editRevIdx>-1?editRevIdx:starOnlyIdx;
+   if(targetIdx>-1&&rv[targetIdx]){
+    const target=rv[targetIdx];
+    target.n=pick;target.x=rx;target.anon=useAnon;
     myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
     recalc(b);saveMe();
+    const packedMeta=packReviewMeta(rx,useAnon);
     if(SB&&target.id){
-     let up=await SB.from("reviews").update({stars:pick,body:rx}).eq("id",target.id);
+     let up=await SB.from("reviews").update({stars:pick,body:packedMeta}).eq("id",target.id);
      if(up&&up.error&&pick>5){
       const fbStars=Math.max(1,Math.min(5,Math.ceil(pick/2)));
-      up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(pick,rx)}).eq("id",target.id);
+      up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(pick,packedMeta)}).eq("id",target.id);
      }
      if(up&&up.error)window.lastErr="reviews update: "+up.error.message;
-    }else saveRev(id);
-    editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";pick=0;
-    render();draw();return;
+    }else saveRev(id,target);
+    editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftAnon=false;
+    render();draw();
+    showToast(isWritten?(li===0?"✓ ግምገማዎ ተሻሽሏል!":"✓ Review updated!"):(li===0?`✓ ደረጃዎ (${pick}/10) በሚስጥር ተቀምጧል!`:`✓ Private rating (${pick}/10) saved!`));
+    return;
    }
-   rv.unshift({u:user.name,n:pick,x:rx,h:0,real:1,uid:user.id});
+   const newEntry={u:user.name,n:pick,x:rx,anon:useAnon,h:0,real:1,uid:user.id};
+   rv.unshift(newEntry);
    myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
    if(!userProfile.memberSince)userProfile.memberSince=Date.now();
-   recalc(b);saveMe();saveRev(id);
-   if(draftShareFeed){
+   recalc(b);saveMe();saveRev(id,newEntry);
+   if(draftShareFeed&&isWritten){
     const starTxt=`★ ${pick}/10 (${rateLabel10(pick)})`;
     const feedBody=packMediaBody(`${starTxt}
 
 ${draftText.trim()}`.trim(),draftImg,draftFit);
-    const it={i:Date.now(),u:user.name,uid:user.id,t:feedBody,b:b.id,l:0,d:"now",c:[]};
+    const authorLabel=useAnon?(li===0?"አንባቢ (Anonymous)":"Anonymous Reader"):user.name;
+    const it={i:Date.now(),u:authorLabel,uid:useAnon?"":user.id,t:feedBody,b:b.id,l:0,d:"now",c:[]};
     feed.unshift(it);
-    if(SB)SB.from("posts").insert({user_name:user.name,body:feedBody,book_id:b.id}).select().single().then(x=>{if(x.data)it.i=x.data.id});
+    if(SB)SB.from("posts").insert({user_name:authorLabel,body:feedBody,book_id:b.id}).select().single().then(x=>{if(x.data)it.i=x.data.id});
    }
-   draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftShareFeed=false;pick=0;
+   draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftShareFeed=false;draftAnon=false;
    render();draw();
+   showToast(isWritten?(li===0?"✓ ግምገማዎ ተልኳል!":"✓ Review posted!"):(li===0?`✓ ደረጃዎ (${pick}/10) በሚስጥር ተመዝግቧል!`:`✓ Private rating (${pick}/10) saved!`));
   };
  };
  draw();if(!$("#bk").open)$("#bk").showModal();
@@ -2676,7 +3035,7 @@ function canUploadMedia(){
  return true;
 }
 const canEditContent=()=>!!(isCoOwner()||TEAM_PERMS.some(p=>p.k!=="postMedia"&&hasPerm(p.k)));
-const tabsL=()=>["home","feed","books","events","authors","critics","stores","awards","premium","member","list"].concat(user?["profile"]:[]).concat(user&&(user.role==="author"||!!getMyClaimedAuthor())?["studio"]:[]).concat(canEditContent()?["admin"]:[]);
+const tabsL=()=>["home","feed","books","soon","events","authors","critics","stores","awards","premium","member","list"].concat(user?["profile"]:[]).concat(user&&(user.role==="author"||!!getMyClaimedAuthor())?["studio"]:[]).concat(canEditContent()?["admin"]:[]);
 const FONTS=["Noto Serif Ethiopic","Abyssinica SIL","Playfair Display","Lora","Merriweather","Figtree"];
 function isDarkNow(){const dm=document.documentElement.dataset.theme;return dm==="dark"||(!dm&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)}
 function applySet(){
@@ -2702,15 +3061,16 @@ function applySet(){
 function recalc(b){if(!b)return;const rv=(revs[b.id]||[]).filter(r=>r.real),r0=b.r0||(b.r0=[0,0]),n=rv.length,t=rv.reduce((a,r)=>a+r.n,0);b.r=[r0[1]+n?(r0[0]*r0[1]+t)/(r0[1]+n):0,r0[1]+n]}
 const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");m[path]=data;localStorage.setItem("adafrus_kv",JSON.stringify(m))}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
 async function saveBooks(withNotes=false){if(canEditContent()){await W("lib/books",{list:JSON.parse(JSON.stringify(books))});if(withNotes&&isCoOwner())await W("lib/notes",{list:notes.map(n=>({k:n.k,id:n.id}))})}}
-function saveRev(id){
+function saveRev(id,targetObj=null){
  if(SB){
-  const r=revs[id][0];
+  const r=targetObj||revs[id][0];
   if(r&&!r.id&&r.real){
-   SB.from("reviews").insert({book_id:id,user_name:r.u,stars:r.n,body:r.x}).select().single().then(async x=>{
+   const bodyWithAnon=packReviewMeta(r.x,!!r.anon);
+   SB.from("reviews").insert({book_id:id,user_name:r.u,stars:r.n,body:bodyWithAnon}).select().single().then(async x=>{
     if(x&&x.data){r.id=x.data.id;return}
     if(x&&x.error&&r.n>5){
      const fbStars=Math.max(1,Math.min(5,Math.ceil(r.n/2)));
-     const x2=await SB.from("reviews").insert({book_id:id,user_name:r.u,stars:fbStars,body:packFallback10(r.n,r.x)}).select().single();
+     const x2=await SB.from("reviews").insert({book_id:id,user_name:r.u,stars:fbStars,body:packFallback10(r.n,bodyWithAnon)}).select().single();
      if(x2&&x2.data)r.id=x2.data.id;
      else if(x2&&x2.error)window.lastErr="reviews insert: "+x2.error.message;
     }else if(x&&x.error){window.lastErr="reviews insert: "+x.error.message}
@@ -2742,7 +3102,7 @@ const evTypeMeta=tp=>EV_TYPES.find(x=>x.k===tp)||{k:tp||"other",ic:"📅",en:"Ev
 const evTypeLabel=tp=>{const m=evTypeMeta(tp);return `${m.ic} ${li===0?m.sAm:m.sEn}`};
 function eventPosterHtml(ev){
  if(!ev||!ev.img)return "";
- const fCls=ev.fit==="wide"?" fit-wide":ev.fit==="square"?" fit-square":" fit-natural";
+ const fCls=mediaFitClass(ev.fit)||" fit-natural";
  return `<div class="ev-poster${fCls}" data-zoom-img="${esc(ev.img)}"><img src="${esc(ev.img)}" alt="${esc(li===0?ev.t:ev.e)}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"><span class="ev-zoom-pill">🔍 ${li===0?"ሙሉ ፎቶ":"Zoom"}</span></div>`;
 }
 function renderEventCardHtml(ev){
@@ -2765,6 +3125,39 @@ function renderEventCardHtml(ev){
   </div>
  </div>`;
 }
+function soonView(v){
+ const upList=books.filter(b=>b&&b.up);
+ v.innerHTML=`
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px">
+  <h2 class="sec" style="margin:0;flex:1">⏳ ${tr("soon")} (${upList.length})</h2>
+  ${hasPerm("booksEdit")?`<button class="gold" id="addSoonTopBtn">+ ⏳ ${li===0?"በቅርቡ የሚወጣ መጽሐፍ ጨምር":"Add Coming Soon Book"}</button>`:""}
+ </div>
+ <p class="note" style="margin:8px 0 12px">${li===0?"በቅርቡ ለንባብ የሚቀርቡ አዳዲስ የኢትዮጵያ መጻሕፍት። ሲወጡ እንዲያውቁ «🔔 አሳውቀኝ» ይጫኑ።":"Upcoming Ethiopian books releasing soon. Tap Notify Me to save them to your reading list."}</p>
+ ${upList.length?`<div class="grid">${upList.map(b=>{
+  const isN=!!soonNotified[String(b.id)];
+  return `<div class="card" data-id="${b.id}">
+   ${cover(b,tr("soon"))}
+   <div class="meta">
+    <div class="soon-rel">⏳ ${esc(b.relDate||tr("soon"))}</div>
+    <strong>${esc(bt(b))}</strong>
+    <small>${esc(ba(b))}</small>
+    <button data-soon-nt="${b.id}" class="${isN?"":"gold"}" style="margin-top:6px;padding:4px 10px;font-size:.76rem;width:100%">${isN?(li===0?`✓ አሳውቀኝ (${b.notifyCount||1})`:`✓ Notifying (${b.notifyCount||1})`):(li===0?`🔔 አሳውቀኝ (${b.notifyCount||0})`:`🔔 Notify Me (${b.notifyCount||0})`)}</button>
+   </div>
+  </div>`;
+ }).join("")}</div>`:`<div class="panel" style="background:var(--surface2);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <div>
+   <b>⏳ ${li===0?"በቅርቡ የሚወጡ መጻሕፍት ገና አልተጨመሩም":"No Coming Soon books added yet"}</b>
+   <div class="note">${li===0?"አዳዲስ ሊታተሙ ያሉ መጻሕፍትን እዚህ በመጨመር አንባቢያን ቀድመው እንዲጠብቋቸው ያድርጉ።":"Add upcoming releases here so readers can follow and tap Notify Me before launch."}</div>
+  </div>
+  ${hasPerm("booksEdit")?`<button class="gold" id="addSoonEmptyBtn">+ ⏳ ${li===0?"መጽሐፍ ጨምር":"Add Coming Soon Book"}</button>`:""}
+ </div>`}`;
+ if($("#addSoonTopBtn"))$("#addSoonTopBtn").onclick=()=>editBook(null,false,{up:1});
+ if($("#addSoonEmptyBtn"))$("#addSoonEmptyBtn").onclick=()=>editBook(null,false,{up:1});
+ v.querySelectorAll("[data-soon-nt]").forEach(btn=>btn.onclick=e=>{e.stopPropagation();toggleSoonNotify(+btn.dataset.soonNt)});
+ bindCards(v);
+ hydrateVisibleCovers();
+}
+
 function eventsView(v){
  const list=EVENTS.filter(ev=>!evFilter||ev.type===evFilter);
  const activeMeta=evFilter?evTypeMeta(evFilter):null;
@@ -2940,14 +3333,10 @@ function editEventModal(evId=null,defaultType="exhibition"){
     <label class="photo-attach-btn">📷 ${evImg?(li===0?"ፖስተር ቀይር":"Change Poster"):(li===0?"ፖስተር / ፎቶ ጨምር":"Add Poster / Photo")}<input type="file" id="evImgFile" accept="image/*" style="display:none"></label>
     <input id="evImgUrl" type="url" placeholder="Or paste poster image link..." value="${esc(evImg&&evImg.startsWith("http")?evImg:"")}" style="flex:1;min-width:170px">
    </div>`:`<input type="file" id="evImgFile" style="display:none"><input id="evImgUrl" type="hidden" value=""><span class="pill-tag pill-no">🚫 ${li===0?"ፎቶ መጫን አልተፈቀደልዎትም":"Photo upload disabled by admin"}</span>`}
-   ${evImg?`<div class="photo-prev-wrap ${evFit==="wide"?"fit-wide":evFit==="square"?"fit-square":""}">
+   ${evImg?`<div class="photo-prev-wrap${mediaFitClass(evFit)}">
     <img src="${esc(evImg)}" alt="Event poster preview">
     <div class="photo-fit-bar">
-     <div style="display:flex;gap:5px;flex-wrap:wrap">
-      <button type="button" data-ev-fit="natural" class="${evFit==="natural"?"on":""}">Full</button>
-      <button type="button" data-ev-fit="wide" class="${evFit==="wide"?"on":""}">Wide 16:9</button>
-      <button type="button" data-ev-fit="square" class="${evFit==="square"?"on":""}">Square 1:1</button>
-     </div>
+     <div class="ratio-pills">${ratioButtonsHtml("data-ev-fit",evFit)}</div>
      <button type="button" id="evRmImg" style="color:var(--red);border-color:var(--red)">✕ Remove</button>
     </div>
     ${evImgStatus?`<small class="note">${esc(evImgStatus)}</small>`:""}
@@ -2973,7 +3362,7 @@ function editEventModal(evId=null,defaultType="exhibition"){
    syncFormToEv();
    evUpBusy=true;evImgStatus="⏳ Uploading poster...";drawEv();
    try{
-    const url=await uploadMediaFile(file,"events",820,prev=>{evImg=prev;drawEv()});
+    const url=await uploadMediaFile(file,"events",1280,prev=>{evImg=prev;drawEv()});
     if(url){evImg=url;evImgStatus=url.startsWith("http")?"✓ Poster uploaded":"✓ Poster ready (compressed)"}
    }finally{evUpBusy=false;drawEv()}
   };
@@ -3073,10 +3462,23 @@ function memberView(v){
   {id:"50",label:"50 ብር / በየ 2 ወሩ (Every 2 Months)",desc:"ለጀማሪ ደራሲያን ማበረታቻ"},
   {id:"100",label:"100 ብር / በየ 2 ወሩ (Every 2 Months)",desc:"1,000 አባላት ሲኖሩን በየ2 ወሩ 100,000 ብር በመሰብሰብ አዳዲስ መጻሕፍትን ገዝተን ለደራሲያን ገቢ እናደርጋለን"}
  ];
+ const myRec=getMyCharityRecord();
+ const activeList=CHARITY_LOG.filter(x=>x.status==="active");
+ const totalPool=activeList.reduce((sum,x)=>sum+(Number(x.plan)||100),0);
+ const isActiveNow=isMember||(myRec&&myRec.status==="active");
+ const isPendingNow=!isActiveNow&&(charityPending||(myRec&&myRec.status==="pending"));
+ if(myRec&&myRec.plan)charityPlan=String(myRec.plan);
+
  v.innerHTML=`
- <div class="panel">
-  <h2>🤝 የአደፍርስ የበጎ አድራጎት አባልነት (Voluntary Charity Membership)</h2>
-  <p>ይህ አባልነት ሙሉ በሙሉ <b>በፈቃደኝነት (Voluntary)</b> ላይ የተመሠረተ የኢትዮጵያ ሥነ-ጽሑፍ ድጋፍ ነው።</p>
+ <div class="panel" style="margin-top:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <h2>🤝 የአደፍርስ የበጎ አድራጎት አባልነት (Charity Membership)</h2>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <span class="pill-tag pill-ok">👥 ${activeList.length} Active</span>
+    <span class="pill-tag pill-wait">📚 ${totalPool.toLocaleString()} ETB / 2 mo</span>
+   </div>
+  </div>
+  <p style="margin:0">ይህ አባልነት ሙሉ በሙሉ <b>በፈቃደኝነት (Voluntary)</b> ላይ የተመሠረተ የኢትዮጵያ ሥነ-ጽሑፍ ድጋፍ ነው።</p>
   <div class="panel" style="background:var(--surface2)">
    <h3>🎯 የበጎ አድራጎት አባልነት ዝርዝር (Membership Details)፦</h3>
    <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
@@ -3092,19 +3494,54 @@ function memberView(v){
     <small class="note">${o.desc}</small>
    </div>`).join("")}
   </div>
-  ${isMember?`<span class="pill-tag pill-ok">የበጎ አድራጎት አባል ነዎት 🤝 ✓</span>`:`
+  ${isActiveNow?`<div class="panel" style="background:rgba(28,110,82,.12);border-color:var(--green)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <b style="color:var(--green)">🤝 የበጎ አድራጎት አባል ነዎት — Active Charity Member ✓</b>
+    <span class="pill-tag pill-ok">${esc(myRec?myRec.plan:charityPlan)} ብር / በየ2 ወሩ</span>
+   </div>
+   <div class="note">${myRec?`Payment: <b>${esc(myRec.payMethod||"Telebirr")}</b>${myRec.phone?` · 📞 ${esc(myRec.phone)}`:""} · Joined ${esc(fmtEthDate(myRec.joinedAt))}`:"Thank you for supporting Ethiopian authors and readers!"}</div>
+  </div>`:`
+  ${isPendingNow?`<div class="panel" style="background:var(--surface2);border-color:var(--gold)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <b>⏳ ${li===0?"ምዝገባዎ ለአስተዳዳሪ ደርሷል (Pending Approval)":"Registration Received (Pending Approval)"}</b>
+    <span class="pill-tag pill-wait">${esc(myRec?myRec.plan:charityPlan)} ብር / በየ2 ወሩ</span>
+   </div>
+   <p class="note" style="margin:0">${li===0?`የበጎ አድራጎት አባልነት ምዝገባዎ ተመዝግቦ ወደ አስተዳዳሪ ዝርዝር ተልኳል። አስተዳዳሪው ሲያጸድቀው የአባልነት ባጅዎ (🤝 Charity) ይበራልዎታል።`:`Your Charity Membership request has been recorded and sent to the Admin list. Once approved, your 🤝 Charity badge will activate automatically.`}</p>
+  </div>`:""}
   <div class="form">
-   <label>የመክፈያ መንገድ (Payment Method)</label>
-   <select id="chPay"><option>Telebirr</option><option>CBE Birr</option><option>Chapa</option></select>
-   <button class="gold" id="joinCharityBtn">🤝 እንደ አባል ይመዝገቡ (Register as Charity Member)</button>
-  </div>
-  ${charityPending?`<div class="panel" style="background:var(--surface2);margin-top:10px;padding:12px"><b>💳 የክፍያ ማሳወቂያ (Payment Notice)</b><p class="note" style="margin:4px 0 0">እንደ የበጎ አድራጎት አባል የመመዝገብ ጥያቄዎ ተመዝግቧል። ክፍያ ሲጀመር የመረጡትን መዋጮ (${esc(charityPlan)} ብር / በየ2 ወሩ) ክፍያ መፈጸም እንዳለብዎ እናሳውቃለን።</p></div>`:""}`}
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
+    <div><label>${li===0?"የመክፈያ መንገድ (Payment Method)":"Payment Method"}</label>
+     <select id="chPay" style="width:100%"><option ${(myRec&&myRec.payMethod==="Telebirr")?"selected":""}>Telebirr</option><option ${(myRec&&myRec.payMethod==="CBE Birr")?"selected":""}>CBE Birr</option><option ${(myRec&&myRec.payMethod==="Chapa")?"selected":""}>Chapa</option></select>
+    </div>
+    <div><label>${li===0?"ስልክ ቁጥር ወይም ቴሌግራም (@username)":"Phone or Telegram @username"}</label>
+     <input id="chPhone" value="${esc((myRec&&myRec.phone)||"")}" placeholder="e.g. 09... or @username" style="width:100%">
+    </div>
+   </div>
+   <button class="gold" id="joinCharityBtn">🤝 ${isPendingNow?(li===0?"ምዝገባዬን አድስ":"Update My Registration"):(li===0?"እንደ የበጎ አድራጎት አባል ይመዝገቡ":"Register as Charity Member")}</button>
+  </div>`}
  </div>`;
+
  v.querySelectorAll("[data-cplan]").forEach(el=>el.onclick=()=>{charityPlan=el.dataset.cplan;render()});
- if($("#joinCharityBtn"))$("#joinCharityBtn").onclick=()=>{
+ if($("#joinCharityBtn"))$("#joinCharityBtn").onclick=async()=>{
   if(!user)return openLogin("in");
+  const payMethod=($("#chPay")&&$("#chPay").value)||"Telebirr";
+  const phone=($("#chPhone")&&$("#chPhone").value.trim())||"";
+  const rec={
+   id:"ch_"+user.id,uid:user.id,name:user.name||user.email||"Member",
+   email:user.email||"",phone,plan:charityPlan,payMethod,
+   status:"pending",joinedAt:(myRec&&myRec.joinedAt)||Date.now()
+  };
   charityPending=true;
+  mergeIntoCharityLog(rec);
   render();
+  showToast(li===0?"⏳ በመመዝገብ ላይ...":"⏳ Submitting registration...",false,4000);
+  const writes=[
+   W("submissions/ch_"+user.id,{...rec,kind:"charity"}),
+   saveMe()
+  ];
+  if(canEditContent())writes.push(W("lib/charity",{list:CHARITY_LOG}));
+  await Promise.allSettled(writes);
+  showToast(li===0?"✓ የበጎ አድራጎት አባልነት ምዝገባዎ ለአስተዳዳሪ ተልኳል!":"✓ Charity Membership registration sent to Admin!");
  };
 }
 
@@ -3303,7 +3740,11 @@ async function adminView(v){
    withTimeout(DB.collection("submissions").get())
   ]).then(([rqRes,sbRes])=>{
    ADMIN_REQS=(rqRes&&rqRes.docs||[]).map(d=>d.data()).sort((a,b)=>(b.t||0)-(a.t||0));
-   ADMIN_SUBS=(sbRes&&sbRes.docs||[]).map(d=>d.data()).filter(x=>x.status==="pending");
+   const allSubDocs=(sbRes&&sbRes.docs||[]).map(d=>d.data()).filter(Boolean);
+   allSubDocs.filter(x=>x.kind==="charity").forEach(ch=>{
+    if(ch.status!=="rejected")mergeIntoCharityLog(ch);
+   });
+   ADMIN_SUBS=allSubDocs.filter(x=>x.kind!=="charity"&&x.status==="pending"&&x.book);
    adminFetchAt=Date.now();
    adminFetching=false;
    if(tab==="admin"&&!modalEditing)adminView(v);
@@ -3318,12 +3759,14 @@ async function adminView(v){
  const ADM_TABS=[
   {k:"team",ic:"👥",am:"የቡድን አባላት",en:"Team",cnt:TEAM.length,ok:hasPerm("manageTeam")},
   {k:"members",ic:"📣",am:"አባላት",en:"Members",cnt:MEMBERS_LOG.length,ok:hasPerm("membersManage")},
+  {k:"charity",ic:"🤝",am:"የበጎ አድራጎት አባላት",en:"Charity Members",cnt:CHARITY_LOG.length,ok:hasPerm("membersManage")},
   {k:"reqs",ic:"✓",am:"የደራሲ ማረጋገጫ",en:"Author Verify",cnt:pendingReqs||rq.length,ok:hasPerm("authorsManage")},
   {k:"subs",ic:"📥",am:"የተላኩ መጻሕፍት",en:"Submissions",cnt:sb.length,ok:hasPerm("booksEdit")||hasPerm("authorsManage")},
   {k:"books",ic:"📚",am:"መጻሕፍት",en:"Books",cnt:books.length,ok:hasPerm("booksEdit")||hasPerm("booksDelete")},
   {k:"authors",ic:"👤",am:"ደራሲያን",en:"Authors",cnt:allAuthors.length,ok:hasPerm("authorsManage")||hasPerm("authorsDelete")},
   {k:"top10",ic:"🏆",am:"ምርጥ 10",en:"Top 10",cnt:TOP10_IDS.length,ok:hasPerm("shelvesManage")},
   {k:"drops",ic:"🔥",am:"New Drops",en:"New Drops",cnt:DROP_IDS.length,ok:hasPerm("shelvesManage")},
+  {k:"soon",ic:"⏳",am:"በቅርቡ የሚወጡ",en:"Coming Soon",cnt:books.filter(b=>b&&b.up).length,ok:hasPerm("booksEdit")||hasPerm("shelvesManage")},
   {k:"beginners",ic:"🌱",am:"Start Here",en:"Start Here",cnt:BEGINNER_IDS.length,ok:hasPerm("shelvesManage")},
   {k:"events",ic:"📅",am:"ዝግጅቶች",en:"Events",cnt:EVENTS.length,ok:hasPerm("eventsManage")||hasPerm("eventsDelete")},
   {k:"critics",ic:"🎙️",am:"ሃያሲያን",en:"Critics",cnt:CR.length,ok:hasPerm("criticsStores")},
@@ -3461,6 +3904,56 @@ async function adminView(v){
    </div>
    <div style="max-height:52vh;overflow-y:auto;display:grid;gap:8px">
     ${filteredMembers.map(renderMemberRow).join("")||`<span class="note">No members match this filter yet.</span>`}
+   </div>
+  </div>`;
+ }else if(adminSubTab==="charity"){
+  const chActive=CHARITY_LOG.filter(x=>x.status==="active");
+  const chPending=CHARITY_LOG.filter(x=>x.status==="pending");
+  const chPool=chActive.reduce((s,x)=>s+(Number(x.plan)||100),0);
+  const chFiltered=CHARITY_LOG.filter(x=>adminCharityFilter==="all"||x.status===adminCharityFilter).sort((a,b)=>parseTs(b.joinedAt)-parseTs(a.joinedAt));
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h2>🤝 ${li===0?"የበጎ አድራጎት አባላት ዝርዝር (Charity Members)":"Charity Membership List"} (${CHARITY_LOG.length})</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <span class="pill-tag pill-ok">✓ ${chActive.length} Active</span>
+     <span class="pill-tag pill-wait">⏳ ${chPending.length} Pending</span>
+     <span class="pill-tag pill-wait">💰 ${chPool.toLocaleString()} ETB / 2 mo</span>
+     <button id="admRefreshReqs" style="padding:3px 10px;font-size:.78rem">🔄 Refresh</button>
+    </div>
+   </div>
+   <div class="chips" style="margin:0">
+    <button data-chf="all" class="${adminCharityFilter==="all"?"on":""}">All (${CHARITY_LOG.length})</button>
+    <button data-chf="pending" class="${adminCharityFilter==="pending"?"on":""}">⏳ Pending (${chPending.length})</button>
+    <button data-chf="active" class="${adminCharityFilter==="active"?"on":""}">✓ Active (${chActive.length})</button>
+   </div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)">
+    <input id="addChName" placeholder="Full Name" style="flex:1.2;min-width:130px;padding:7px 10px">
+    <input id="addChPhone" placeholder="Phone / Email / @tg" style="flex:1.2;min-width:130px;padding:7px 10px">
+    <select id="addChPlan" style="width:115px;padding:7px 8px"><option value="100">100 ETB</option><option value="50">50 ETB</option></select>
+    <select id="addChPay" style="width:115px;padding:7px 8px"><option>Telebirr</option><option>CBE Birr</option><option>Chapa</option></select>
+    <button class="gold" id="addChBtn" style="padding:7px 13px">+ Add Member</button>
+   </div>
+   <div style="display:grid;gap:8px;max-height:54vh;overflow-y:auto">
+    ${chFiltered.map(c=>{
+     const ci=CHARITY_LOG.indexOf(c);
+     const isAct=c.status==="active";
+     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid ${isAct?"var(--green)":"var(--line)"};flex-wrap:wrap">
+      <div style="display:grid;gap:3px;flex:1;min-width:200px">
+       <div><b>${esc(c.name)}</b> ${c.email?`<small class="note">(${esc(c.email)})</small>`:""}</div>
+       <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+        <span class="pill-tag ${isAct?"pill-ok":"pill-wait"}">${isAct?"🤝 Active ✓":"⏳ Pending"}</span>
+        <span class="pill-tag pill-wait">${esc(c.plan)} ETB / 2 mo</span>
+        <span class="pill-tag" style="background:var(--surface);color:var(--muted)">${esc(c.payMethod||"Telebirr")}</span>
+        ${c.phone?`<span class="pill-tag" style="background:var(--surface);color:var(--ink)">📞 ${esc(c.phone)}</span>`:""}
+       </div>
+       <small class="note">${li===0?"የተመዘገበበት":"Registered"}: ${esc(fmtEthDate(c.joinedAt,true))}</small>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+       <button data-ch-tog="${ci}" class="${isAct?"":"gold"}" style="padding:4px 12px;font-size:.8rem">${isAct?(li===0?"⏸️ ቀይር ወደ Pending":"Set Pending"):(li===0?"✓ አጽድቅ (Activate)":"✓ Approve")}</button>
+       <button data-ch-del="${ci}" style="padding:4px 10px;font-size:.8rem;color:var(--red);border-color:var(--red)">${tr("del")}</button>
+      </div>
+     </div>`;
+    }).join("")||`<span class="note">${li===0?"ገና የተመዘገበ የበጎ አድራጎት አባል የለም።":"No Charity Members registered yet."}</span>`}
    </div>
   </div>`;
  }else if(adminSubTab==="reqs"){
@@ -3612,6 +4105,36 @@ async function adminView(v){
     }).join("")||`<span class="note">Using automatic New &amp; Trending books (${fmtEthYear(currentEthYear())} &amp; top-rated/reviewed). Pick a book above or tap <b>+ Create New Drop Book</b> to pin custom drops.</span>`}
    </div>
   </div>`;
+ }else if(adminSubTab==="soon"){
+  const upBooks=books.filter(b=>b&&b.up);
+  const relBooks=books.filter(b=>b&&!b.up);
+  sectionHtml=`<div class="panel" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h2>⏳ ${li===0?"በቅርቡ የሚወጡ መጻሕፍት (Coming Soon)":"Coming Soon Books"} (${upBooks.length})</h2>
+    <button class="gold" id="admNewSoonBtn">+ ⏳ ${li===0?"አዲስ በቅርቡ የሚወጣ መጽሐፍ ጨምር":"Create Coming Soon Book"}</button>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="admSoonSel" style="flex:1.4;min-width:190px">${relBooks.map(b=>`<option value="${b.id}">${esc(bt(b))} — ${esc(ba(b))}</option>`).join("")}</select>
+    <input id="admSoonDate" placeholder="${li===0?"የሚወጣበት ቀን (ለምሳሌ፡ መጋቢት 2019 ዓ.ም.)":"Expected date (e.g. Megabit 2019 E.C.)"}" style="flex:1;min-width:170px">
+    <button class="gold" id="admMarkSoonBtn">⏳ Mark Coming Soon</button>
+   </div>
+   <div style="display:grid;gap:8px">
+    ${upBooks.map(b=>{
+     const cSrc=getCoverSrc(b);
+     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px;min-width:180px;flex:1">
+       <div style="width:34px;height:48px;border-radius:6px;overflow:hidden;background:${b.c||"#141B2D"};flex:none;display:grid;place-items:center;color:#fff;font-size:.65rem;font-weight:700">${cSrc?`<img src="${esc(cSrc)}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:"⏳"}</div>
+       <div><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))} · ⏳ ${esc(b.relDate||tr("soon"))} · 🔔 ${b.notifyCount||0}</div></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+       <button data-soon-rel="${b.id}" class="gold" style="padding:4px 11px;font-size:.78rem">🚀 ${li===0?"ወጣ (Release)":"Mark Released"}</button>
+       <button data-e="${b.id}" style="padding:4px 10px;font-size:.78rem">✏️ ${tr("edit")}</button>
+       ${hasPerm("booksDelete")?`<button data-d="${b.id}" style="padding:4px 10px;font-size:.78rem;color:var(--red);border-color:var(--red)">${tr("del")}</button>`:""}
+      </div>
+     </div>`;
+    }).join("")||`<span class="note">${li===0?"በቅርቡ የሚወጡ መጻሕፍት ገና አልተጨመሩም።":"No Coming Soon books yet."}</span>`}
+   </div>
+  </div>`;
  }else if(adminSubTab==="beginners"){
   sectionHtml=`<div class="panel" style="margin-top:14px">
    <h2>🌱 ከዚህ ጀምር — ለጀማሪዎች (Start Here — Beginners Shelf)</h2>
@@ -3691,6 +4214,7 @@ async function adminView(v){
    <div style="display:flex;gap:14px;flex-wrap:wrap">
     <label><input type="checkbox" id="sShowSpot" ${SET.hideSpot?"":"checked"}> Featured Today</label>
     <label><input type="checkbox" id="sShowDrops" ${SET.hideDrops?"":"checked"}> New Drops</label>
+    <label><input type="checkbox" id="sShowSoon" ${SET.hideSoon?"":"checked"}> Coming Soon</label>
     <label><input type="checkbox" id="sShowTop10" ${SET.hideTop10?"":"checked"}> Top 10</label>
     <label><input type="checkbox" id="sShowBest" ${SET.hideBest?"":"checked"}> Best Selling</label>
     <label><input type="checkbox" id="sShowPoe" ${SET.hidePoe?"":"checked"}> Poetry</label>
@@ -3700,6 +4224,7 @@ async function adminView(v){
     <label><input type="checkbox" id="sShowAuth" ${SET.hideAuth?"":"checked"}> Authors &amp; Poets</label>
     <label><input type="checkbox" id="sShowEv" ${SET.hideEv?"":"checked"}> Events</label>
     <label><input type="checkbox" id="sShowPrem" ${SET.hidePrem?"":"checked"}> Premium Banner</label>
+    <label><input type="checkbox" id="sShowCharity" ${SET.hideCharity?"":"checked"}> Charity Membership Banner</label>
     <label><input type="checkbox" id="sShowAward" ${SET.hideAward?"":"checked"}> Book of the Year Award</label>
     <label><input type="checkbox" id="sShowComm" ${SET.hideComm?"":"checked"}> Community &amp; Critics Picks</label>
     <label><input type="checkbox" id="sShowStores" ${SET.hideStores?"":"checked"}> Bookstores</label>
@@ -3898,6 +4423,40 @@ create policy "Admins and Team manage lib/*" on public.kv
   const idx=+b.dataset.delMem;
   if(idx>-1){MEMBERS_LOG.splice(idx,1);await W("lib/members",{list:MEMBERS_LOG.slice(0,300)});render()}
  });
+ v.querySelectorAll("[data-chf]").forEach(b=>b.onclick=()=>{adminCharityFilter=b.dataset.chf;adminView(v)});
+ if($("#addChBtn"))$("#addChBtn").onclick=async()=>{
+  const nmVal=$("#addChName").value.trim();if(!nmVal)return;
+  const phVal=$("#addChPhone").value.trim();
+  const plVal=$("#addChPlan").value;
+  const pyVal=$("#addChPay").value;
+  mergeIntoCharityLog({id:"ch_m_"+Date.now(),name:nmVal,phone:phVal,email:phVal.includes("@")&&phVal.includes(".")?phVal:"",plan:plVal,payMethod:pyVal,status:"active",joinedAt:Date.now(),approvedAt:Date.now(),_forceStatus:true});
+  await W("lib/charity",{list:CHARITY_LOG});
+  showToast(li===0?"✓ የበጎ አድራጎት አባል ተጨምሯል!":"✓ Charity member added!");
+  render();
+ };
+ v.querySelectorAll("[data-ch-tog]").forEach(b=>b.onclick=async()=>{
+  const c=CHARITY_LOG[+b.dataset.chTog];if(!c)return;
+  c.status=c.status==="active"?"pending":"active";
+  c.approvedAt=c.status==="active"?Date.now():0;
+  const memMatch=MEMBERS_LOG.find(m=>(c.uid&&m.id===c.uid)||(c.email&&m.email&&m.email.toLowerCase()===c.email.toLowerCase()));
+  if(memMatch)memMatch.isMember=(c.status==="active");
+  if(user&&((c.uid&&user.id===c.uid)||(c.email&&user.email&&user.email.toLowerCase()===c.email.toLowerCase())))isMember=(c.status==="active");
+  render();
+  const tasks=[W("lib/charity",{list:CHARITY_LOG}),W("lib/members",{list:MEMBERS_LOG.slice(0,300)})];
+  if(c.uid)tasks.push(W("submissions/ch_"+c.uid,{...c,kind:"charity"}));
+  await Promise.allSettled(tasks);
+  showToast(c.status==="active"?(li===0?"✓ አባልነቱ ጸድቋል (Active)!":"✓ Charity membership activated!"):(li===0?"⏸️ ወደ Pending ተቀይሯል":"Set to Pending"));
+ });
+ v.querySelectorAll("[data-ch-del]").forEach(b=>b.onclick=async()=>{
+  const idx=+b.dataset.chDel;const c=CHARITY_LOG[idx];
+  if(idx>-1){
+   CHARITY_LOG.splice(idx,1);
+   const tasks=[W("lib/charity",{list:CHARITY_LOG})];
+   if(c&&c.uid)tasks.push(W("submissions/ch_"+c.uid,{...c,kind:"charity",status:"rejected"}));
+   await Promise.allSettled(tasks);
+   render();
+  }
+ });
 
  if($("#ab"))$("#ab").onclick=()=>{pendingNewDropMode=false;editBook(null)};
  if($("#newDropBookBtn"))$("#newDropBookBtn").onclick=()=>{pendingNewDropMode=true;editBook(null)};
@@ -3945,6 +4504,22 @@ create policy "Admins and Team manage lib/*" on public.kv
   render();
  });
 
+ if($("#admNewSoonBtn"))$("#admNewSoonBtn").onclick=()=>editBook(null,false,{up:1});
+ if($("#admMarkSoonBtn"))$("#admMarkSoonBtn").onclick=async()=>{
+  const id=+$("#admSoonSel").value;
+  const b=books.find(x=>x.id===id);if(!b)return;
+  b.up=1;b.relDate=$("#admSoonDate").value.trim()||b.relDate||"";
+  render();await saveBooks();
+  showToast(li===0?"✓ ወደ «በቅርቡ የሚወጡ» ተዛውሯል!":"✓ Marked as Coming Soon!");
+ };
+ v.querySelectorAll("[data-soon-rel]").forEach(btn=>btn.onclick=async()=>{
+  const id=+btn.dataset.soonRel;
+  const b=books.find(x=>x.id===id);if(!b)return;
+  b.up=0;
+  notes.unshift({k:"nnew",id:b.id,u:1});
+  render();await saveBooks(true);
+  showToast(li===0?"🚀 መጽሐፉ በይፋ ወጥቷል!":"🚀 Book marked as Released!");
+ });
  if($("#addBegBtn"))$("#addBegBtn").onclick=async()=>{
   const id=+$("#begBookSel").value;
   if(id&&!BEGINNER_IDS.includes(id)){BEGINNER_IDS.push(id);await W("lib/beginners",{ids:BEGINNER_IDS});render()}
@@ -4093,9 +4668,9 @@ create policy "Admins and Team manage lib/*" on public.kv
   };
   const curP=isDarkNow()?palettes.dark:palettes.light;
   SET={name:$("#sn").value.trim(),font:$("#sf").value,accent:curP.gold,heroBg:curP.hero,pageBg:curP.bg,cardBg:curP.surface,palettes,
-   hideSpot:!$("#sShowSpot").checked,hideDrops:!$("#sShowDrops").checked,hideTop10:!$("#sShowTop10").checked,hideBest:!$("#sShowBest").checked,
+   hideSpot:!$("#sShowSpot").checked,hideDrops:!$("#sShowDrops").checked,hideSoon:($("#sShowSoon")?!$("#sShowSoon").checked:false),hideTop10:!$("#sShowTop10").checked,hideBest:!$("#sShowBest").checked,
    hidePoe:!$("#sShowPoe").checked,hideBeg:!$("#sShowBeg").checked,hideWorld:!$("#sShowWorld").checked,hideFans:!$("#sShowFans").checked,
-   hideAuth:!$("#sShowAuth").checked,hideEv:!$("#sShowEv").checked,hidePrem:!$("#sShowPrem").checked,hideAward:!$("#sShowAward").checked,
+   hideAuth:!$("#sShowAuth").checked,hideEv:!$("#sShowEv").checked,hidePrem:!$("#sShowPrem").checked,hideCharity:($("#sShowCharity")?!$("#sShowCharity").checked:false),hideAward:!$("#sShowAward").checked,
    hideComm:!$("#sShowComm").checked,hideStores:!$("#sShowStores").checked,hideLang:!$("#sShowLang").checked,hideRecent:!$("#sShowRecent").checked,
    spotBgMode:$("#sSpotBgMode")?$("#sSpotBgMode").value:"auto",
    spotBlur:$("#sSpotBlur")?Number($("#sSpotBlur").value):28,
@@ -4125,7 +4700,12 @@ function loadLocal(){try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||
  if(m["lib/drops"]&&Array.isArray(m["lib/drops"].ids)){DROP_IDS.splice(0,DROP_IDS.length,...m["lib/drops"].ids.map(x=>Number(x)||x))}
  if(m["lib/top10"]&&Array.isArray(m["lib/top10"].ids)){TOP10_IDS.splice(0,TOP10_IDS.length,...m["lib/top10"].ids.map(x=>Number(x)||x))}
  if(m["lib/members"]&&Array.isArray(m["lib/members"].list)){MEMBERS_LOG.splice(0,MEMBERS_LOG.length);m["lib/members"].list.forEach(mergeIntoMembersLog)}
+ if(m["lib/charity"]&&Array.isArray(m["lib/charity"].list)){CHARITY_LOG.splice(0,CHARITY_LOG.length);m["lib/charity"].list.forEach(mergeIntoCharityLog)}
  if(m["lib/covers"]&&m["lib/covers"].map){BOOK_COVERS={...BOOK_COVERS,...m["lib/covers"].map}}
+ if(user&&user.email){
+  const uMail=String(user.email).trim().toLowerCase();
+  if(uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com")isAdmin=true;
+ }
  if(m["lib/team"]&&Array.isArray(m["lib/team"].list)){TEAM.splice(0,TEAM.length,...m["lib/team"].list);isStaff=!!(user&&TEAM.some(m=>{
   const target=String(m.email||"").trim().toLowerCase().replace(/^@/,"");
   const uEm=String(user.email||"").trim().toLowerCase();
@@ -4150,7 +4730,7 @@ const bcard=(b,bd)=>{
   <button class="rib ${inList?"on":""}" data-wl="${b.id}" title="${tr("addl")}">${inList?"✓":"+"}</button>
   ${cover(b,bd)}
   <div class="meta">
-   <div class="rline"><span class="st">★</span> ${avg(b)} <small>(${b.r[1]})</small></div>
+   ${b.up?`<div class="soon-rel">⏳ ${esc(b.relDate||tr("soon"))}</div>`:`<div class="rline"><span class="st">★</span> ${avg(b)} <small>(${b.r[1]})</small></div>`}
    <strong>${esc(bt(b))}</strong>
    <small>${esc(ba(b))}${isAuthorVerified(canonA)?'<span class="vbadge" title="Verified Author">✓</span>':""}</small>
   </div>
@@ -4182,6 +4762,8 @@ function profileView(v){
  const md=memberDurationInfo(userProfile.memberSince);
  const myPosts=feed.filter(p=>p.u===user.name||(p.uid&&p.uid===user.id));
  const myBookIds=Object.keys(mine);
+ const myCh=getMyCharityRecord();
+ const chActive=isMember||(myCh&&myCh.status==="active");
  const ratedMap={};
  Object.entries(myRatings||{}).forEach(([bid,info])=>{ratedMap[bid]=info});
  Object.entries(revs||{}).forEach(([bid,arr])=>{
@@ -4192,24 +4774,27 @@ function profileView(v){
   });
  });
  const ratedEntries=Object.entries(ratedMap).map(([bid,info])=>({b:books.find(x=>x.id==bid),...info})).filter(x=>x.b);
- const coverStyle=userProfile.cover?`background-image:url(${esc(userProfile.cover)});background-size:cover;background-position:center`:`background:linear-gradient(135deg,var(--hero-mid),var(--hero-dark))`;
+ const avR=userProfile.avatarRatio||"circle",avP=userProfile.avatarPos||"center";
+ const cvR=userProfile.coverRatio||"banner",cvP=userProfile.coverPos||"center";
+ const avCls=avR==="rounded"?" av-rounded":avR==="portrait"?" av-portrait":"";
  v.innerHTML=`
  <div class="panel" style="padding:0;overflow:hidden;margin-top:16px">
-  <div style="height:170px;position:relative;${coverStyle}">
-   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,18,31,.15),rgba(13,18,31,.72))"></div>
+  <div id="profCovPrev" class="prof-cov-box r-${esc(cvR)}">
+   ${userProfile.cover?`<img id="profCovImg" class="prof-cov-img" src="${esc(userProfile.cover)}" alt="" style="object-position:${esc(cvP)}" data-zoom-img="${esc(userProfile.cover)}" onerror="this.remove()">`:""}
+   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,18,31,.12),rgba(13,18,31,.68));pointer-events:none"></div>
   </div>
-  <div style="padding:0 20px 20px;margin-top:-48px;position:relative;z-index:2;display:grid;gap:10px">
+  <div style="padding:0 20px 20px;margin-top:-52px;position:relative;z-index:2;display:grid;gap:10px">
    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
-    <div class="av" style="margin:0;width:92px;height:92px;font-size:2rem;background:var(--hero)">
+    <div id="profAvPrev" class="av${avCls}" style="margin:0;width:94px;height:94px;font-size:2rem;background:var(--hero)">
      ${esc((user.name||"U").charAt(0))}
-     ${userProfile.avatar?`<img src="${esc(userProfile.avatar)}" alt="${esc(user.name)}" onerror="this.remove()">`:""}
+     ${userProfile.avatar?`<img id="profAvImg" src="${esc(userProfile.avatar)}" alt="${esc(user.name)}" style="object-position:${esc(avP)}" data-zoom-img="${esc(userProfile.avatar)}" onerror="this.remove()">`:""}
     </div>
-    <div style="flex:1;min-width:200px;padding-top:52px">
-     <h2 style="font-size:1.45rem">${esc(user.name)} <span class="pill-tag pill-wait">${esc(md.badge)}</span> ${isStaff?'<span class="pill-tag pill-ok">Team 🛠️</span>':""} ${isPremium?'<span class="pill-tag pill-wait">Premium ⭐</span>':""}</h2>
+    <div style="flex:1;min-width:200px;padding-top:54px">
+     <h2 style="font-size:1.45rem">${esc(user.name)} <span class="pill-tag pill-wait">${esc(md.badge)}</span> ${isCoOwner()?'<span class="pill-tag pill-wait">👑 Admin</span>':isStaff?'<span class="pill-tag pill-ok">Team 🛠️</span>':""} ${isPremium?'<span class="pill-tag pill-wait">Premium ⭐</span>':""} ${chActive?'<span class="pill-tag pill-ok">🤝 Charity</span>':""}</h2>
      <div class="note">${esc(md.label)} · Since ${esc(md.sinceStr)} ${userProfile.city?`· 📍 ${esc(userProfile.city)}`:""}</div>
     </div>
    </div>
-   ${userProfile.bio?`<p style="margin:4px 0 0">${esc(userProfile.bio)}</p>`:`<p class="note" style="margin:4px 0 0">Add a bio, profile photo, and cover background below.</p>`}
+   ${userProfile.bio?`<p style="margin:4px 0 0">${esc(userProfile.bio)}</p>`:`<p class="note" style="margin:4px 0 0">${li===0?"ከታች የፕሮፋይል ፎቶዎን፣ ሽፋንዎን እና መግለጫዎን ያስተካክሉ።":"Add a bio, profile photo, and cover background below."}</p>`}
   </div>
  </div>
 
@@ -4226,21 +4811,66 @@ function profileView(v){
  </div>
 
  <div class="panel" style="margin-top:14px">
-  <h3>✏️ Edit My Profile (Cover, Photo, Name, Bio)</h3>
+  <h3>✏️ ${li===0?"ፕሮፋይሌን አስተካክል (ፎቶ፣ ሬሾ፣ ሽፋንና መግለጫ)":"Edit My Profile (HD Photo, Ratios, Cover & Bio)"}</h3>
   <div class="form">
-   <label>Display Name</label>
-   <input id="pName" value="${esc(user.name||"")}" placeholder="Your name">
-   <label>City / Location (Optional)</label>
-   <input id="pCity" value="${esc(userProfile.city||"")}" placeholder="e.g. Addis Ababa">
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
+    <div><label>Display Name</label><input id="pName" value="${esc(user.name||"")}" placeholder="Your name" style="width:100%"></div>
+    <div><label>City / Location</label><input id="pCity" value="${esc(userProfile.city||"")}" placeholder="e.g. Addis Ababa" style="width:100%"></div>
+   </div>
    <label>Bio / About Me</label>
    <textarea id="pBio" rows="2" placeholder="Tell readers what books or poems you enjoy...">${esc(userProfile.bio||"")}</textarea>
-   <label>Profile Photo (Upload or URL)</label>
-   <input id="pAvFile" type="file" accept="image/*">
-   <input id="pAvUrl" type="url" placeholder="https://... profile photo link" value="${esc(userProfile.avatar&&userProfile.avatar.startsWith("http")?userProfile.avatar:"")}">
-   <label>Cover Background Image (Upload or URL — like Facebook)</label>
-   <input id="pCvFile" type="file" accept="image/*">
-   <input id="pCvUrl" type="url" placeholder="https://... cover banner link" value="${esc(userProfile.cover&&userProfile.cover.startsWith("http")?userProfile.cover:"")}">
+
+   <div class="panel" style="padding:12px;background:var(--surface2);gap:8px">
+    <b>🖼️ ${li===0?"የፕሮፋይል ፎቶ (Profile Photo)":"Profile Photo"}</b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+     <label class="photo-attach-btn">📷 ${li===0?"ፎቶ ምረጥ (HD)":"Upload HD Photo"}<input id="pAvFile" type="file" accept="image/*" style="display:none"></label>
+     <input id="pAvUrl" type="url" placeholder="https://... photo link" value="${esc(userProfile.avatar&&userProfile.avatar.startsWith("http")?userProfile.avatar:"")}" style="flex:1;min-width:160px">
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+     <div class="ratio-pills">
+      <small class="note">Shape/Ratio:</small>
+      <button type="button" data-avr="circle" class="${avR==="circle"?"on":""}">⚪ Circle 1:1</button>
+      <button type="button" data-avr="rounded" class="${avR==="rounded"?"on":""}">⬜ Rounded 1:1</button>
+      <button type="button" data-avr="portrait" class="${avR==="portrait"?"on":""}">📱 Portrait 4:5</button>
+     </div>
+     <div class="ratio-pills">
+      <small class="note">Focus:</small>
+      <button type="button" data-avp="top" class="${avP==="top"?"on":""}">Top</button>
+      <button type="button" data-avp="center" class="${avP==="center"?"on":""}">Center</button>
+      <button type="button" data-avp="bottom" class="${avP==="bottom"?"on":""}">Bottom</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="panel" style="padding:12px;background:var(--surface2);gap:8px">
+    <b>🌄 ${li===0?"የጀርባ ሽፋን ፎቶ (Cover Banner)":"Cover Background Image"}</b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+     <label class="photo-attach-btn">📷 ${li===0?"ሽፋን ምረጥ (HD)":"Upload HD Cover"}<input id="pCvFile" type="file" accept="image/*" style="display:none"></label>
+     <input id="pCvUrl" type="url" placeholder="https://... cover banner link" value="${esc(userProfile.cover&&userProfile.cover.startsWith("http")?userProfile.cover:"")}" style="flex:1;min-width:160px">
+     <select id="pResSel" style="padding:6px 10px;font-size:.8rem" title="Upload Resolution">
+      <option value="1440">✨ Ultra HD (1440px)</option>
+      <option value="1080" selected>HD (1080px)</option>
+      <option value="720">Standard (720px)</option>
+     </select>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+     <div class="ratio-pills">
+      <small class="note">Ratio:</small>
+      <button type="button" data-cvr="banner" class="${cvR==="banner"?"on":""}">3:1 Banner</button>
+      <button type="button" data-cvr="wide" class="${cvR==="wide"?"on":""}">16:9 Wide</button>
+      <button type="button" data-cvr="tall" class="${cvR==="tall"?"on":""}">4:3 Tall</button>
+      <button type="button" data-cvr="natural" class="${cvR==="natural"?"on":""}">Full Original</button>
+     </div>
+     <div class="ratio-pills">
+      <small class="note">Focus:</small>
+      <button type="button" data-cvp="top" class="${cvP==="top"?"on":""}">Top</button>
+      <button type="button" data-cvp="center" class="${cvP==="center"?"on":""}">Center</button>
+      <button type="button" data-cvp="bottom" class="${cvP==="bottom"?"on":""}">Bottom</button>
+     </div>
+    </div>
+   </div>
   </div>
+  <p class="note" id="pUpStat" style="margin:0"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
    <button class="gold" id="pSaveBtn">✓ ${tr("save")} Profile</button>
    <button id="pGoFeed">💬 Go to Feed to Post</button>
@@ -4254,30 +4884,65 @@ function profileView(v){
   ${myPosts.length?myPosts.map(p=>`<div class="post"><small class="note">${esc(p.d)}</small>${formatPassagesHtml(p.t)}</div>`).join(""):`<p class="note">No posts yet.</p>`}
  </div>`;
 
- let avData=userProfile.avatar||"",cvData=userProfile.cover||"";
- const readImg=async(file,cb)=>{const u=await uploadMediaFile(file,"profiles",520,cb);if(u)cb(u)};
- $("#pAvFile").onchange=e=>{if(e.target.files[0])readImg(e.target.files[0],u=>{avData=u})};
- $("#pAvUrl").oninput=e=>{if(e.target.value.trim())avData=e.target.value.trim()};
- $("#pCvFile").onchange=e=>{if(e.target.files[0])readImg(e.target.files[0],u=>{cvData=u})};
- $("#pCvUrl").oninput=e=>{if(e.target.value.trim())cvData=e.target.value.trim()};
+ let avData=userProfile.avatar||"",cvData=userProfile.cover||"",curAvR=avR,curAvP=avP,curCvR=cvR,curCvP=cvP,pBusy=0;
+ const syncLivePreview=()=>{
+  const covBox=$("#profCovPrev"),avBox=$("#profAvPrev");
+  if(covBox){
+   covBox.className="prof-cov-box r-"+curCvR;
+   let ci=$("#profCovImg");
+   if(cvData){
+    if(!ci){ci=document.createElement("img");ci.id="profCovImg";ci.className="prof-cov-img";covBox.prepend(ci)}
+    ci.src=cvData;ci.style.objectPosition=curCvP;ci.dataset.zoomImg=cvData;
+   }
+  }
+  if(avBox){
+   avBox.className="av"+(curAvR==="rounded"?" av-rounded":curAvR==="portrait"?" av-portrait":"");
+   let ai=$("#profAvImg");
+   if(avData){
+    if(!ai){ai=document.createElement("img");ai.id="profAvImg";avBox.appendChild(ai)}
+    ai.src=avData;ai.style.objectPosition=curAvP;ai.dataset.zoomImg=avData;
+   }
+  }
+ };
+ const readImg=async(file,maxW,cb)=>{
+  pBusy++;if($("#pSaveBtn"))$("#pSaveBtn").disabled=true;
+  if($("#pUpStat"))$("#pUpStat").textContent="⏳ Uploading HD photo...";
+  try{
+   const u=await uploadMediaFile(file,"profiles",maxW,prev=>{cb(prev);syncLivePreview()},0.90);
+   if(u){cb(u);syncLivePreview();if($("#pUpStat"))$("#pUpStat").textContent="✓ HD Photo ready — click Save Profile"}
+  }finally{
+   pBusy=Math.max(0,pBusy-1);
+   if($("#pSaveBtn")&&pBusy===0)$("#pSaveBtn").disabled=false;
+  }
+ };
+ $("#pAvFile").onchange=e=>{if(e.target.files[0])readImg(e.target.files[0],760,u=>{avData=u})};
+ $("#pAvUrl").oninput=e=>{const u=e.target.value.trim();if(u){avData=u;syncLivePreview()}};
+ $("#pCvFile").onchange=e=>{if(e.target.files[0])readImg(e.target.files[0],Number($("#pResSel").value)||1080,u=>{cvData=u})};
+ $("#pCvUrl").oninput=e=>{const u=e.target.value.trim();if(u){cvData=u;syncLivePreview()}};
+ v.querySelectorAll("[data-avr]").forEach(b=>b.onclick=()=>{curAvR=b.dataset.avr;v.querySelectorAll("[data-avr]").forEach(x=>x.classList.toggle("on",x===b));syncLivePreview()});
+ v.querySelectorAll("[data-avp]").forEach(b=>b.onclick=()=>{curAvP=b.dataset.avp;v.querySelectorAll("[data-avp]").forEach(x=>x.classList.toggle("on",x===b));syncLivePreview()});
+ v.querySelectorAll("[data-cvr]").forEach(b=>b.onclick=()=>{curCvR=b.dataset.cvr;v.querySelectorAll("[data-cvr]").forEach(x=>x.classList.toggle("on",x===b));syncLivePreview()});
+ v.querySelectorAll("[data-cvp]").forEach(b=>b.onclick=()=>{curCvP=b.dataset.cvp;v.querySelectorAll("[data-cvp]").forEach(x=>x.classList.toggle("on",x===b));syncLivePreview()});
  if($("#pGoFeed"))$("#pGoFeed").onclick=()=>{tab="feed";render()};
  v.querySelectorAll("[data-pb]").forEach(b=>b.onclick=()=>openBook(+b.dataset.pb));
  v.querySelectorAll("[data-rb]").forEach(b=>b.onclick=()=>openBook(+b.dataset.rb));
  $("#pSaveBtn").onclick=async()=>{
+  if(pBusy>0)return;
   const nName=$("#pName").value.trim()||user.name;
   user.name=nName;
   userProfile={
    ...userProfile,
-   avatar:avData,
-   cover:cvData,
+   avatar:avData,cover:cvData,
+   avatarRatio:curAvR,avatarPos:curAvP,
+   coverRatio:curCvR,coverPos:curCvP,
    bio:$("#pBio").value.trim(),
    city:$("#pCity").value.trim()
   };
-  try{localStorage.setItem("adafrus_user",JSON.stringify(user))}catch(e){}
+  try{(rememberMe?localStorage:sessionStorage).setItem("adafrus_user",JSON.stringify(user))}catch(e){}
   if(SB)try{await SB.auth.updateUser({data:{name:nName}})}catch(e){}
   await saveMe();
   render();
-  if($("#pSavedMsg"))$("#pSavedMsg").textContent="✓ Profile saved!";
+  showToast(li===0?"✓ ፕሮፋይልዎ ተቀምጧል!":"✓ Profile saved!");
  };
 }
 
@@ -4310,6 +4975,7 @@ async function studioView(v){
   <p>${ver?tr("vdone"):tr("vpend")}</p>
   ${ver?`<div style="display:flex;gap:8px;flex-wrap:wrap">
    <button class="gold" id="ns">➕ ${li===0?"መጽሐፌን ጨምር (በማረጋገጫ)":"Add Book to My Profile"}</button>
+   <button class="gold" id="stPostPhoto">📸 ${li===0?"ፎቶ ፖስት አድርግ":"Post Author Photo"}</button>
    <button id="vwMyProf">👤 View My Public Author Page</button>
   </div>`:`<div class="form" style="padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)">
    <label>${li===0?"1. ቀድሞ ያለ የደራሲ ገጽዎን ይምረጡ (ወይም አዲስ ስም ይፍጠሩ)":"1. Claim your existing author profile on Adefrs (or create a new one)"}</label>
@@ -4323,7 +4989,13 @@ async function studioView(v){
    <div><button class="gold" id="rq" ${reqSent?"disabled":""}>${reqSent?"✓ "+tr("pend"):`✍️ ${tr("reqv")}`}</button></div>
   </div>`}
   ${ver?`<div class="form" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line)">
-   <label>Promote Your Bio & Writings (shown on your Author Profile)</label>
+   <label>📸 ${li===0?"የደራሲ ፎቶ እና ሽፋን (Portrait & Cover Photo)":"Author Portrait & Cover Photo (HD)"}</label>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <label class="photo-attach-btn">👤 ${li===0?"የደራሲ ፎቶ ቀይር":"Portrait Photo"}<input type="file" id="stAvFile" accept="image/*" style="display:none"></label>
+    <label class="photo-attach-btn">🌄 ${li===0?"የጀርባ ሽፋን ቀይር":"Cover Banner"}<input type="file" id="stBgFile" accept="image/*" style="display:none"></label>
+    <span class="note" id="stImgStat"></span>
+   </div>
+   <label>Promote Your Bio &amp; Writings (shown on your Author Profile)</label>
    <textarea id="myBio" rows="2" placeholder="Write about yourself, your books, and upcoming poetry...">${esc(meta.bio||"")}</textarea>
    <div><button class="primary" id="svMyBio">${tr("save")}</button></div>
   </div>`:""}
@@ -4336,10 +5008,25 @@ async function studioView(v){
  ${rowH("books",my)}`;
  if($("#ns"))$("#ns").onclick=()=>editBook(null,true,{a:canon,ae:myAe});
  if($("#vwMyProf"))$("#vwMyProf").onclick=()=>openAuthor(canon);
+ if($("#stPostPhoto"))$("#stPostPhoto").onclick=()=>openAuthorPhotoPostModal(canon,myAe);
+ let stAvImg=meta.img||"",stBgImg=meta.bgImg||"";
+ if($("#stAvFile"))$("#stAvFile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if($("#stImgStat"))$("#stImgStat").textContent="⏳ Uploading portrait...";
+  const u=await uploadMediaFile(f,"authors",840,null,0.90);
+  if(u){stAvImg=u;if($("#stImgStat"))$("#stImgStat").textContent="✓ Portrait ready — click Save"}
+ };
+ if($("#stBgFile"))$("#stBgFile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if($("#stImgStat"))$("#stImgStat").textContent="⏳ Uploading cover...";
+  const u=await uploadMediaFile(f,"authors",1280,null,0.88);
+  if(u){stBgImg=u;if($("#stImgStat"))$("#stImgStat").textContent="✓ Cover ready — click Save"}
+ };
  if($("#svMyBio"))$("#svMyBio").onclick=async()=>{
-  AUTH_META[canon]={...meta,ver:true,bio:$("#myBio").value.trim()};
+  AUTH_META[canon]={...meta,ver:true,img:stAvImg||meta.img||"",bgImg:stBgImg||meta.bgImg||"",bio:$("#myBio").value.trim()};
   await W("lib/authors",AUTH_META);
-  alert("✓ Saved to your public Author Profile!");
+  showToast(li===0?"✓ የደራሲ ገጽዎ ተዘምኗል!":"✓ Saved to your public Author Profile!");
+  render();
  };
  if($("#rq"))$("#rq").onclick=async()=>{
   const proof=($("#stClaimProof")&&$("#stClaimProof").value.trim())||"";
@@ -4470,14 +5157,10 @@ function openEditPostModal(pid){
    <div class="composer-tools">
     <label class="photo-attach-btn">📷 ${epImg?(li===0?"ፎቶ ቀይር":"Change Photo"):(li===0?"ፎቶ ጨምር":"Add Photo")}<input type="file" id="epFile" accept="image/*" style="display:none"></label>
    </div>
-   ${epImg?`<div class="photo-prev-wrap ${epFit==="wide"?"fit-wide":epFit==="square"?"fit-square":""}">
+   ${epImg?`<div class="photo-prev-wrap${mediaFitClass(epFit)}">
     <img src="${esc(epImg)}" alt="Preview">
     <div class="photo-fit-bar">
-     <div style="display:flex;gap:5px;flex-wrap:wrap">
-      <button type="button" data-ep-fit="natural" class="${epFit==="natural"?"on":""}">Full</button>
-      <button type="button" data-ep-fit="wide" class="${epFit==="wide"?"on":""}">Wide 16:9</button>
-      <button type="button" data-ep-fit="square" class="${epFit==="square"?"on":""}">Square 1:1</button>
-     </div>
+     <div class="ratio-pills">${ratioButtonsHtml("data-ep-fit",epFit)}</div>
      <button type="button" id="epRmImg" style="color:var(--red);border-color:var(--red)">✕ Remove</button>
     </div>
     ${epStatus?`<small class="note">${esc(epStatus)}</small>`:""}
@@ -4494,7 +5177,7 @@ function openEditPostModal(pid){
    const f=e.target.files[0];if(!f)return;
    epBusy=true;epStatus="⏳ Uploading photo...";drawEp();
    try{
-    const url=await uploadMediaFile(f,"feed",760,prev=>{epImg=prev;drawEp()});
+    const url=await uploadMediaFile(f,"feed",1280,prev=>{epImg=prev;drawEp()});
     if(url){epImg=url;epStatus=url.startsWith("http")?"✓ Photo ready":"✓ Photo ready (compressed)"}
    }finally{epBusy=false;drawEp()}
   };
@@ -4520,14 +5203,10 @@ function openEditPostModal(pid){
 VIEWS.feed=v=>{v.innerHTML=`<h2 class="sec">${tr("feed")}</h2>
  ${user?`<div class="panel">
   <textarea id="fp2" rows="4" placeholder="${tr("postph")} (${li===0?"ለአዲስ አንቀጽ ሁለት ጊዜ Enter ይጫኑ":"Press Enter twice for paragraph gaps"})">${esc(feedDraftText)}</textarea>
-  ${feedDraftImg?`<div class="photo-prev-wrap ${feedDraftFit==="wide"?"fit-wide":feedDraftFit==="square"?"fit-square":""}">
+  ${feedDraftImg?`<div class="photo-prev-wrap${mediaFitClass(feedDraftFit)}">
    <img src="${esc(feedDraftImg)}" alt="Preview">
    <div class="photo-fit-bar">
-    <div style="display:flex;gap:5px;flex-wrap:wrap">
-     <button type="button" data-fd-fit="natural" class="${feedDraftFit==="natural"?"on":""}">Full</button>
-     <button type="button" data-fd-fit="wide" class="${feedDraftFit==="wide"?"on":""}">Wide 16:9</button>
-     <button type="button" data-fd-fit="square" class="${feedDraftFit==="square"?"on":""}">Square 1:1</button>
-    </div>
+    <div class="ratio-pills">${ratioButtonsHtml("data-fd-fit",feedDraftFit)}</div>
     <button type="button" id="fdRmImg" style="color:var(--red);border-color:var(--red)">✕ Remove</button>
    </div>
    ${feedDraftImgStatus?`<small class="note">${esc(feedDraftImgStatus)}</small>`:""}
@@ -4546,7 +5225,7 @@ VIEWS.feed=v=>{v.innerHTML=`<h2 class="sec">${tr("feed")}</h2>
   const f=e.target.files[0];if(!f)return;
   feedUploading=true;feedDraftImgStatus="⏳ Uploading photo...";render();
   try{
-   const url=await uploadMediaFile(f,"feed",760,prev=>{feedDraftImg=prev;render()});
+   const url=await uploadMediaFile(f,"feed",1280,prev=>{feedDraftImg=prev;render()});
    if(url){feedDraftImg=url;feedDraftImgStatus=url.startsWith("http")?"✓ Photo ready":"✓ Photo ready (compressed)"}
   }finally{feedUploading=false;render()}
  };
@@ -4632,6 +5311,7 @@ function getBestSelling(pub){
 }
 function homeView(v){
  const pub=books.filter(b=>b&&!b.up);
+ const upcomingBooks=books.filter(b=>b&&b.up);
  const top10Books=getTop10Adefrs(pub);
  const fanFavs=getFanFavorites(pub);
  const bestSellingBooks=getBestSelling(pub);
@@ -4685,6 +5365,7 @@ function homeView(v){
   <button data-go="books" class="gold" style="padding:6px 14px;font-size:.84rem;white-space:nowrap">📚 ${tr("books")}</button>
   <button type="button" id="homeGenresToggle" class="genre-menu-btn">🏷️ ${tr("allg")} ▾</button>
   <button data-go="authors" style="padding:6px 13px;font-size:.84rem;white-space:nowrap;background:var(--surface)">✍️ ${tr("authors")}</button>
+  <button data-go="soon" style="padding:6px 13px;font-size:.84rem;white-space:nowrap;background:var(--surface)">⏳ ${tr("soon")}</button>
   <button data-go="events" style="padding:6px 13px;font-size:.84rem;white-space:nowrap;background:var(--surface)">📅 ${tr("events")}</button>
   <button data-go="critics" style="padding:6px 13px;font-size:.84rem;white-space:nowrap;background:var(--surface)">🎙️ ${tr("critics")}</button>
   <button data-go="stores" style="padding:6px 13px;font-size:.84rem;white-space:nowrap;background:var(--surface)">📍 ${tr("stores")}</button>
@@ -4707,6 +5388,15 @@ function homeView(v){
 
  ${SET.hideBest?"":`<h2 class="sec">${li===0?"ብዙ የተሸጡ (Best Selling)":"Best Selling"}</h2>
  <div class="row">${bestSellingBooks.map(b=>bcard(b)).join("")}</div>`}
+
+ ${(SET.hideSoon||(!upcomingBooks.length&&!hasPerm("booksEdit")))?"":`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px">
+  <h2 class="sec" style="margin:0;flex:1">⏳ ${tr("soon")} (${upcomingBooks.length})</h2>
+  <button data-go="soon" style="padding:4px 12px;font-size:.8rem">${li===0?"ሁሉንም ይዩ →":"See All →"}</button>
+ </div>
+ ${upcomingBooks.length?`<div class="row" style="margin-top:12px">${upcomingBooks.map(b=>bcard(b,tr("soon"))).join("")}</div>`:`<div class="panel" style="margin-top:10px;background:var(--surface2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <span class="note">${li===0?"በቅርቡ የሚወጡ መጻሕፍት ገና አልተጨመሩም። (ይህ መልዕክት የሚታየው ለአድሚን ብቻ ነው)":"No Coming Soon books yet. (Only visible to Admin/Team until you add one)"}</span>
+  <button class="gold" id="homeAddSoonBtn">+ ⏳ ${li===0?"በቅርቡ የሚወጣ ጨምር":"Add Coming Soon"}</button>
+ </div>`}`}
 
  ${SET.hidePoe?"":rowH("poe",poems)}
 
@@ -4751,9 +5441,18 @@ function homeView(v){
  ${(isPremium||SET.hidePrem)?"":`<div class="prem-ban">
   <div>
    <h3>⭐ Adefrs ${tr("premium")}</h3>
-   <p style="margin:4px 0 0;color:#D1FAE5">Ad-free reading + exclusive access to Rare & Archival Ethiopian books (100 ETB / 3 months).</p>
+   <p style="margin:4px 0 0;color:#D1FAE5">Ad-free reading + exclusive access to Rare &amp; Archival Ethiopian books (100 ETB / 3 months).</p>
   </div>
   <button class="gold" data-go="premium">${tr("join")}</button>
+ </div>`}
+
+ <!-- Charity Membership Banner right alongside Premium & Book of the Year -->
+ ${SET.hideCharity?"":`<div class="charity-ban">
+  <div>
+   <h3>🤝 ${tr("member")}</h3>
+   <p>${li===0?"በየ2 ወሩ በ50 ወይም 100 ብር በፈቃደኝነት የኢትዮጵያ ደራሲያንን እና አንባቢያንን ይደግፉ።":"Voluntarily support Ethiopian authors &amp; donate books to schools and readers (50 or 100 ETB / 2 mo)."}</p>
+  </div>
+  <button class="gold" data-go="member">🤝 ${li===0?"አባል ይሁኑ":"Join Charity"}</button>
  </div>`}
 
  ${SET.hideAward?"":`<div class="award"><div><h3>🏆 ${tr("awards")} ${fmtEthYear(currentEthYear())}</h3><p>${tr("awtx")}</p></div><button data-go="awards">${tr("vote")}</button></div>`}
@@ -4781,6 +5480,7 @@ function homeView(v){
   if(gCls)gCls.onclick=()=>{gPan.classList.remove("open");gBtn.classList.remove("open");gBtn.textContent=`🏷️ ${tr("allg")} ▾`};
  }
  v.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{gen=x.dataset.g;lang="";term="";tab="books";render()});
+ if($("#homeAddSoonBtn"))$("#homeAddSoonBtn").onclick=()=>editBook(null,false,{up:1});
  v.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>{lang=x.dataset.l;gen="";term="";tab="books";render()});
 }
 
@@ -4812,7 +5512,7 @@ async function sbAuth(up,em,pw,n,role){
  showToast(rememberMe?(li===0?"✓ ገብተዋል — መለያዎ በዚህ መሣሪያ ላይ ታውሷል":"✓ Signed in — Remembered on this device"):(li===0?"✓ ገብተዋል (ለዚህ ጊዜ ብቻ)":"✓ Signed in (this session only)"));
 }
 const CORE_KV_PATHS=["lib/settings","lib/drops","lib/top10","lib/books","lib/covers","lib/beginners"];
-const EXTRA_KV_PATHS=["lib/authors","lib/notes","lib/verified","lib/events","lib/ads","lib/critics","lib/stores","lib/team","lib/members"];
+const EXTRA_KV_PATHS=["lib/authors","lib/notes","lib/verified","lib/events","lib/ads","lib/critics","lib/stores","lib/team","lib/members","lib/charity"];
 const LIVE_CACHE_VER="v2";
 function saveLiveCacheSnapshot(kvMap){
  try{
@@ -4861,6 +5561,9 @@ function applyKvMap(kvMap){
  if(bgData&&Array.isArray(bgData.ids)){BEGINNER_IDS.splice(0,BEGINNER_IDS.length,...bgData.ids.map(x=>Number(x)||x))}
  if(drData&&Array.isArray(drData.ids)){DROP_IDS.splice(0,DROP_IDS.length,...drData.ids.map(x=>Number(x)||x))}
  if(t10Data&&Array.isArray(t10Data.ids)){TOP10_IDS.splice(0,TOP10_IDS.length,...t10Data.ids.map(x=>Number(x)||x))}
+ const chData=kvMap["lib/charity"]||null;
+ const rawCh=Array.isArray(chData)?chData:(chData&&Array.isArray(chData.list)?chData.list:null);
+ if(rawCh){CHARITY_LOG.splice(0,CHARITY_LOG.length);rawCh.forEach(mergeIntoCharityLog);const myC=getMyCharityRecord();if(myC&&myC.status==="active")isMember=true}
  const rawMembers=Array.isArray(mbData)?mbData:(mbData&&Array.isArray(mbData.list)?mbData.list:null);
  if(rawMembers){MEMBERS_LOG.splice(0,MEMBERS_LOG.length);rawMembers.forEach(mergeIntoMembersLog)}
  if(tmData&&Array.isArray(tmData.list)){TEAM.splice(0,TEAM.length,...tmData.list);isStaff=!!(user&&TEAM.some(m=>{
@@ -4887,7 +5590,7 @@ async function loadExtraShared(){
   if(exRes&&exRes.error)window.lastErr="kv: "+exRes.error.message;
   applyKvMap(exMap);
   Object.keys(revs).forEach(k=>delete revs[k]);
-  (rv.data||[]).forEach(r=>{const u10=unpackReview10(r.stars,r.body);(revs[r.book_id]=revs[r.book_id]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,h:r.helpful,real:1,uid:r.user_id})});
+  (rv.data||[]).forEach(r=>{const u10=unpackReview10(r.stars,r.body);(revs[r.book_id]=revs[r.book_id]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,anon:!!u10.anon,h:r.helpful,real:1,uid:r.user_id})});
   books.forEach(b=>{b.r0=[0,0];revs[b.id]=revs[b.id]||[];recalc(b)});
   feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:[]})));
   Object.keys(aw).forEach(k=>delete aw[k]);(vt.data||[]).forEach(r=>{aw[r.book_id]=Number(r.n)});
@@ -4946,11 +5649,6 @@ function applyHashRoute(){
   if(tabsL().includes(tname))tab=tname;
  }else if(h==="#admin"||h==="#admin-hub"){
   if(tabsL().includes("admin"))tab="admin";
- }else if(!h){
-  try{
-   const savedTab=localStorage.getItem("adafrus_last_tab")||"";
-   if(savedTab&&tabsL().includes(savedTab))tab=savedTab;
-  }catch(e){}
  }
 }
 if($("#bk"))$("#bk").addEventListener("close",()=>{
@@ -5001,6 +5699,7 @@ function hasV2LiveCache(){
 }
 if(!SB||hasV2LiveCache()){
  loadLocal();
+ applyHashRoute();
  render();
  hideBootVeil();
 }else{
