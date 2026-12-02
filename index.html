@@ -2941,7 +2941,8 @@ function openBook(id){
     </div>
     ${ratedEntries.length?ratedEntries.map(r=>{
      const realIdx=rv.indexOf(r);
-     const parsedTxt=splitMediaBody(String(r.x||"").replace(/(?:?
+     const parsedTxt=splitMediaBody(String(r.x||"").replace(/(?:
+?
 )?\[anon\]\s*$/ig,"")).text;
      return `<div class="adm-rate-item" data-adm-rrow="${realIdx}">
       <div style="min-width:140px;flex:1">
@@ -3039,7 +3040,8 @@ function openBook(id){
    const scSel=document.querySelector(`[data-adm-rscore="${rIdx}"]`);
    const txtInp=document.querySelector(`[data-adm-rtxt="${rIdx}"]`);
    const newScore=scSel?Math.min(10,Math.max(1,Number(scSel.value)||target.n)):target.n;
-   const oldParsed=splitMediaBody(String(target.x||"").replace(/(?:?
+   const oldParsed=splitMediaBody(String(target.x||"").replace(/(?:
+?
 )?\[anon\]\s*$/ig,""));
    const newPlain=txtInp?txtInp.value.trim():oldParsed.text;
    const newRx=packMediaBody(newPlain,oldParsed.img,oldParsed.fit);
@@ -4977,7 +4979,9 @@ window.addEventListener("appinstalled",()=>{
 window.addEventListener("offline",()=>showToast(li===0?"📡 ኢንተርኔት ተቋርጧል — ካሽ የተደረገ ዳታ እየታየ ነው":"📡 Offline — showing cached library",true,4000));
 window.addEventListener("online",()=>showToast(li===0?"✓ ኢንተርኔት ተመልሷል":"✓ Back online",false,2400));
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
+ });
 }
 
 function chrome(){
@@ -5875,21 +5879,27 @@ async function loadShared(preCore){
  applyKvMap(coreMap);
  if(Object.keys(coreMap).length)saveLiveCacheSnapshot(coreMap);
 }
+function withNetTimeout(promiseOrThenable, ms=2200){
+ return Promise.race([
+  Promise.resolve(promiseOrThenable).catch(e=>({error:e,data:null})),
+  new Promise(resolve=>setTimeout(()=>resolve({timedOut:true,data:null}),ms))
+ ]);
+}
 async function afterAuth(ses,preCore){
  try{
-  const coreTask=preCore||fetchCoreKv();
+  const coreTask=preCore||withNetTimeout(fetchCoreKv(),2200);
   if(ses){
    const u=ses.user,m=u.user_metadata||{};
    const socialName=m.full_name||m.name||m.user_name||u.email;
    const socialPic=m.avatar_url||m.picture||"";
    ME={id:u.id,name:socialName};user={id:u.id,name:socialName,email:u.email,role:m.role||"reader"};
    const [a,me,mv]=await Promise.all([
-    SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),
-    DB.doc("data/users/"+u.id+"/me").get(),
-    SB.from("votes").select("book_id").eq("year",2026).maybeSingle()
+    withNetTimeout(SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),2000),
+    withNetTimeout(DB.doc("data/users/"+u.id+"/me").get(),2000),
+    withNetTimeout(SB.from("votes").select("book_id").eq("year",2026).maybeSingle(),2000)
    ]);
-   const uMail=String(u.email||"").trim().toLowerCase();isAdmin=!!a.data||uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com";if(a.error)window.lastErr="admins: "+a.error.message;
-   if(me.exists){const d=me.data();if(d.name&&!m.name&&!m.full_name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.avatar&&socialPic)userProfile.avatar=socialPic;if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
+   const uMail=String(u.email||"").trim().toLowerCase();isAdmin=!!(a&&a.data)||uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com";if(a&&a.error)window.lastErr="admins: "+a.error.message;
+   if(me&&me.exists){const d=me.data();if(d.name&&!m.name&&!m.full_name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.avatar&&socialPic)userProfile.avatar=socialPic;if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
    else{userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now();if(socialPic&&!userProfile.avatar)userProfile.avatar=socialPic}
    if((location.search&&location.search.includes("code="))||(location.hash&&location.hash.includes("access_token="))){
     try{history.replaceState(null,"",location.pathname)}catch(_){}
@@ -5898,14 +5908,16 @@ async function afterAuth(ses,preCore){
     if(rememberMe){localStorage.setItem("adafrus_user",JSON.stringify(user));sessionStorage.removeItem("adafrus_user")}
     else{sessionStorage.setItem("adafrus_user",JSON.stringify(user));localStorage.removeItem("adafrus_user")}
    }catch(e){}
-   myVote=mv.data?mv.data.book_id:null;
+   myVote=(mv&&mv.data)?mv.data.book_id:null;
   }else{
    user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;
    try{localStorage.removeItem("adafrus_user");sessionStorage.removeItem("adafrus_user")}catch(e){}
   }
   await loadShared(coreTask);
  }catch(e){window.lastErr=String(e&&e.message||e);try{loadLocal()}catch(_){}}
- applyHashRoute();bootHashReady=true;render();hideBootVeil();
+ finally{
+  applyHashRoute();bootHashReady=true;render();hideBootVeil();
+ }
  loadExtraShared();
 }
 function applyHashRoute(){
@@ -5933,40 +5945,54 @@ if($("#bk"))$("#bk").addEventListener("close",()=>{
 window.addEventListener("hashchange",applyHashRoute);
 
 async function init(){
- books.forEach(b=>{b.r0=b.r0||[...(b.r||[0,0])]});
- if(!SB){loadLocal();isAdmin=location.hash==="#owner";applyHashRoute();bootHashReady=true;render();hideBootVeil();return}
- DB=mkDB();
- const qp=new URLSearchParams(location.search);
- const oauthCode=qp.get("code");
- const oauthErr=qp.get("error_description")||qp.get("error")||new URLSearchParams((location.hash||"").replace(/^#/,"")).get("error_description");
- if(oauthErr){showToast("⚠️ "+oauthErr,true,5000);try{history.replaceState(null,"",location.pathname)}catch(_){}}
- if(oauthCode&&SB.auth.exchangeCodeForSession){
-  try{
-   const ex=await SB.auth.exchangeCodeForSession(oauthCode);
-   if(ex&&ex.error){showToast("⚠️ Google login: "+ex.error.message,true,6000)}
-   try{history.replaceState(null,"",location.pathname)}catch(_){}
-  }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e);showToast("⚠️ "+window.lastErr,true,6000)}
+ const failSafeTimer=setTimeout(()=>{try{loadLocal()}catch(_){};bootHashReady=true;try{render()}catch(_){};hideBootVeil()},2600);
+ try{
+  books.forEach(b=>{b.r0=b.r0||[...(b.r||[0,0])]});
+  if(!SB){loadLocal();isAdmin=location.hash==="#owner";applyHashRoute();bootHashReady=true;render();hideBootVeil();return}
+  DB=mkDB();
+  const qp=new URLSearchParams(location.search);
+  const oauthCode=qp.get("code");
+  const oauthErr=qp.get("error_description")||qp.get("error")||new URLSearchParams((location.hash||"").replace(/^#/,"")).get("error_description");
+  if(oauthErr){showToast("⚠️ "+oauthErr,true,5000);try{history.replaceState(null,"",location.pathname)}catch(_){}}
+  if(oauthCode&&SB.auth.exchangeCodeForSession){
+   try{
+    const ex=await withNetTimeout(SB.auth.exchangeCodeForSession(oauthCode),3500);
+    if(ex&&ex.error){showToast("⚠️ Google login: "+ex.error.message,true,6000)}
+    try{history.replaceState(null,"",location.pathname)}catch(_){}
+   }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e);showToast("⚠️ "+window.lastErr,true,6000)}
+  }
+  let initDone=false;
+  SB.auth.onAuthStateChange(async(ev,ses)=>{
+   if(!initDone)return;
+   if(ev==="TOKEN_REFRESHED")return;
+   if(ev==="PASSWORD_RECOVERY"){
+    openSetNewPasswordModal();
+    return;
+   }
+   if(ev==="SIGNED_IN"){
+    const newUid=ses&&ses.user?String(ses.user.id):"";
+    const curUid=user?String(user.id||""):"";
+    if(newUid&&newUid===curUid)return;
+    if($("#login")&&$("#login").open)$("#login").close();
+    await afterAuth(ses);
+   }else if(ev==="SIGNED_OUT"){
+    if($("#login")&&$("#login").open)$("#login").close();
+    await afterAuth(null);
+   }
+  });
+  const coreP=withNetTimeout(fetchCoreKv(),2200);
+  const r=await withNetTimeout(SB.auth.getSession(),2200);
+  await afterAuth((r&&r.data&&r.data.session)||null,coreP);
+  initDone=true;
+ }catch(e){
+  window.lastErr=String(e&&e.message||e);
+  try{loadLocal()}catch(_){}
+  bootHashReady=true;render();hideBootVeil();
+ }finally{
+  clearTimeout(failSafeTimer);
+  hideBootVeil();
  }
- let initDone=false;
- SB.auth.onAuthStateChange(async(ev,ses)=>{
-  if(!initDone)return;
-  if(ev==="TOKEN_REFRESHED")return;
-  if(ev==="PASSWORD_RECOVERY"){
-   openSetNewPasswordModal();
-   return;
-  }
-  if(ev==="SIGNED_IN"){
-   const newUid=ses&&ses.user?String(ses.user.id):"";
-   const curUid=user?String(user.id||""):"";
-   if(newUid&&newUid===curUid)return;
-   if($("#login")&&$("#login").open)$("#login").close();
-   await afterAuth(ses);
-  }else if(ev==="SIGNED_OUT"){
-   if($("#login")&&$("#login").open)$("#login").close();
-   await afterAuth(null);
-  }
- });
- const coreP=fetchCoreKv();const r=await SB.auth.getSession();await afterAuth(r.data.session,coreP);initDone=true}
+}
 VIEWS.awards=v=>{const nom=books.filter(b=>!b.up&&(SB||aw[b.id]!==undefined)),c=b=>aw[b.id]||0,tot=nom.reduce((a,b)=>a+c(b),0)||1;
  v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div>${myVote?`<div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}%</small>`:""}</div>${myVote?(myVote===b.id?"✓":""):`<button class="gold" data-vt="${b.id}">${tr("vote")}</button>`}</div>`).join("")}${myVote?`<p>${tr("voted")}</p>`:""}`;
  v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{if(!user)return openLogin("in");const id=+x.dataset.vt;if(SB){const r=await SB.from("votes").insert({year:2026,book_id:id});if(r.error)return}myVote=id;aw[id]=(aw[id]||0)+1;render()})};
@@ -5985,14 +6011,12 @@ function hasV2LiveCache(){
   return !!(m["lib/books"]&&Array.isArray(m["lib/books"].list)&&m["lib/books"].list.length);
  }catch(e){return false}
 }
-if(!SB||hasV2LiveCache()){
- loadLocal();
- applyHashRoute();
- render();
- hideBootVeil();
-}else{
- setTimeout(()=>{if(!bootHashReady){loadLocal();bootHashReady=true;render();hideBootVeil()}},3000);
-}
+loadLocal();
+applyHashRoute();
+bootHashReady=true;
+render();
+hideBootVeil();
+setTimeout(hideBootVeil,2500);
 init();
 </script>
 </body>
