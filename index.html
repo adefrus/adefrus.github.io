@@ -571,6 +571,8 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .soon-banner{background:linear-gradient(135deg,#1E2942,#2D1F46);color:#fff;border:1.5px solid rgba(240,180,60,.45);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .soon-banner .note{color:#CBD5E1}
 .soon-rel{display:inline-block;margin-top:3px;font-size:.74rem;font-weight:700;color:var(--gold)}
+.adm-rate-mgr{background:var(--surface);border:1.5px dashed var(--gold);border-radius:14px;padding:12px;display:grid;gap:8px}
+.adm-rate-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:var(--surface2);flex-wrap:wrap;font-size:.82rem}
 #pwaTopBtn{border-color:rgba(240,180,60,.55);color:var(--gold);font-weight:700}
 .pwa-steps{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:.9rem}
 .forgot-link{border:none;background:none;padding:2px 4px;font-size:.78rem;color:var(--gold);font-weight:700;text-decoration:underline}
@@ -2906,11 +2908,12 @@ function openBook(id){
  const findMyExistingIdx=()=>user?rv.findIndex(r=>(r.uid&&r.uid===user.id)||r.u===user.name):-1;
  const initMyIdx=findMyExistingIdx();
  let pick=(initMyIdx>-1?rv[initMyIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
- let editRevIdx=-1,draftText="",draftImg="",draftFit="natural",draftImgStatus="",draftShareFeed=false,draftAnon=false,showHist=false,rvUploading=false;
+ let editRevIdx=-1,draftText="",draftImg="",draftFit="natural",draftImgStatus="",draftShareFeed=false,draftAnon=true,showHist=false,showAdmRatings=false,rvUploading=false;
  viewed=[id,...viewed.filter(x=>x!==id)].slice(0,8);
  const need=()=>{$("#bk").close();openLogin("in")};
  const locked=b.rare&&!isPremium&&!isAdmin;
  const availStores=(b.storeIds||[]).map(sid=>ST.find(x=>x.id===sid)).filter(Boolean);
+ const canInspectRatings=!!(isCoOwner()||hasPerm("moderateCommunity")||hasPerm("membersManage"));
 
  const draw=()=>{
   const myIdx=findMyExistingIdx();
@@ -2927,6 +2930,35 @@ function openBook(id){
    ratedEntries.forEach(r=>{const k=Math.min(10,Math.max(1,Math.round(r.n)));counts[k]=(counts[k]||0)+1});
    const maxC=Math.max(1,...Object.values(counts));
    histHtml=`<div class="imdb-hist">${[10,9,8,7,6,5,4,3,2,1].map(k=>`<div class="imdb-hbar"><b>★ ${k}</b><div class="imdb-htrack"><div class="imdb-hfill" style="width:${Math.round((counts[k]/maxC)*100)}%"></div></div><span style="text-align:right">${counts[k]}</span></div>`).join("")}</div>`;
+  }
+
+  let admRateMgrHtml="";
+  if(canInspectRatings&&showAdmRatings){
+   admRateMgrHtml=`<div class="adm-rate-mgr">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+     <b style="color:var(--gold)">🛠️ ${li===0?"ለአድሚን ብቻ፦ የደረጃ ሰጪዎች ዝርዝርና ማስተካከያ":"Admin Only: All Ratings &amp; Editor"} (${ratedEntries.length})</b>
+     <span class="note">${li===0?"ለተራ አንባቢያን ስም አይታይም፤ ለእርስዎ ግን ማን እንደሰጠና ማስተካከል ይቻላል።":"Hidden from public readers; visible only to Admin."}</span>
+    </div>
+    ${ratedEntries.length?ratedEntries.map(r=>{
+     const realIdx=rv.indexOf(r);
+     const parsedTxt=splitMediaBody(String(r.x||"").replace(/(?:?
+)?\[anon\]\s*$/ig,"")).text;
+     return `<div class="adm-rate-item" data-adm-rrow="${realIdx}">
+      <div style="min-width:140px;flex:1">
+       <b>👤 ${esc(r.u||"Reader")}</b> ${r.anon?`<span class="pill-tag pill-wait">🕶️ Anon</span>`:`<span class="pill-tag pill-ok">Public</span>`}
+       <div class="note">${parsedTxt?`💬 "${esc(parsedTxt.slice(0,70))}${parsedTxt.length>70?"...":""}"`:(li===0?"ኮከብ ብቻ (Star-only)":"Star-only rating")}</div>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+       <select data-adm-rscore="${realIdx}" style="padding:4px 7px;font-size:.78rem" title="Change rating 1-10">
+        ${[10,9,8,7,6,5,4,3,2,1].map(sc=>`<option value="${sc}" ${Number(r.n)===sc?"selected":""}>★ ${sc}/10</option>`).join("")}
+       </select>
+       <input data-adm-rtxt="${realIdx}" value="${esc(parsedTxt)}" placeholder="${li===0?"ግምገማ አስተካክል...":"Edit note..."}" style="width:130px;padding:4px 7px;font-size:.78rem">
+       <button type="button" data-adm-rsave="${realIdx}" class="gold" style="padding:3px 9px;font-size:.75rem">✓ ${tr("save")}</button>
+       <button type="button" data-adm-rdel="${realIdx}" style="padding:3px 8px;font-size:.75rem;color:var(--red);border-color:var(--red)">✕</button>
+      </div>
+     </div>`;
+    }).join(""):`<span class="note">${li===0?"ገና የተመዘገበ ደረጃ የለም።":"No ratings recorded yet."}</span>`}
+   </div>`;
   }
 
   $("#bkc").innerHTML=`<div class="top">${cover(b,b.up?tr("soon"):"")}<div><h2>${esc(bt(b))}</h2><p class="note"><button id="openAuthFromBk" style="border:none;padding:0;font-weight:700;color:var(--gold)">${esc(ba(b))}${isAuthorVerified(canonA)?'<span class="vbadge" title="Verified Author">✓</span>':""}</button><br>${LN[b.l]} · ${gn(b.g)} · ${b.up?(b.relDate?esc(b.relDate):tr("soon")):b.y}${b.pages?` · 📄 ${b.pages} pages`:""}${b.pub?` · 🏢 ${esc(b.pub)}`:""}</p>
@@ -2948,12 +2980,14 @@ function openBook(id){
      <span>/ 10 · ${totalVotes} ${li===0?"ደረጃዎች":"ratings"}</span>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-     <span class="priv-badge" title="Star ratings never display your name">🔒 ${li===0?"ደረጃዎች ሚስጥራዊ ናቸው":"Anonymous Ratings"}</span>
+     <span class="priv-badge" title="Star ratings never display your name">🔒 ${li===0?"Submit Private Rating":"Submit Private Rating"}</span>
      ${mySavedScore?`<span class="pill-tag pill-wait">★ ${li===0?`የእርስዎ፦ ${mySavedScore}/10`:`You: ${mySavedScore}/10`}</span>`:""}
      ${ratedEntries.length?`<button type="button" id="toggleHistBtn" style="padding:3px 10px;font-size:.76rem">${showHist?"▲":"📊"} ${li===0?"ዝርዝር":"Breakdown"}</button>`:""}
+     ${canInspectRatings?`<button type="button" id="toggleAdmRatesBtn" style="padding:3px 10px;font-size:.76rem;border-color:var(--gold);color:var(--gold);font-weight:700">🛠️ ${li===0?"ደረጃዎችን አስተካክል":"Manage Ratings"}</button>`:""}
     </div>
    </div>
    ${histHtml}
+   ${admRateMgrHtml}
   </div>`}
 
   ${availStores.length?`<div class="panel" style="padding:10px 12px;background:var(--surface2)"><b>📍 Where to Buy</b><div style="display:flex;gap:6px;flex-wrap:wrap">${availStores.map(stItem=>`<a href="https://www.google.com/maps/search/?api=1&query=${stItem.la},${stItem.lo}" target="_blank" rel="noopener" style="text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--ink);font-weight:600">📍 ${esc(nm(stItem.n,stItem.e))} (${esc(nm(stItem.a,stItem.ae))})</a>`).join("")}</div></div>`:""}
@@ -2962,14 +2996,14 @@ function openBook(id){
 
   ${!b.up?`<div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-    <b>${tr("rate")} (${li===0?"ከ10":"out of 10"})</b>
-    <small class="note">🔒 ${li===0?"ኮከብ ብቻ ሲሰጡ ስምዎ በፍጹም አይታይም":"Star-only ratings stay 100% private"}</small>
+    <b>🔒 ${li===0?"Submit Private Rating — ደረጃዎ (ከ10)":"Submit Private Rating (out of 10)"}</b>
+    <small class="note">🔒 ${li===0?"ኮከብ ብቻ ሲሰጡ ስምዎ ሚስጥር ይሆናል":"Private star rating by default"}</small>
    </div>
    <div class="rate">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-n="${n}" class="${n<=pick?"on":""}" aria-label="${n}/10" title="${n}/10">★</button>`).join("")}<span class="rate-val">${pick?`${pick}/10 · ${rateLabel10(pick)}`:(li===0?"ከ10 ይምረጡ":"Pick /10")}</span></div>
-   <textarea id="rt" rows="3" placeholder="${li===0?"ግምገማ መጻፍ ከፈለጉ እዚህ ይጻፉ (ባዶ ቢተዉት ኮከብዎ ብቻ በሚስጥር ይመዘገባል)":"Optional written review (leave blank to submit a private star rating only)"}" style="width:100%">${esc(draftText)}</textarea>
+   <textarea id="rt" rows="3" placeholder="${li===0?"ግምገማ መጻፍ ከፈለጉ እዚህ ይጻፉ (ባዶ ቢተዉት ኮከብዎ ብቻ በሚስጥር ይመዘገባል)":"Optional written review (leave blank for a private rating only)"}" style="width:100%">${esc(draftText)}</textarea>
    <div class="composer-tools" style="margin-top:8px">
     ${canUploadMedia()?`<label class="photo-attach-btn">📷 ${li===0?"ፎቶ ጨምር":"Add Photo"}<input type="file" id="rvImgFile" accept="image/*" style="display:none"></label>`:""}
-    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvAnon" ${draftAnon?"checked":""}> 🕶️ ${li===0?"ስሜ አይታይ (Anonymous)":"Post Anonymously"}</label>
+    <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvAnon" ${draftAnon?"checked":""}> 🕶️ ${li===0?"Rate / Post Anonymously":"Rate / Post Anonymously"}</label>
     <label style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer"><input type="checkbox" id="rvShareFeed" ${draftShareFeed?"checked":""}> 📣 ${li===0?"Feed ላይም አጋራ":"Share to Feed"}</label>
    </div>
    ${draftImg?`<div class="photo-prev-wrap${mediaFitClass(draftFit)}" style="margin-top:8px">
@@ -2998,6 +3032,43 @@ function openBook(id){
   $("#openAuthFromBk").onclick=()=>openAuthor(canonA);
   if($("#bkSoonNotifyBtn"))$("#bkSoonNotifyBtn").onclick=()=>{toggleSoonNotify(b.id);draw()};
   if($("#toggleHistBtn"))$("#toggleHistBtn").onclick=()=>{showHist=!showHist;draw()};
+  if($("#toggleAdmRatesBtn"))$("#toggleAdmRatesBtn").onclick=()=>{showAdmRatings=!showAdmRatings;draw()};
+  document.querySelectorAll("[data-adm-rsave]").forEach(btn=>btn.onclick=async()=>{
+   const rIdx=+btn.dataset.admRsave;
+   const target=rv[rIdx];if(!target)return;
+   const scSel=document.querySelector(`[data-adm-rscore="${rIdx}"]`);
+   const txtInp=document.querySelector(`[data-adm-rtxt="${rIdx}"]`);
+   const newScore=scSel?Math.min(10,Math.max(1,Number(scSel.value)||target.n)):target.n;
+   const oldParsed=splitMediaBody(String(target.x||"").replace(/(?:?
+)?\[anon\]\s*$/ig,""));
+   const newPlain=txtInp?txtInp.value.trim():oldParsed.text;
+   const newRx=packMediaBody(newPlain,oldParsed.img,oldParsed.fit);
+   target.n=newScore;target.x=newRx;
+   recalc(b);saveMe();
+   if(SB&&target.id){
+    const packedMeta=packReviewMeta(newRx,!!target.anon);
+    let up=await SB.from("reviews").update({stars:newScore,body:packedMeta}).eq("id",target.id);
+    if(up&&up.error&&newScore>5){
+     const fbStars=Math.max(1,Math.min(5,Math.ceil(newScore/2)));
+     up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(newScore,packedMeta)}).eq("id",target.id);
+    }
+    if(up&&up.error){showToast("⚠️ "+up.error.message,true,4000);return}
+   }else{
+    W("reviews/"+id,{list:rv});
+   }
+   render();draw();
+   showToast(li===0?"✓ ደረጃው በአድሚን ተስተካክሏል!":"✓ Rating updated by Admin!");
+  });
+  document.querySelectorAll("[data-adm-rdel]").forEach(btn=>btn.onclick=async()=>{
+   const rIdx=+btn.dataset.admRdel;
+   const target=rv[rIdx];if(!target)return;
+   rv.splice(rIdx,1);
+   recalc(b);saveMe();
+   if(SB&&target.id)await SB.from("reviews").delete().eq("id",target.id);
+   else W("reviews/"+id,{list:rv});
+   render();draw();
+   showToast(li===0?"✓ ደረጃው ተሰርዟል":"✓ Rating removed");
+  });
   if($("#goPrem"))$("#goPrem").onclick=()=>{$("#bk").close();tab="premium";render()};
   if($("#ed"))$("#ed").onclick=()=>editBook(id);
   if($("#delBkDirect"))$("#delBkDirect").onclick=async()=>{
@@ -5872,9 +5943,9 @@ async function init(){
  if(oauthCode&&SB.auth.exchangeCodeForSession){
   try{
    const ex=await SB.auth.exchangeCodeForSession(oauthCode);
-   if(ex&&ex.error){showToast("⚠️ Google login: "+ex.error.message,true,5000)}
+   if(ex&&ex.error){showToast("⚠️ Google login: "+ex.error.message,true,6000)}
    try{history.replaceState(null,"",location.pathname)}catch(_){}
-  }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e)}
+  }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e);showToast("⚠️ "+window.lastErr,true,6000)}
  }
  let initDone=false;
  SB.auth.onAuthStateChange(async(ev,ses)=>{
