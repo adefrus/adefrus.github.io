@@ -1026,8 +1026,8 @@ function persistRememberChoice(flag,emailVal,provVal){
 try{
  const savedU=JSON.parse(localStorage.getItem("adafrus_user")||sessionStorage.getItem("adafrus_user")||"null");
  if(!window.supabase){user=savedU}
- else if(savedU&&rememberMe){
-  const hasTok=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"));
+ else if(savedU){
+  const hasTok=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"))||Object.keys(sessionStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"));
   if(hasTok){user=savedU;ME={id:savedU.id,name:savedU.name}}
  }
  const s=localStorage.getItem("adafrus_lang");if(s&&LC.includes(s))li=LC.indexOf(s);
@@ -1174,7 +1174,11 @@ try{COV_CACHE=JSON.parse(localStorage.getItem("adafrus_cov_cache")||"{}")}catch(
 try{BOOK_COVERS=JSON.parse(localStorage.getItem("adafrus_covers")||"{}")}catch(e){}
 const saveCovCache=()=>{try{localStorage.setItem("adafrus_cov_cache",JSON.stringify(COV_CACHE))}catch(e){}};
 const saveBookCovers=async()=>{
- try{localStorage.setItem("adafrus_covers",JSON.stringify(BOOK_COVERS))}catch(e){}
+ try{
+  const slim={};
+  Object.entries(BOOK_COVERS||{}).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))slim[k]=v});
+  localStorage.setItem("adafrus_covers",JSON.stringify(slim));
+ }catch(e){}
  if(canEditContent()){await W("lib/covers",{map:BOOK_COVERS})}
 };
 
@@ -1819,7 +1823,7 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
    if(b.e)COV_CACHE[b.e]=finalImg;
    if(b.t)COV_CACHE[b.t]=finalImg;
    saveCovCache();
-   try{localStorage.setItem("adafrus_covers",JSON.stringify(BOOK_COVERS))}catch(err){}
+   try{const sc={};Object.entries(BOOK_COVERS).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))sc[k]=v});safeWriteCacheKey("adafrus_covers",JSON.stringify(sc))}catch(err){}
   }
   const addToDropNow=pendingNewDropMode;
   pendingNewDropMode=false;
@@ -2816,9 +2820,9 @@ function editAuthorMeta(canon,ae){
   if(ownerUid&&!VER.includes(ownerUid)){VER=[...VER,ownerUid]}
   try{
    const kv=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
-   kv["lib/authors"]=AUTH_META;
-   if(booksUpdated)kv["lib/books"]={list:JSON.parse(JSON.stringify(books))};
-   localStorage.setItem("adafrus_kv",JSON.stringify(kv));
+   kv["lib/authors"]=stripDataUrlsForCache(AUTH_META)||AUTH_META;
+   if(booksUpdated)kv["lib/books"]=stripDataUrlsForCache({list:books});
+   safeWriteCacheKey("adafrus_kv",JSON.stringify(kv));
   }catch(err){}
   setModalEditing(false);
   render();
@@ -3290,7 +3294,19 @@ function applySet(){
  if(SET.cardBg)r.setProperty("--surface",SET.cardBg);
 }
 function recalc(b){if(!b)return;const rv=(revs[b.id]||[]).filter(r=>r.real),r0=b.r0||(b.r0=[0,0]),n=rv.length,t=rv.reduce((a,r)=>a+r.n,0);b.r=[r0[1]+n?(r0[0]*r0[1]+t)/(r0[1]+n):0,r0[1]+n]}
-const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");m[path]=data;localStorage.setItem("adafrus_kv",JSON.stringify(m))}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
+function stripDataUrlsForCache(obj){
+ try{
+  return JSON.parse(JSON.stringify(obj,(k,v)=>typeof v==="string"&&v.startsWith("data:")?"":v));
+ }catch(e){return null}
+}
+function safeWriteCacheKey(key,valStr){
+ try{
+  if(valStr.length>900000)return false;
+  localStorage.setItem(key,valStr);
+  return true;
+ }catch(e){return false}
+}
+const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");const clean=stripDataUrlsForCache(data);if(clean!==null){m[path]=clean;safeWriteCacheKey("adafrus_kv",JSON.stringify(m))}}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
 async function saveBooks(withNotes=false){if(canEditContent()){await W("lib/books",{list:JSON.parse(JSON.stringify(books))});if(withNotes&&isCoOwner())await W("lib/notes",{list:notes.map(n=>({k:n.k,id:n.id}))})}}
 async function saveRev(id,targetObj=null){
  if(SB){
@@ -5803,13 +5819,44 @@ function homeView(v){
 
 // ===== Shared database (Supabase) =====
 const SB_URL="https://igjiwfnlnvlrwwjevesn.supabase.co",SB_KEY="sb_publishable_1wo3z5Am8fbmpM1HsmAWmQ_w-bz2ps0";
+function evictBloatFromLocalStorage(){
+ try{
+  ["adafrus_kv","adafrus_covers","adafrus_cov_cache","adafrus_kv_ver"].forEach(ck=>{
+   try{localStorage.removeItem(ck)}catch(_){}
+  });
+ }catch(_){}
+}
+// Proactively clear oversized (>1.2MB) local cache on boot so Supabase Auth tokens ALWAYS have space
+try{
+ const kvSz=(localStorage.getItem("adafrus_kv")||"").length;
+ const cvSz=(localStorage.getItem("adafrus_covers")||"").length;
+ if(kvSz+cvSz>1200000)evictBloatFromLocalStorage();
+}catch(_){}
 const sbAuthStorage={
- getItem:k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},
- setItem:(k,v)=>{try{
-  if(rememberMe||String(k).includes("code-verifier")){localStorage.setItem(k,v);sessionStorage.removeItem(k)}
-  else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}
- }catch(e){}},
- removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}
+ getItem:k=>{
+  try{
+   const v=localStorage.getItem(k);
+   if(v!==null)return v;
+  }catch(_){}
+  try{return sessionStorage.getItem(k)}catch(_){return null}
+ },
+ setItem:(k,v)=>{
+  const wantLocal=rememberMe||String(k).includes("code-verifier");
+  if(wantLocal){
+   try{localStorage.setItem(k,v);try{sessionStorage.setItem(k,v)}catch(_){};return}
+   catch(err){
+    // QuotaExceededError: free bloated image cache and retry so login NEVER gets lost on refresh!
+    evictBloatFromLocalStorage();
+    try{localStorage.setItem(k,v);try{sessionStorage.setItem(k,v)}catch(_){};return}
+    catch(_){}
+   }
+  }
+  try{sessionStorage.setItem(k,v)}catch(_){}
+ },
+ removeItem:k=>{
+  try{localStorage.removeItem(k)}catch(_){}
+  try{sessionStorage.removeItem(k)}catch(_){}
+ }
 };
 let SB=null;
 try{
@@ -5837,18 +5884,11 @@ const LIVE_CACHE_VER="v2";
 function saveLiveCacheSnapshot(kvMap){
  try{
   const prev=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
-  const next={...prev,...kvMap};
-  try{localStorage.setItem("adafrus_kv",JSON.stringify(next));localStorage.setItem("adafrus_kv_ver",LIVE_CACHE_VER)}
-  catch(quotaErr){
-   const slim={...next};
-   if(slim["lib/books"]&&Array.isArray(slim["lib/books"].list)){
-    slim["lib/books"]={list:slim["lib/books"].list.map(x=>x&&typeof x.img==="string"&&x.img.startsWith("data:")?{...x,img:""}:x)};
-   }
-   if(slim["lib/covers"]&&slim["lib/covers"].map){
-    const cm={};Object.entries(slim["lib/covers"].map).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))cm[k]=v});
-    slim["lib/covers"]={map:cm};
-   }
-   try{localStorage.setItem("adafrus_kv",JSON.stringify(slim));localStorage.setItem("adafrus_kv_ver",LIVE_CACHE_VER)}catch(_){}
+  const slimIncoming=stripDataUrlsForCache(kvMap)||{};
+  const next={...prev,...slimIncoming};
+  const str=JSON.stringify(next);
+  if(safeWriteCacheKey("adafrus_kv",str)){
+   try{localStorage.setItem("adafrus_kv_ver",LIVE_CACHE_VER)}catch(_){}
   }
  }catch(e){}
 }
@@ -5857,7 +5897,11 @@ function applyKvMap(kvMap){
  const covObj=cvMapData&&typeof cvMapData==="object"?(cvMapData.map&&typeof cvMapData.map==="object"?cvMapData.map:cvMapData):null;
  if(covObj){
   BOOK_COVERS={...BOOK_COVERS,...covObj};
-  try{localStorage.setItem("adafrus_covers",JSON.stringify(BOOK_COVERS))}catch(e){}
+  try{
+   const slimCov={};
+   Object.entries(BOOK_COVERS).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))slimCov[k]=v});
+   safeWriteCacheKey("adafrus_covers",JSON.stringify(slimCov));
+  }catch(e){}
  }
  const rawBooksList=Array.isArray(b)?b:(b&&Array.isArray(b.list)?b.list:null);
  if(rawBooksList&&rawBooksList.length){
@@ -5958,8 +6002,11 @@ async function afterAuth(ses,preCore){
     try{history.replaceState(null,"",location.pathname)}catch(_){}
    }
    try{
-    if(rememberMe){localStorage.setItem("adafrus_user",JSON.stringify(user));sessionStorage.removeItem("adafrus_user")}
-    else{sessionStorage.setItem("adafrus_user",JSON.stringify(user));localStorage.removeItem("adafrus_user")}
+    const uStr=JSON.stringify(user);
+    if(rememberMe){
+     try{localStorage.setItem("adafrus_user",uStr)}catch(_){evictBloatFromLocalStorage();try{localStorage.setItem("adafrus_user",uStr)}catch(__){}}
+    }
+    try{sessionStorage.setItem("adafrus_user",uStr)}catch(_){}
    }catch(e){}
    authHydratedUid=String(u.id);
    myVote=(mv&&mv.data)?mv.data.book_id:null;
@@ -6112,7 +6159,7 @@ async function init(){
 VIEWS.awards=v=>{const nom=books.filter(b=>!b.up&&(SB||aw[b.id]!==undefined)),c=b=>aw[b.id]||0,tot=nom.reduce((a,b)=>a+c(b),0)||1;
  v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div>${myVote?`<div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}%</small>`:""}</div>${myVote?(myVote===b.id?"✓":""):`<button class="gold" data-vt="${b.id}">${tr("vote")}</button>`}</div>`).join("")}${myVote?`<p>${tr("voted")}</p>`:""}`;
  v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{if(!user)return openLogin("in");const id=+x.dataset.vt;if(SB){const r=await SB.from("votes").insert({year:2026,book_id:id});if(r.error)return}myVote=id;aw[id]=(aw[id]||0)+1;render()})};
-function dbg(){if(location.hash!=="#debug")return;let d=$("#dbg");if(!d){d=document.createElement("div");d.id="dbg";d.style.cssText="position:fixed;top:0;left:0;right:0;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:99;white-space:pre-wrap";document.body.appendChild(d)}d.textContent="SB:"+!!SB+" | user:"+(user?user.email:"none")+" | admin:"+isAdmin+" | prem:"+isPremium+" | books:"+books.length+" | err:"+(window.lastErr||"none")}
+function dbg(){if(location.hash!=="#debug")return;let d=$("#dbg");if(!d){d=document.createElement("div");d.id="dbg";d.style.cssText="position:fixed;top:0;left:0;right:0;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:99;white-space:pre-wrap";document.body.appendChild(d)}let lsTok=false,ssTok=false,lsBytes=0;try{Object.keys(localStorage).forEach(k=>{lsBytes+=(localStorage.getItem(k)||"").length;if(k.startsWith("sb-")&&k.endsWith("-auth-token"))lsTok=true});Object.keys(sessionStorage).forEach(k=>{if(k.startsWith("sb-")&&k.endsWith("-auth-token"))ssTok=true})}catch(_){}d.textContent="build:v8 | SB:"+!!SB+" | tok(ls/ss):"+lsTok+"/"+ssTok+" | lsKB:"+Math.round(lsBytes/1024)+" | user:"+(user?user.email||user.name:"none")+" | admin:"+isAdmin+" | books:"+books.length+" | err:"+(window.lastErr||"none")}
 function hideBootVeil(){
  const v=document.getElementById("boot-veil");
  if(v&&v.parentNode)v.parentNode.removeChild(v);
