@@ -987,12 +987,16 @@ async function recordMemberJoin(uObj){
    const t=String(m.email||"").trim().toLowerCase().replace(/^@/,"");
    return t&&(t===uEm||t===uNm);
   });
-  if(matchedTeam&&!matchedTeam._notified){
-   matchedTeam._notified=true;
-   notes.unshift({k:"nteam",name:uObj.name||uObj.email,u:1});
-   await W("lib/team",{list:TEAM});
+  if(canEditContent()){
+   if(matchedTeam&&!matchedTeam._notified){
+    matchedTeam._notified=true;
+    notes.unshift({k:"nteam",name:uObj.name||uObj.email,u:1});
+    await W("lib/team",{list:TEAM});
+   }
+   await W("lib/members",{list:MEMBERS_LOG.slice(0,300)});
+  }else if(user&&user.id){
+   saveMe();
   }
-  await W("lib/members",{list:MEMBERS_LOG.slice(0,300)});
  }catch(e){window.lastErr=String(e&&e.message||e)}
 }
 let EVENTS=[
@@ -5800,7 +5804,7 @@ function homeView(v){
 // ===== Shared database (Supabase) =====
 const SB_URL="https://igjiwfnlnvlrwwjevesn.supabase.co",SB_KEY="sb_publishable_1wo3z5Am8fbmpM1HsmAWmQ_w-bz2ps0";
 const sbAuthStorage={
- getItem:k=>{try{return rememberMe?(localStorage.getItem(k)||sessionStorage.getItem(k)):(sessionStorage.getItem(k)||localStorage.getItem(k))}catch(e){return null}},
+ getItem:k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},
  setItem:(k,v)=>{try{
   if(rememberMe||String(k).includes("code-verifier")){localStorage.setItem(k,v);sessionStorage.removeItem(k)}
   else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}
@@ -5930,19 +5934,23 @@ function withNetTimeout(promiseOrThenable, ms=2200){
   new Promise(resolve=>setTimeout(()=>resolve({timedOut:true,data:null}),ms))
  ]);
 }
+let authHydratedUid="";
+let authRunSeq=0;
 async function afterAuth(ses,preCore){
+ const seq=++authRunSeq;
  try{
-  const coreTask=preCore||withNetTimeout(fetchCoreKv(),2200);
-  if(ses){
+  const coreTask=preCore||withNetTimeout(fetchCoreKv(),4000);
+  if(ses&&ses.user){
    const u=ses.user,m=u.user_metadata||{};
-   const socialName=m.full_name||m.name||m.user_name||u.email;
+   const socialName=m.full_name||m.name||m.user_name||u.email||"Reader";
    const socialPic=m.avatar_url||m.picture||"";
-   ME={id:u.id,name:socialName};user={id:u.id,name:socialName,email:u.email,role:m.role||"reader"};
+   ME={id:u.id,name:socialName};user={id:u.id,name:socialName,email:u.email||"",role:m.role||"reader"};
    const [a,me,mv]=await Promise.all([
-    withNetTimeout(SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),2000),
-    withNetTimeout(DB.doc("data/users/"+u.id+"/me").get(),2000),
-    withNetTimeout(SB.from("votes").select("book_id").eq("year",2026).maybeSingle(),2000)
+    withNetTimeout(SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),3000),
+    withNetTimeout(DB.doc("data/users/"+u.id+"/me").get(),3000),
+    withNetTimeout(SB.from("votes").select("book_id").eq("year",2026).maybeSingle(),3000)
    ]);
+   if(seq!==authRunSeq)return;
    const uMail=String(u.email||"").trim().toLowerCase();isAdmin=!!(a&&a.data)||uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com";if(a&&a.error)window.lastErr="admins: "+a.error.message;
    if(me&&me.exists){const d=me.data();if(d.name&&!m.name&&!m.full_name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.avatar&&socialPic)userProfile.avatar=socialPic;if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
    else{userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now();if(socialPic&&!userProfile.avatar)userProfile.avatar=socialPic}
@@ -5953,8 +5961,10 @@ async function afterAuth(ses,preCore){
     if(rememberMe){localStorage.setItem("adafrus_user",JSON.stringify(user));sessionStorage.removeItem("adafrus_user")}
     else{sessionStorage.setItem("adafrus_user",JSON.stringify(user));localStorage.removeItem("adafrus_user")}
    }catch(e){}
+   authHydratedUid=String(u.id);
    myVote=(mv&&mv.data)?mv.data.book_id:null;
   }else{
+   authHydratedUid="";
    user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;
    try{localStorage.removeItem("adafrus_user");sessionStorage.removeItem("adafrus_user")}catch(e){}
   }
@@ -6009,8 +6019,7 @@ async function init(){
   }
   const handleSessionChange=async(ses,isFromOAuth=false)=>{
    const newUid=ses&&ses.user?String(ses.user.id):"";
-   const curUid=user?String(user.id||""):"";
-   if(newUid&&newUid===curUid&&bootHashReady){
+   if(newUid&&newUid===authHydratedUid){
     if(isFromOAuth&&!oauthToastShown){
      oauthToastShown=true;
      showToast(li===0?"✓ በስኬት ገብተዋል!":"✓ Signed in successfully!");
@@ -6028,38 +6037,42 @@ async function init(){
     showToast(li===0?"✓ በስኬት ገብተዋል!":"✓ Signed in successfully!");
    }
   };
-  SB.auth.onAuthStateChange(async(ev,ses)=>{
+  // IMPORTANT: Never await Supabase calls synchronously inside onAuthStateChange (causes GoTrue Navigator Lock deadlock in supabase-js v2)
+  SB.auth.onAuthStateChange((ev,ses)=>{
    if(ev==="TOKEN_REFRESHED")return;
    if(ev==="PASSWORD_RECOVERY"){
-    openSetNewPasswordModal();
+    setTimeout(()=>openSetNewPasswordModal(),0);
     return;
    }
    if(ev==="SIGNED_IN"||(ev==="INITIAL_SESSION"&&ses)){
-    await handleSessionChange(ses,oauthReturnPending||!!oauthCode||!!oauthAcc);
+    const fromOAuth=oauthReturnPending||!!oauthCode||!!oauthAcc;
+    setTimeout(()=>{handleSessionChange(ses,fromOAuth).catch(()=>{})},0);
    }else if(ev==="SIGNED_OUT"){
     oauthReturnPending=false;
-    if($("#login")&&$("#login").open)$("#login").close();
-    await afterAuth(null);
+    setTimeout(()=>{
+     if($("#login")&&$("#login").open)$("#login").close();
+     afterAuth(null).catch(()=>{});
+    },0);
    }
   });
-  const coreP=withNetTimeout(fetchCoreKv(),2500);
-  const sesTimeout=oauthReturnPending?12000:4000;
+  const coreP=withNetTimeout(fetchCoreKv(),4000);
+  const sesTimeout=oauthReturnPending?12000:8000;
   let r=await withNetTimeout(SB.auth.getSession(),sesTimeout);
   let activeSes=(r&&r.data&&r.data.session)||null;
   if(!activeSes&&oauthCode&&SB.auth.exchangeCodeForSession){
    try{
-    const ex=await withNetTimeout(SB.auth.exchangeCodeForSession(oauthCode),8000);
+    const ex=await withNetTimeout(SB.auth.exchangeCodeForSession(oauthCode),10000);
     if(ex&&ex.data&&ex.data.session)activeSes=ex.data.session;
     else if(ex&&ex.error){
-     const r2=await withNetTimeout(SB.auth.getSession(),3000);
+     const r2=await withNetTimeout(SB.auth.getSession(),4000);
      activeSes=(r2&&r2.data&&r2.data.session)||null;
-     if(!activeSes)showToast("⚠️ Google login: "+ex.error.message,true,8000);
+     if(!activeSes)showToast("⚠️ Login: "+ex.error.message,true,8000);
     }
    }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e);showToast("⚠️ "+window.lastErr,true,7000)}
   }
   if(!activeSes&&oauthAcc&&oauthRef&&SB.auth.setSession){
    try{
-    const ss=await withNetTimeout(SB.auth.setSession({access_token:oauthAcc,refresh_token:oauthRef}),6000);
+    const ss=await withNetTimeout(SB.auth.setSession({access_token:oauthAcc,refresh_token:oauthRef}),8000);
     if(ss&&ss.data&&ss.data.session)activeSes=ss.data.session;
     else if(ss&&ss.error)showToast("⚠️ Login session: "+ss.error.message,true,8000);
    }catch(e){window.lastErr="oauth token: "+String(e&&e.message||e)}
@@ -6068,11 +6081,21 @@ async function init(){
   oauthReturnPending=false;
   if(isOAuthUrl()){try{history.replaceState(null,"",location.pathname)}catch(_){}}
   if(activeSes){
-   await afterAuth(activeSes,coreP);
+   if(String(activeSes.user.id)!==authHydratedUid){
+    await afterAuth(activeSes,coreP);
+   }else{
+    await loadShared(coreP);
+    render();
+   }
    if(wasOAuthReturn&&!oauthToastShown){
     oauthToastShown=true;
     showToast(li===0?"✓ በስኬት ገብተዋል!":"✓ Signed in successfully!");
    }
+  }else if(r&&r.timedOut&&user&&user.id){
+   // Never wipe a locally-restored login just because getSession timed out on a slow network
+   await loadShared(coreP);
+   applyHashRoute();bootHashReady=true;render();hideBootVeil();
+   loadExtraShared();
   }else{
    await afterAuth(null,coreP);
   }
