@@ -2912,10 +2912,11 @@ function openBook(id){
  const b=books.find(x=>x.id===id);if(!b)return;
  try{history.replaceState(null,"","#book/"+id)}catch(e){}
  const canonA=normAuthor(b.a);
- const rv=revs[id]||(revs[id]=[]);
- const findMyExistingIdx=()=>user?rv.findIndex(r=>(r.uid&&r.uid===user.id)||r.u===user.name):-1;
+ const getRv=()=>revs[id]||(revs[id]=[]);
+ const isMyReview=r=>!!(user&&r&&(r.uid?String(r.uid)===String(user.id):r.u===user.name));
+ const findMyExistingIdx=()=>user?getRv().findIndex(isMyReview):-1;
  const initMyIdx=findMyExistingIdx();
- let pick=(initMyIdx>-1?rv[initMyIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
+ let pick=(initMyIdx>-1?getRv()[initMyIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
  let editRevIdx=-1,draftText="",draftImg="",draftFit="natural",draftImgStatus="",draftShareFeed=false,draftAnon=true,showHist=false,showAdmRatings=false,rvUploading=false;
  viewed=[id,...viewed.filter(x=>x!==id)].slice(0,8);
  const need=()=>{$("#bk").close();openLogin("in")};
@@ -2924,6 +2925,7 @@ function openBook(id){
  const canInspectRatings=!!(isCoOwner()||hasPerm("moderateCommunity")||hasPerm("membersManage"));
 
  const draw=()=>{
+  const rv=getRv();
   const myIdx=findMyExistingIdx();
   const mySavedScore=(myIdx>-1?rv[myIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
   const writtenRevs=rv.map((r,i)=>({r,i})).filter(({r})=>hasReviewContent(r.x));
@@ -3028,7 +3030,7 @@ function openBook(id){
    </div>
   </div>
   <h3>${tr("revs")} (${writtenRevs.length})</h3>${writtenRevs.map(({r,i})=>{
-   const canOwn=!!(user&&((r.uid&&r.uid===user.id)||r.u===user.name));
+   const canOwn=isMyReview(r);
    const isAnonRev=!!r.anon;
    const authorTag=isAnonRev?`<span style="font-weight:700;color:var(--muted);font-size:.84rem;padding:0 6px">🕶️ ${li===0?"አንባቢ (Anonymous)":"Anonymous Reader"}</span>`:`<button data-chat-u="${esc(r.uid||"")}" data-chat-n="${esc(r.u)}" style="border:none;padding:0 6px;font-weight:700;color:var(--gold);font-size:.85rem">👤 ${esc(r.u)} 💬</button>`;
    return `<div class="rev"><span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${stars(r.n)} <b style="font-size:.82rem;color:var(--ink)">${r.n}/10</b></span> ${authorTag}${formatPassagesHtml(r.x)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="${i}">👍 ${tr("help")} (${r.h})</button>${(canOwn||hasPerm("moderateCommunity"))?`<button data-ed-rev="${i}">✏️ ${tr("edit")}</button><button data-del-rev="${i}" style="color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}</div></div>`;
@@ -3121,36 +3123,59 @@ function openBook(id){
    if(!user)return need();
    if(rvUploading)return;
    if(!pick){$("#re").textContent=tr("e5");return}
+   const liveRv=getRv();
    const rx=packMediaBody($("#rt").value,draftImg,draftFit);
    const isWritten=hasReviewContent(rx);
    const useAnon=isWritten?!!draftAnon:true;
-   // Update existing entry if editing OR if user already left a star-only rating (prevents duplicate votes!)
-   const starOnlyIdx=(!isWritten&&editRevIdx===-1)?rv.findIndex(r=>((r.uid&&r.uid===user.id)||r.u===user.name)&&!hasReviewContent(r.x)):-1;
+   const subBtn=$("#sub");
+   if(subBtn){subBtn.disabled=true;subBtn.textContent="⏳ ..."}
+   // Update existing entry ONLY if editing or if THIS exact user_id already left a star-only rating
+   const starOnlyIdx=(!isWritten&&editRevIdx===-1)?liveRv.findIndex(r=>isMyReview(r)&&!hasReviewContent(r.x)):-1;
    const targetIdx=editRevIdx>-1?editRevIdx:starOnlyIdx;
-   if(targetIdx>-1&&rv[targetIdx]){
-    const target=rv[targetIdx];
+   if(targetIdx>-1&&liveRv[targetIdx]){
+    const target=liveRv[targetIdx];
+    const prevN=target.n,prevX=target.x,prevAnon=target.anon;
     target.n=pick;target.x=rx;target.anon=useAnon;
-    myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
-    recalc(b);saveMe();
     const packedMeta=packReviewMeta(rx,useAnon);
+    let saveErr="";
     if(SB&&target.id){
-     let up=await SB.from("reviews").update({stars:pick,body:packedMeta}).eq("id",target.id);
+     let up=await SB.from("reviews").update({stars:pick,body:packedMeta}).eq("id",target.id).select().maybeSingle();
      if(up&&up.error&&pick>5){
       const fbStars=Math.max(1,Math.min(5,Math.ceil(pick/2)));
-      up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(pick,packedMeta)}).eq("id",target.id);
+      up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(pick,packedMeta)}).eq("id",target.id).select().maybeSingle();
      }
-     if(up&&up.error)window.lastErr="reviews update: "+up.error.message;
-    }else saveRev(id,target);
-    editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftAnon=false;
+     if(up&&up.error)saveErr=up.error.message;
+    }else{
+     const sr=await saveRev(id,target);
+     if(sr&&sr.error)saveErr=sr.error;
+    }
+    if(saveErr){
+     target.n=prevN;target.x=prevX;target.anon=prevAnon;
+     window.lastErr="reviews update: "+saveErr;
+     if($("#re"))$("#re").textContent="⚠️ "+saveErr;
+     showToast("⚠️ "+saveErr,true,5000);
+     render();draw();return;
+    }
+    myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
+    recalc(b);saveMe();
+    editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftAnon=true;
     render();draw();
-    showToast(isWritten?(li===0?"✓ ግምገማዎ ተሻሽሏል!":"✓ Review updated!"):(li===0?`✓ ደረጃዎ (${pick}/10) በሚስጥር ተቀምጧል!`:`✓ Private rating (${pick}/10) saved!`));
+    showToast(isWritten?(li===0?"✓ ግምገማዎ ተሻሽሏል!":"✓ Review updated!"):(li===0?`✓ ደረጃዎ (${pick}/10) ተሻሽሏል!`:`✓ Private rating (${pick}/10) updated!`));
     return;
    }
    const newEntry={u:user.name,n:pick,x:rx,anon:useAnon,h:0,real:1,uid:user.id};
-   rv.unshift(newEntry);
+   liveRv.unshift(newEntry);
+   const sr=await saveRev(id,newEntry);
+   if(sr&&sr.error){
+    const rmI=liveRv.indexOf(newEntry);if(rmI>-1)liveRv.splice(rmI,1);
+    window.lastErr="reviews insert: "+sr.error;
+    if($("#re"))$("#re").textContent="⚠️ "+sr.error;
+    showToast("⚠️ "+sr.error,true,6000);
+    render();draw();return;
+   }
    myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
    if(!userProfile.memberSince)userProfile.memberSince=Date.now();
-   recalc(b);saveMe();saveRev(id,newEntry);
+   recalc(b);saveMe();
    if(draftShareFeed&&isWritten){
     const starTxt=`★ ${pick}/10 (${rateLabel10(pick)})`;
     const feedBody=packMediaBody(`${starTxt}
@@ -3161,7 +3186,7 @@ ${draftText.trim()}`.trim(),draftImg,draftFit);
     feed.unshift(it);
     if(SB)SB.from("posts").insert({user_name:authorLabel,body:feedBody,book_id:b.id}).select().single().then(x=>{if(x.data)it.i=x.data.id});
    }
-   draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftShareFeed=false;draftAnon=false;
+   draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftShareFeed=false;draftAnon=true;
    render();draw();
    showToast(isWritten?(li===0?"✓ ግምገማዎ ተልኳል!":"✓ Review posted!"):(li===0?`✓ ደረጃዎ (${pick}/10) በሚስጥር ተመዝግቧል!`:`✓ Private rating (${pick}/10) saved!`));
   };
@@ -3263,24 +3288,36 @@ function applySet(){
 function recalc(b){if(!b)return;const rv=(revs[b.id]||[]).filter(r=>r.real),r0=b.r0||(b.r0=[0,0]),n=rv.length,t=rv.reduce((a,r)=>a+r.n,0);b.r=[r0[1]+n?(r0[0]*r0[1]+t)/(r0[1]+n):0,r0[1]+n]}
 const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");m[path]=data;localStorage.setItem("adafrus_kv",JSON.stringify(m))}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
 async function saveBooks(withNotes=false){if(canEditContent()){await W("lib/books",{list:JSON.parse(JSON.stringify(books))});if(withNotes&&isCoOwner())await W("lib/notes",{list:notes.map(n=>({k:n.k,id:n.id}))})}}
-function saveRev(id,targetObj=null){
+async function saveRev(id,targetObj=null){
  if(SB){
-  const r=targetObj||revs[id][0];
+  const r=targetObj||(revs[id]&&revs[id][0]);
   if(r&&!r.id&&r.real){
    const bodyWithAnon=packReviewMeta(r.x,!!r.anon);
-   SB.from("reviews").insert({book_id:id,user_name:r.u,stars:r.n,body:bodyWithAnon}).select().single().then(async x=>{
-    if(x&&x.data){r.id=x.data.id;return}
+   try{
+    const x=await SB.from("reviews").insert({book_id:id,user_name:r.u,stars:r.n,body:bodyWithAnon}).select().single();
+    if(x&&x.data){r.id=x.data.id;return {ok:true,id:r.id}}
     if(x&&x.error&&r.n>5){
      const fbStars=Math.max(1,Math.min(5,Math.ceil(r.n/2)));
      const x2=await SB.from("reviews").insert({book_id:id,user_name:r.u,stars:fbStars,body:packFallback10(r.n,bodyWithAnon)}).select().single();
-     if(x2&&x2.data)r.id=x2.data.id;
-     else if(x2&&x2.error)window.lastErr="reviews insert: "+x2.error.message;
-    }else if(x&&x.error){window.lastErr="reviews insert: "+x.error.message}
-   });
+     if(x2&&x2.data){r.id=x2.data.id;return {ok:true,id:r.id}}
+     const errMsg=(x2&&x2.error&&x2.error.message)||"Failed to save rating";
+     window.lastErr="reviews insert: "+errMsg;
+     return {ok:false,error:errMsg};
+    }
+    if(x&&x.error){
+     window.lastErr="reviews insert: "+x.error.message;
+     return {ok:false,error:x.error.message};
+    }
+   }catch(e){
+    const msg=String(e&&e.message||e);
+    window.lastErr="reviews insert: "+msg;
+    return {ok:false,error:msg};
+   }
   }
-  return;
+  return {ok:true};
  }
- W("reviews/"+id,{list:revs[id]});
+ await W("reviews/"+id,{list:revs[id]});
+ return {ok:true};
 }
 function saveMe(){if(user&&user.id)W("data/users/"+user.id+"/me",{name:user.name,email:user.email||"",role:user.role,profile:userProfile,myRatings,mine,goal,isPremium,isMember,charityPlan,seen:notes.filter(n=>!n.u).map(n=>n.k+n.id)})}
 
@@ -5869,7 +5906,7 @@ async function loadExtraShared(){
   if(exRes&&exRes.error)window.lastErr="kv: "+exRes.error.message;
   applyKvMap(exMap);
   Object.keys(revs).forEach(k=>delete revs[k]);
-  (rv.data||[]).forEach(r=>{const u10=unpackReview10(r.stars,r.body);(revs[r.book_id]=revs[r.book_id]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,anon:!!u10.anon,h:r.helpful,real:1,uid:r.user_id})});
+  (rv.data||[]).forEach(r=>{const bid=Number(r.book_id)||r.book_id;const u10=unpackReview10(r.stars,r.body);(revs[bid]=revs[bid]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,anon:!!u10.anon,h:r.helpful,real:1,uid:r.user_id})});
   books.forEach(b=>{b.r0=[0,0];revs[b.id]=revs[b.id]||[];recalc(b)});
   feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:[]})));
   Object.keys(aw).forEach(k=>delete aw[k]);(vt.data||[]).forEach(r=>{aw[r.book_id]=Number(r.n)});
