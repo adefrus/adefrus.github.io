@@ -5055,32 +5055,7 @@ window.addEventListener("appinstalled",()=>{
  showToast(li===0?"🎉 አደፍርስ አፕ ተጭኗል!":"🎉 Adefrs app installed!");
 });
 window.addEventListener("offline",()=>showToast(li===0?"📡 ኢንተርኔት ተቋርጧል — ካሽ የተደረገ ዳታ እየታየ ነው":"📡 Offline — showing cached library",true,4000));
-window.addEventListener("online",()=>{showToast(li===0?"✓ ኢንተርኔት ተመልሷል":"✓ Back online",false,2400);hideNetBanner()});
-
-/* Weak / poor connection banner — shown as a subtle top bar; never hides book covers */
-function showNetBanner(level){
- let b=document.getElementById("net-banner");
- if(!b){b=document.createElement("div");b.id="net-banner";b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:14000;padding:5px 16px;font-size:.78rem;font-weight:700;text-align:center;pointer-events:none;transition:opacity .3s";document.body.appendChild(b)}
- if(level==="poor"){b.style.background="#B83B3B";b.style.color="#fff";b.textContent=li===0?"📡 ኢንተርኔት ደካማ ነው — ሥዕሎቹ ሊዘገዩ ይችላሉ":"📡 Poor connection — images may be slow"}
- else{b.style.background="#D99B26";b.style.color="#141000";b.textContent=li===0?"📡 ኢንተርኔቱ ቀርፋፋ ነው":"📡 Weak connection"}
- b.style.opacity="1";
-}
-function hideNetBanner(){
- const b=document.getElementById("net-banner");
- if(b){b.style.opacity="0";setTimeout(()=>{if(b.parentNode)b.parentNode.removeChild(b)},350)}
-}
-(function detectWeakConn(){
- const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
- if(!c)return;
- function check(){
-  const eff=c.effectiveType||"";
-  if(eff==="slow-2g"||eff==="2g")showNetBanner("poor");
-  else if(eff==="3g")showNetBanner("weak");
-  else hideNetBanner();
- }
- check();
- c.addEventListener("change",check);
-})();
+window.addEventListener("online",()=>showToast(li===0?"✓ ኢንተርኔት ተመልሷል":"✓ Back online",false,2400));
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
