@@ -45,19 +45,6 @@
   ]
 }
 </script>
-<script>
-/* Restore theme BEFORE first paint — avoids flash. Default: light. */
-(function(){
-  try{
-    var t=localStorage.getItem("adafrus_theme");
-    // If no saved preference, default to light
-    if(!t) t="light";
-    document.documentElement.setAttribute("data-theme", t);
-  }catch(e){
-    document.documentElement.setAttribute("data-theme","light");
-  }
-})();
-</script>
 <meta name="theme-color" content="#101626">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -637,10 +624,6 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 <dialog id="nt"><div class="dl" id="ntc"></div></dialog>
 <dialog id="imgModal"><div class="lb-wrap"><button class="lb-close" id="imgModalClose" aria-label="Close">✕</button><img id="imgModalPic" src="" alt=""></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="boot-veil">
-  <div class="bv-logo">አደፍርስ</div>
-  <div class="bv-spin"></div>
-</div>
 
 <script>
 const LC=["am","en","om","ti"];let li=0;
@@ -1004,16 +987,12 @@ async function recordMemberJoin(uObj){
    const t=String(m.email||"").trim().toLowerCase().replace(/^@/,"");
    return t&&(t===uEm||t===uNm);
   });
-  if(canEditContent()){
-   if(matchedTeam&&!matchedTeam._notified){
-    matchedTeam._notified=true;
-    notes.unshift({k:"nteam",name:uObj.name||uObj.email,u:1});
-    await W("lib/team",{list:TEAM});
-   }
-   await W("lib/members",{list:MEMBERS_LOG.slice(0,300)});
-  }else if(user&&user.id){
-   saveMe();
+  if(matchedTeam&&!matchedTeam._notified){
+   matchedTeam._notified=true;
+   notes.unshift({k:"nteam",name:uObj.name||uObj.email,u:1});
+   await W("lib/team",{list:TEAM});
   }
+  await W("lib/members",{list:MEMBERS_LOG.slice(0,300)});
  }catch(e){window.lastErr=String(e&&e.message||e)}
 }
 let EVENTS=[
@@ -1043,8 +1022,8 @@ function persistRememberChoice(flag,emailVal,provVal){
 try{
  const savedU=JSON.parse(localStorage.getItem("adafrus_user")||sessionStorage.getItem("adafrus_user")||"null");
  if(!window.supabase){user=savedU}
- else if(savedU){
-  const hasTok=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"))||Object.keys(sessionStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"));
+ else if(savedU&&rememberMe){
+  const hasTok=Object.keys(localStorage).some(k=>k.startsWith("sb-")&&k.endsWith("-auth-token"));
   if(hasTok){user=savedU;ME={id:savedU.id,name:savedU.name}}
  }
  const s=localStorage.getItem("adafrus_lang");if(s&&LC.includes(s))li=LC.indexOf(s);
@@ -1191,11 +1170,7 @@ try{COV_CACHE=JSON.parse(localStorage.getItem("adafrus_cov_cache")||"{}")}catch(
 try{BOOK_COVERS=JSON.parse(localStorage.getItem("adafrus_covers")||"{}")}catch(e){}
 const saveCovCache=()=>{try{localStorage.setItem("adafrus_cov_cache",JSON.stringify(COV_CACHE))}catch(e){}};
 const saveBookCovers=async()=>{
- try{
-  const slim={};
-  Object.entries(BOOK_COVERS||{}).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))slim[k]=v});
-  localStorage.setItem("adafrus_covers",JSON.stringify(slim));
- }catch(e){}
+ try{localStorage.setItem("adafrus_covers",JSON.stringify(BOOK_COVERS))}catch(e){}
  if(canEditContent()){await W("lib/covers",{map:BOOK_COVERS})}
 };
 
@@ -1840,7 +1815,7 @@ function editBook(id,sub,prefill=null){subMode=!!sub;
    if(b.e)COV_CACHE[b.e]=finalImg;
    if(b.t)COV_CACHE[b.t]=finalImg;
    saveCovCache();
-   try{const sc={};Object.entries(BOOK_COVERS).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))sc[k]=v});safeWriteCacheKey("adafrus_covers",JSON.stringify(sc))}catch(err){}
+   try{localStorage.setItem("adafrus_covers",JSON.stringify(BOOK_COVERS))}catch(err){}
   }
   const addToDropNow=pendingNewDropMode;
   pendingNewDropMode=false;
@@ -2837,9 +2812,9 @@ function editAuthorMeta(canon,ae){
   if(ownerUid&&!VER.includes(ownerUid)){VER=[...VER,ownerUid]}
   try{
    const kv=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
-   kv["lib/authors"]=stripDataUrlsForCache(AUTH_META)||AUTH_META;
-   if(booksUpdated)kv["lib/books"]=stripDataUrlsForCache({list:books});
-   safeWriteCacheKey("adafrus_kv",JSON.stringify(kv));
+   kv["lib/authors"]=AUTH_META;
+   if(booksUpdated)kv["lib/books"]={list:JSON.parse(JSON.stringify(books))};
+   localStorage.setItem("adafrus_kv",JSON.stringify(kv));
   }catch(err){}
   setModalEditing(false);
   render();
@@ -2937,11 +2912,10 @@ function openBook(id){
  const b=books.find(x=>x.id===id);if(!b)return;
  try{history.replaceState(null,"","#book/"+id)}catch(e){}
  const canonA=normAuthor(b.a);
- const getRv=()=>revs[id]||(revs[id]=[]);
- const isMyReview=r=>!!(user&&r&&(r.uid?String(r.uid)===String(user.id):r.u===user.name));
- const findMyExistingIdx=()=>user?getRv().findIndex(isMyReview):-1;
+ const rv=revs[id]||(revs[id]=[]);
+ const findMyExistingIdx=()=>user?rv.findIndex(r=>(r.uid&&r.uid===user.id)||r.u===user.name):-1;
  const initMyIdx=findMyExistingIdx();
- let pick=(initMyIdx>-1?getRv()[initMyIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
+ let pick=(initMyIdx>-1?rv[initMyIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
  let editRevIdx=-1,draftText="",draftImg="",draftFit="natural",draftImgStatus="",draftShareFeed=false,draftAnon=true,showHist=false,showAdmRatings=false,rvUploading=false;
  viewed=[id,...viewed.filter(x=>x!==id)].slice(0,8);
  const need=()=>{$("#bk").close();openLogin("in")};
@@ -2950,7 +2924,6 @@ function openBook(id){
  const canInspectRatings=!!(isCoOwner()||hasPerm("moderateCommunity")||hasPerm("membersManage"));
 
  const draw=()=>{
-  const rv=getRv();
   const myIdx=findMyExistingIdx();
   const mySavedScore=(myIdx>-1?rv[myIdx].n:(myRatings[id]&&myRatings[id].stars)||0);
   const writtenRevs=rv.map((r,i)=>({r,i})).filter(({r})=>hasReviewContent(r.x));
@@ -3055,7 +3028,7 @@ function openBook(id){
    </div>
   </div>
   <h3>${tr("revs")} (${writtenRevs.length})</h3>${writtenRevs.map(({r,i})=>{
-   const canOwn=isMyReview(r);
+   const canOwn=!!(user&&((r.uid&&r.uid===user.id)||r.u===user.name));
    const isAnonRev=!!r.anon;
    const authorTag=isAnonRev?`<span style="font-weight:700;color:var(--muted);font-size:.84rem;padding:0 6px">🕶️ ${li===0?"አንባቢ (Anonymous)":"Anonymous Reader"}</span>`:`<button data-chat-u="${esc(r.uid||"")}" data-chat-n="${esc(r.u)}" style="border:none;padding:0 6px;font-weight:700;color:var(--gold);font-size:.85rem">👤 ${esc(r.u)} 💬</button>`;
    return `<div class="rev"><span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">${stars(r.n)} <b style="font-size:.82rem;color:var(--ink)">${r.n}/10</b></span> ${authorTag}${formatPassagesHtml(r.x)}<div style="display:flex;gap:6px;flex-wrap:wrap"><button data-h="${i}">👍 ${tr("help")} (${r.h})</button>${(canOwn||hasPerm("moderateCommunity"))?`<button data-ed-rev="${i}">✏️ ${tr("edit")}</button><button data-del-rev="${i}" style="color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}</div></div>`;
@@ -3148,59 +3121,36 @@ function openBook(id){
    if(!user)return need();
    if(rvUploading)return;
    if(!pick){$("#re").textContent=tr("e5");return}
-   const liveRv=getRv();
    const rx=packMediaBody($("#rt").value,draftImg,draftFit);
    const isWritten=hasReviewContent(rx);
    const useAnon=isWritten?!!draftAnon:true;
-   const subBtn=$("#sub");
-   if(subBtn){subBtn.disabled=true;subBtn.textContent="⏳ ..."}
-   // Update existing entry ONLY if editing or if THIS exact user_id already left a star-only rating
-   const starOnlyIdx=(!isWritten&&editRevIdx===-1)?liveRv.findIndex(r=>isMyReview(r)&&!hasReviewContent(r.x)):-1;
+   // Update existing entry if editing OR if user already left a star-only rating (prevents duplicate votes!)
+   const starOnlyIdx=(!isWritten&&editRevIdx===-1)?rv.findIndex(r=>((r.uid&&r.uid===user.id)||r.u===user.name)&&!hasReviewContent(r.x)):-1;
    const targetIdx=editRevIdx>-1?editRevIdx:starOnlyIdx;
-   if(targetIdx>-1&&liveRv[targetIdx]){
-    const target=liveRv[targetIdx];
-    const prevN=target.n,prevX=target.x,prevAnon=target.anon;
+   if(targetIdx>-1&&rv[targetIdx]){
+    const target=rv[targetIdx];
     target.n=pick;target.x=rx;target.anon=useAnon;
-    const packedMeta=packReviewMeta(rx,useAnon);
-    let saveErr="";
-    if(SB&&target.id){
-     let up=await SB.from("reviews").update({stars:pick,body:packedMeta}).eq("id",target.id).select().maybeSingle();
-     if(up&&up.error&&pick>5){
-      const fbStars=Math.max(1,Math.min(5,Math.ceil(pick/2)));
-      up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(pick,packedMeta)}).eq("id",target.id).select().maybeSingle();
-     }
-     if(up&&up.error)saveErr=up.error.message;
-    }else{
-     const sr=await saveRev(id,target);
-     if(sr&&sr.error)saveErr=sr.error;
-    }
-    if(saveErr){
-     target.n=prevN;target.x=prevX;target.anon=prevAnon;
-     window.lastErr="reviews update: "+saveErr;
-     if($("#re"))$("#re").textContent="⚠️ "+saveErr;
-     showToast("⚠️ "+saveErr,true,5000);
-     render();draw();return;
-    }
     myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
     recalc(b);saveMe();
-    editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftAnon=true;
+    const packedMeta=packReviewMeta(rx,useAnon);
+    if(SB&&target.id){
+     let up=await SB.from("reviews").update({stars:pick,body:packedMeta}).eq("id",target.id);
+     if(up&&up.error&&pick>5){
+      const fbStars=Math.max(1,Math.min(5,Math.ceil(pick/2)));
+      up=await SB.from("reviews").update({stars:fbStars,body:packFallback10(pick,packedMeta)}).eq("id",target.id);
+     }
+     if(up&&up.error)window.lastErr="reviews update: "+up.error.message;
+    }else saveRev(id,target);
+    editRevIdx=-1;draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftAnon=false;
     render();draw();
-    showToast(isWritten?(li===0?"✓ ግምገማዎ ተሻሽሏል!":"✓ Review updated!"):(li===0?`✓ ደረጃዎ (${pick}/10) ተሻሽሏል!`:`✓ Private rating (${pick}/10) updated!`));
+    showToast(isWritten?(li===0?"✓ ግምገማዎ ተሻሽሏል!":"✓ Review updated!"):(li===0?`✓ ደረጃዎ (${pick}/10) በሚስጥር ተቀምጧል!`:`✓ Private rating (${pick}/10) saved!`));
     return;
    }
    const newEntry={u:user.name,n:pick,x:rx,anon:useAnon,h:0,real:1,uid:user.id};
-   liveRv.unshift(newEntry);
-   const sr=await saveRev(id,newEntry);
-   if(sr&&sr.error){
-    const rmI=liveRv.indexOf(newEntry);if(rmI>-1)liveRv.splice(rmI,1);
-    window.lastErr="reviews insert: "+sr.error;
-    if($("#re"))$("#re").textContent="⚠️ "+sr.error;
-    showToast("⚠️ "+sr.error,true,6000);
-    render();draw();return;
-   }
+   rv.unshift(newEntry);
    myRatings[id]={stars:pick,text:rx,date:fmtEthDate(Date.now())};
    if(!userProfile.memberSince)userProfile.memberSince=Date.now();
-   recalc(b);saveMe();
+   recalc(b);saveMe();saveRev(id,newEntry);
    if(draftShareFeed&&isWritten){
     const starTxt=`★ ${pick}/10 (${rateLabel10(pick)})`;
     const feedBody=packMediaBody(`${starTxt}
@@ -3211,7 +3161,7 @@ ${draftText.trim()}`.trim(),draftImg,draftFit);
     feed.unshift(it);
     if(SB)SB.from("posts").insert({user_name:authorLabel,body:feedBody,book_id:b.id}).select().single().then(x=>{if(x.data)it.i=x.data.id});
    }
-   draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftShareFeed=false;draftAnon=true;
+   draftText="";draftImg="";draftImgStatus="";draftFit="natural";draftShareFeed=false;draftAnon=false;
    render();draw();
    showToast(isWritten?(li===0?"✓ ግምገማዎ ተልኳል!":"✓ Review posted!"):(li===0?`✓ ደረጃዎ (${pick}/10) በሚስጥር ተመዝግቧል!`:`✓ Private rating (${pick}/10) saved!`));
   };
@@ -3311,50 +3261,26 @@ function applySet(){
  if(SET.cardBg)r.setProperty("--surface",SET.cardBg);
 }
 function recalc(b){if(!b)return;const rv=(revs[b.id]||[]).filter(r=>r.real),r0=b.r0||(b.r0=[0,0]),n=rv.length,t=rv.reduce((a,r)=>a+r.n,0);b.r=[r0[1]+n?(r0[0]*r0[1]+t)/(r0[1]+n):0,r0[1]+n]}
-function stripDataUrlsForCache(obj){
- try{
-  return JSON.parse(JSON.stringify(obj,(k,v)=>typeof v==="string"&&v.startsWith("data:")?"":v));
- }catch(e){return null}
-}
-function safeWriteCacheKey(key,valStr){
- try{
-  if(valStr.length>900000)return false;
-  localStorage.setItem(key,valStr);
-  return true;
- }catch(e){return false}
-}
-const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");const clean=stripDataUrlsForCache(data);if(clean!==null){m[path]=clean;safeWriteCacheKey("adafrus_kv",JSON.stringify(m))}}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
+const W=(path,data)=>{try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");m[path]=data;localStorage.setItem("adafrus_kv",JSON.stringify(m))}catch(e){}if(DB)return DB.doc(path).set(data).catch(e=>{window.lastErr=String(e&&e.message||e)});return Promise.resolve()};
 async function saveBooks(withNotes=false){if(canEditContent()){await W("lib/books",{list:JSON.parse(JSON.stringify(books))});if(withNotes&&isCoOwner())await W("lib/notes",{list:notes.map(n=>({k:n.k,id:n.id}))})}}
-async function saveRev(id,targetObj=null){
+function saveRev(id,targetObj=null){
  if(SB){
-  const r=targetObj||(revs[id]&&revs[id][0]);
+  const r=targetObj||revs[id][0];
   if(r&&!r.id&&r.real){
    const bodyWithAnon=packReviewMeta(r.x,!!r.anon);
-   try{
-    const x=await SB.from("reviews").insert({book_id:id,user_name:r.u,stars:r.n,body:bodyWithAnon}).select().single();
-    if(x&&x.data){r.id=x.data.id;return {ok:true,id:r.id}}
+   SB.from("reviews").insert({book_id:id,user_name:r.u,stars:r.n,body:bodyWithAnon}).select().single().then(async x=>{
+    if(x&&x.data){r.id=x.data.id;return}
     if(x&&x.error&&r.n>5){
      const fbStars=Math.max(1,Math.min(5,Math.ceil(r.n/2)));
      const x2=await SB.from("reviews").insert({book_id:id,user_name:r.u,stars:fbStars,body:packFallback10(r.n,bodyWithAnon)}).select().single();
-     if(x2&&x2.data){r.id=x2.data.id;return {ok:true,id:r.id}}
-     const errMsg=(x2&&x2.error&&x2.error.message)||"Failed to save rating";
-     window.lastErr="reviews insert: "+errMsg;
-     return {ok:false,error:errMsg};
-    }
-    if(x&&x.error){
-     window.lastErr="reviews insert: "+x.error.message;
-     return {ok:false,error:x.error.message};
-    }
-   }catch(e){
-    const msg=String(e&&e.message||e);
-    window.lastErr="reviews insert: "+msg;
-    return {ok:false,error:msg};
-   }
+     if(x2&&x2.data)r.id=x2.data.id;
+     else if(x2&&x2.error)window.lastErr="reviews insert: "+x2.error.message;
+    }else if(x&&x.error){window.lastErr="reviews insert: "+x.error.message}
+   });
   }
-  return {ok:true};
+  return;
  }
- await W("reviews/"+id,{list:revs[id]});
- return {ok:true};
+ W("reviews/"+id,{list:revs[id]});
 }
 function saveMe(){if(user&&user.id)W("data/users/"+user.id+"/me",{name:user.name,email:user.email||"",role:user.role,profile:userProfile,myRatings,mine,goal,isPremium,isMember,charityPlan,seen:notes.filter(n=>!n.u).map(n=>n.k+n.id)})}
 
@@ -5426,12 +5352,12 @@ function openMenu(){
  m.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=x.dataset.t;c();render()});
  m.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{gen=x.dataset.g;lang="";term="";tab="books";c();render()});
  m.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>{lang=x.dataset.l;gen="";term="";tab="books";c();render()});
- $("#mInb").onclick=()=>{c();openInbox()};if($("#mInstallPwa"))$("#mInstallPwa").onclick=()=>{c();triggerPwaInstall()};$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);const nxt=d?"light":"dark";r.dataset.theme=nxt;try{localStorage.setItem("adafrus_theme",nxt)}catch(_){}applySet();};
+ $("#mInb").onclick=()=>{c();openInbox()};if($("#mInstallPwa"))$("#mInstallPwa").onclick=()=>{c();triggerPwaInstall()};$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";applySet();};
  $("#mx").onclick=c;$("#mxTop").onclick=c;
  $("#menu").showModal();
 }
 $("#menuBtn").onclick=openMenu;
-$("#themeTopBtn").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);const nxt=d?"light":"dark";r.dataset.theme=nxt;try{localStorage.setItem("adafrus_theme",nxt)}catch(_){}applySet();};
+$("#themeTopBtn").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";applySet();};
 
 if($("#imgModalClose"))$("#imgModalClose").onclick=()=>$("#imgModal").close();
 ["menu","bk","login","nt","imgModal"].forEach(id=>{
@@ -5776,17 +5702,14 @@ function homeView(v){
  </button>`).join("")}</div>`}
 
  <!-- Upcoming Book Events Shelf -->
- ${SET.hideEv?"":`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px">
-  <h2 class="sec" style="margin:0;flex:1">📅 ${tr("events")}</h2>
-  <button data-go="events" style="padding:4px 12px;font-size:.8rem">${li===0?"ሁሉንም ይዩ →":"See All →"}</button>
- </div>
- <div style="display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:12px 0 10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent">
-  ${EVENTS.slice(0,6).map(ev=>`<div class="ev-card" style="min-width:260px;max-width:300px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px">
+ ${SET.hideEv?"":`<h2 class="sec">📅 ${tr("events")}</h2>
+ <div class="ev-grid">
+  ${EVENTS.slice(0,3).map(ev=>`<div class="ev-card">
    ${eventPosterHtml(ev)}
    <span class="ev-date">${evTypeLabel(ev.type)} · ${esc(ev.d)}</span>
-   <h3 style="font-size:.97rem;margin:6px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(li===0?ev.t:ev.e)}</h3>
+   <h3>${esc(li===0?ev.t:ev.e)}</h3>
    <div class="note">📍 ${esc(ev.loc)}</div>
-   <div style="margin-top:8px"><button data-go="events" style="padding:4px 12px;font-size:.82rem">Details &amp; RSVP →</button></div>
+   <div><button data-go="events" style="padding:4px 12px;font-size:.82rem">Details &amp; RSVP →</button></div>
   </div>`).join("")}
  </div>`}
 
@@ -5839,44 +5762,13 @@ function homeView(v){
 
 // ===== Shared database (Supabase) =====
 const SB_URL="https://igjiwfnlnvlrwwjevesn.supabase.co",SB_KEY="sb_publishable_1wo3z5Am8fbmpM1HsmAWmQ_w-bz2ps0";
-function evictBloatFromLocalStorage(){
- try{
-  ["adafrus_kv","adafrus_covers","adafrus_cov_cache","adafrus_kv_ver"].forEach(ck=>{
-   try{localStorage.removeItem(ck)}catch(_){}
-  });
- }catch(_){}
-}
-// Proactively clear oversized (>1.2MB) local cache on boot so Supabase Auth tokens ALWAYS have space
-try{
- const kvSz=(localStorage.getItem("adafrus_kv")||"").length;
- const cvSz=(localStorage.getItem("adafrus_covers")||"").length;
- if(kvSz+cvSz>1200000)evictBloatFromLocalStorage();
-}catch(_){}
 const sbAuthStorage={
- getItem:k=>{
-  try{
-   const v=localStorage.getItem(k);
-   if(v!==null)return v;
-  }catch(_){}
-  try{return sessionStorage.getItem(k)}catch(_){return null}
- },
- setItem:(k,v)=>{
-  const wantLocal=rememberMe||String(k).includes("code-verifier");
-  if(wantLocal){
-   try{localStorage.setItem(k,v);try{sessionStorage.setItem(k,v)}catch(_){};return}
-   catch(err){
-    // QuotaExceededError: free bloated image cache and retry so login NEVER gets lost on refresh!
-    evictBloatFromLocalStorage();
-    try{localStorage.setItem(k,v);try{sessionStorage.setItem(k,v)}catch(_){};return}
-    catch(_){}
-   }
-  }
-  try{sessionStorage.setItem(k,v)}catch(_){}
- },
- removeItem:k=>{
-  try{localStorage.removeItem(k)}catch(_){}
-  try{sessionStorage.removeItem(k)}catch(_){}
- }
+ getItem:k=>{try{return rememberMe?(localStorage.getItem(k)||sessionStorage.getItem(k)):(sessionStorage.getItem(k)||localStorage.getItem(k))}catch(e){return null}},
+ setItem:(k,v)=>{try{
+  if(rememberMe||String(k).includes("code-verifier")){localStorage.setItem(k,v);sessionStorage.removeItem(k)}
+  else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}
+ }catch(e){}},
+ removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}
 };
 let SB=null;
 try{
@@ -5904,11 +5796,18 @@ const LIVE_CACHE_VER="v2";
 function saveLiveCacheSnapshot(kvMap){
  try{
   const prev=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
-  const slimIncoming=stripDataUrlsForCache(kvMap)||{};
-  const next={...prev,...slimIncoming};
-  const str=JSON.stringify(next);
-  if(safeWriteCacheKey("adafrus_kv",str)){
-   try{localStorage.setItem("adafrus_kv_ver",LIVE_CACHE_VER)}catch(_){}
+  const next={...prev,...kvMap};
+  try{localStorage.setItem("adafrus_kv",JSON.stringify(next));localStorage.setItem("adafrus_kv_ver",LIVE_CACHE_VER)}
+  catch(quotaErr){
+   const slim={...next};
+   if(slim["lib/books"]&&Array.isArray(slim["lib/books"].list)){
+    slim["lib/books"]={list:slim["lib/books"].list.map(x=>x&&typeof x.img==="string"&&x.img.startsWith("data:")?{...x,img:""}:x)};
+   }
+   if(slim["lib/covers"]&&slim["lib/covers"].map){
+    const cm={};Object.entries(slim["lib/covers"].map).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))cm[k]=v});
+    slim["lib/covers"]={map:cm};
+   }
+   try{localStorage.setItem("adafrus_kv",JSON.stringify(slim));localStorage.setItem("adafrus_kv_ver",LIVE_CACHE_VER)}catch(_){}
   }
  }catch(e){}
 }
@@ -5917,11 +5816,7 @@ function applyKvMap(kvMap){
  const covObj=cvMapData&&typeof cvMapData==="object"?(cvMapData.map&&typeof cvMapData.map==="object"?cvMapData.map:cvMapData):null;
  if(covObj){
   BOOK_COVERS={...BOOK_COVERS,...covObj};
-  try{
-   const slimCov={};
-   Object.entries(BOOK_COVERS).forEach(([k,v])=>{if(typeof v==="string"&&!v.startsWith("data:"))slimCov[k]=v});
-   safeWriteCacheKey("adafrus_covers",JSON.stringify(slimCov));
-  }catch(e){}
+  try{localStorage.setItem("adafrus_covers",JSON.stringify(BOOK_COVERS))}catch(e){}
  }
  const rawBooksList=Array.isArray(b)?b:(b&&Array.isArray(b.list)?b.list:null);
  if(rawBooksList&&rawBooksList.length){
@@ -5974,7 +5869,7 @@ async function loadExtraShared(){
   if(exRes&&exRes.error)window.lastErr="kv: "+exRes.error.message;
   applyKvMap(exMap);
   Object.keys(revs).forEach(k=>delete revs[k]);
-  (rv.data||[]).forEach(r=>{const bid=Number(r.book_id)||r.book_id;const u10=unpackReview10(r.stars,r.body);(revs[bid]=revs[bid]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,anon:!!u10.anon,h:r.helpful,real:1,uid:r.user_id})});
+  (rv.data||[]).forEach(r=>{const u10=unpackReview10(r.stars,r.body);(revs[r.book_id]=revs[r.book_id]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,anon:!!u10.anon,h:r.helpful,real:1,uid:r.user_id})});
   books.forEach(b=>{b.r0=[0,0];revs[b.id]=revs[b.id]||[];recalc(b)});
   feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:[]})));
   Object.keys(aw).forEach(k=>delete aw[k]);(vt.data||[]).forEach(r=>{aw[r.book_id]=Number(r.n)});
@@ -5998,23 +5893,19 @@ function withNetTimeout(promiseOrThenable, ms=2200){
   new Promise(resolve=>setTimeout(()=>resolve({timedOut:true,data:null}),ms))
  ]);
 }
-let authHydratedUid="";
-let authRunSeq=0;
 async function afterAuth(ses,preCore){
- const seq=++authRunSeq;
  try{
-  const coreTask=preCore||withNetTimeout(fetchCoreKv(),4000);
-  if(ses&&ses.user){
+  const coreTask=preCore||withNetTimeout(fetchCoreKv(),2200);
+  if(ses){
    const u=ses.user,m=u.user_metadata||{};
-   const socialName=m.full_name||m.name||m.user_name||u.email||"Reader";
+   const socialName=m.full_name||m.name||m.user_name||u.email;
    const socialPic=m.avatar_url||m.picture||"";
-   ME={id:u.id,name:socialName};user={id:u.id,name:socialName,email:u.email||"",role:m.role||"reader"};
+   ME={id:u.id,name:socialName};user={id:u.id,name:socialName,email:u.email,role:m.role||"reader"};
    const [a,me,mv]=await Promise.all([
-    withNetTimeout(SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),3000),
-    withNetTimeout(DB.doc("data/users/"+u.id+"/me").get(),3000),
-    withNetTimeout(SB.from("votes").select("book_id").eq("year",2026).maybeSingle(),3000)
+    withNetTimeout(SB.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),2000),
+    withNetTimeout(DB.doc("data/users/"+u.id+"/me").get(),2000),
+    withNetTimeout(SB.from("votes").select("book_id").eq("year",2026).maybeSingle(),2000)
    ]);
-   if(seq!==authRunSeq)return;
    const uMail=String(u.email||"").trim().toLowerCase();isAdmin=!!(a&&a.data)||uMail==="amanuelytz@gmail.com"||uMail==="amanuelwhitez@gmail.com";if(a&&a.error)window.lastErr="admins: "+a.error.message;
    if(me&&me.exists){const d=me.data();if(d.name&&!m.name&&!m.full_name)user.name=d.name;mine=d.mine||{};goal=d.goal||12;isPremium=!!d.isPremium;isMember=!!d.isMember;if(d.charityPlan)charityPlan=d.charityPlan;if(d.myRatings)myRatings=d.myRatings;if(d.profile){userProfile={...userProfile,...d.profile};if(!userProfile.avatar&&socialPic)userProfile.avatar=socialPic;if(!userProfile.memberSince)userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now()}}
    else{userProfile.memberSince=u.created_at?new Date(u.created_at).getTime():Date.now();if(socialPic&&!userProfile.avatar)userProfile.avatar=socialPic}
@@ -6022,16 +5913,11 @@ async function afterAuth(ses,preCore){
     try{history.replaceState(null,"",location.pathname)}catch(_){}
    }
    try{
-    const uStr=JSON.stringify(user);
-    if(rememberMe){
-     try{localStorage.setItem("adafrus_user",uStr)}catch(_){evictBloatFromLocalStorage();try{localStorage.setItem("adafrus_user",uStr)}catch(__){}}
-    }
-    try{sessionStorage.setItem("adafrus_user",uStr)}catch(_){}
+    if(rememberMe){localStorage.setItem("adafrus_user",JSON.stringify(user));sessionStorage.removeItem("adafrus_user")}
+    else{sessionStorage.setItem("adafrus_user",JSON.stringify(user));localStorage.removeItem("adafrus_user")}
    }catch(e){}
-   authHydratedUid=String(u.id);
    myVote=(mv&&mv.data)?mv.data.book_id:null;
   }else{
-   authHydratedUid="";
    user=null;ME=null;isAdmin=false;isStaff=false;isPremium=false;isMember=false;mine={};myVote=null;
    try{localStorage.removeItem("adafrus_user");sessionStorage.removeItem("adafrus_user")}catch(e){}
   }
@@ -6086,7 +5972,8 @@ async function init(){
   }
   const handleSessionChange=async(ses,isFromOAuth=false)=>{
    const newUid=ses&&ses.user?String(ses.user.id):"";
-   if(newUid&&newUid===authHydratedUid){
+   const curUid=user?String(user.id||""):"";
+   if(newUid&&newUid===curUid&&bootHashReady){
     if(isFromOAuth&&!oauthToastShown){
      oauthToastShown=true;
      showToast(li===0?"✓ በስኬት ገብተዋል!":"✓ Signed in successfully!");
@@ -6104,42 +5991,38 @@ async function init(){
     showToast(li===0?"✓ በስኬት ገብተዋል!":"✓ Signed in successfully!");
    }
   };
-  // IMPORTANT: Never await Supabase calls synchronously inside onAuthStateChange (causes GoTrue Navigator Lock deadlock in supabase-js v2)
-  SB.auth.onAuthStateChange((ev,ses)=>{
+  SB.auth.onAuthStateChange(async(ev,ses)=>{
    if(ev==="TOKEN_REFRESHED")return;
    if(ev==="PASSWORD_RECOVERY"){
-    setTimeout(()=>openSetNewPasswordModal(),0);
+    openSetNewPasswordModal();
     return;
    }
    if(ev==="SIGNED_IN"||(ev==="INITIAL_SESSION"&&ses)){
-    const fromOAuth=oauthReturnPending||!!oauthCode||!!oauthAcc;
-    setTimeout(()=>{handleSessionChange(ses,fromOAuth).catch(()=>{})},0);
+    await handleSessionChange(ses,oauthReturnPending||!!oauthCode||!!oauthAcc);
    }else if(ev==="SIGNED_OUT"){
     oauthReturnPending=false;
-    setTimeout(()=>{
-     if($("#login")&&$("#login").open)$("#login").close();
-     afterAuth(null).catch(()=>{});
-    },0);
+    if($("#login")&&$("#login").open)$("#login").close();
+    await afterAuth(null);
    }
   });
-  const coreP=withNetTimeout(fetchCoreKv(),4000);
-  const sesTimeout=oauthReturnPending?12000:8000;
+  const coreP=withNetTimeout(fetchCoreKv(),2500);
+  const sesTimeout=oauthReturnPending?12000:4000;
   let r=await withNetTimeout(SB.auth.getSession(),sesTimeout);
   let activeSes=(r&&r.data&&r.data.session)||null;
   if(!activeSes&&oauthCode&&SB.auth.exchangeCodeForSession){
    try{
-    const ex=await withNetTimeout(SB.auth.exchangeCodeForSession(oauthCode),10000);
+    const ex=await withNetTimeout(SB.auth.exchangeCodeForSession(oauthCode),8000);
     if(ex&&ex.data&&ex.data.session)activeSes=ex.data.session;
     else if(ex&&ex.error){
-     const r2=await withNetTimeout(SB.auth.getSession(),4000);
+     const r2=await withNetTimeout(SB.auth.getSession(),3000);
      activeSes=(r2&&r2.data&&r2.data.session)||null;
-     if(!activeSes)showToast("⚠️ Login: "+ex.error.message,true,8000);
+     if(!activeSes)showToast("⚠️ Google login: "+ex.error.message,true,8000);
     }
    }catch(e){window.lastErr="oauth code: "+String(e&&e.message||e);showToast("⚠️ "+window.lastErr,true,7000)}
   }
   if(!activeSes&&oauthAcc&&oauthRef&&SB.auth.setSession){
    try{
-    const ss=await withNetTimeout(SB.auth.setSession({access_token:oauthAcc,refresh_token:oauthRef}),8000);
+    const ss=await withNetTimeout(SB.auth.setSession({access_token:oauthAcc,refresh_token:oauthRef}),6000);
     if(ss&&ss.data&&ss.data.session)activeSes=ss.data.session;
     else if(ss&&ss.error)showToast("⚠️ Login session: "+ss.error.message,true,8000);
    }catch(e){window.lastErr="oauth token: "+String(e&&e.message||e)}
@@ -6148,21 +6031,11 @@ async function init(){
   oauthReturnPending=false;
   if(isOAuthUrl()){try{history.replaceState(null,"",location.pathname)}catch(_){}}
   if(activeSes){
-   if(String(activeSes.user.id)!==authHydratedUid){
-    await afterAuth(activeSes,coreP);
-   }else{
-    await loadShared(coreP);
-    render();
-   }
+   await afterAuth(activeSes,coreP);
    if(wasOAuthReturn&&!oauthToastShown){
     oauthToastShown=true;
     showToast(li===0?"✓ በስኬት ገብተዋል!":"✓ Signed in successfully!");
    }
-  }else if(r&&r.timedOut&&user&&user.id){
-   // Never wipe a locally-restored login just because getSession timed out on a slow network
-   await loadShared(coreP);
-   applyHashRoute();bootHashReady=true;render();hideBootVeil();
-   loadExtraShared();
   }else{
    await afterAuth(null,coreP);
   }
@@ -6179,7 +6052,7 @@ async function init(){
 VIEWS.awards=v=>{const nom=books.filter(b=>!b.up&&(SB||aw[b.id]!==undefined)),c=b=>aw[b.id]||0,tot=nom.reduce((a,b)=>a+c(b),0)||1;
  v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div>${myVote?`<div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}%</small>`:""}</div>${myVote?(myVote===b.id?"✓":""):`<button class="gold" data-vt="${b.id}">${tr("vote")}</button>`}</div>`).join("")}${myVote?`<p>${tr("voted")}</p>`:""}`;
  v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{if(!user)return openLogin("in");const id=+x.dataset.vt;if(SB){const r=await SB.from("votes").insert({year:2026,book_id:id});if(r.error)return}myVote=id;aw[id]=(aw[id]||0)+1;render()})};
-function dbg(){if(location.hash!=="#debug")return;let d=$("#dbg");if(!d){d=document.createElement("div");d.id="dbg";d.style.cssText="position:fixed;top:0;left:0;right:0;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:99;white-space:pre-wrap";document.body.appendChild(d)}let lsTok=false,ssTok=false,lsBytes=0;try{Object.keys(localStorage).forEach(k=>{lsBytes+=(localStorage.getItem(k)||"").length;if(k.startsWith("sb-")&&k.endsWith("-auth-token"))lsTok=true});Object.keys(sessionStorage).forEach(k=>{if(k.startsWith("sb-")&&k.endsWith("-auth-token"))ssTok=true})}catch(_){}d.textContent="build:v8 | SB:"+!!SB+" | tok(ls/ss):"+lsTok+"/"+ssTok+" | lsKB:"+Math.round(lsBytes/1024)+" | user:"+(user?user.email||user.name:"none")+" | admin:"+isAdmin+" | books:"+books.length+" | err:"+(window.lastErr||"none")}
+function dbg(){if(location.hash!=="#debug")return;let d=$("#dbg");if(!d){d=document.createElement("div");d.id="dbg";d.style.cssText="position:fixed;top:0;left:0;right:0;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:99;white-space:pre-wrap";document.body.appendChild(d)}d.textContent="SB:"+!!SB+" | user:"+(user?user.email:"none")+" | admin:"+isAdmin+" | prem:"+isPremium+" | books:"+books.length+" | err:"+(window.lastErr||"none")}
 function hideBootVeil(){
  const v=document.getElementById("boot-veil");
  if(v&&v.parentNode)v.parentNode.removeChild(v);
