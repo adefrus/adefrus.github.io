@@ -1199,6 +1199,37 @@ const saveBookCovers=async()=>{
  if(canEditContent()){await W("lib/covers",{map:BOOK_COVERS})}
 };
 
+const IMAGEKIT_PUBLIC_KEY="public_0zoyEbhVUQX7JMI8jbhnCFDC8Ds=";
+const IMAGEKIT_URL_ENDPOINT="https://ik.imagekit.io/bwt5lvpdl";
+
+async function uploadToImageKit(blob,fileName,folder){
+ try{
+  const authRes=await fetch("/imagekit-auth");
+  if(!authRes.ok){window.lastStorageHint="auth endpoint returned "+authRes.status;return ""}
+  const auth=await authRes.json();
+  if(auth.error){window.lastStorageHint=auth.error;return ""}
+
+  const fd=new FormData();
+  fd.append("file",blob,fileName);
+  fd.append("fileName",fileName);
+  fd.append("folder","/"+(folder||"covers"));
+  fd.append("publicKey",IMAGEKIT_PUBLIC_KEY);
+  fd.append("signature",auth.signature);
+  fd.append("expire",auth.expire);
+  fd.append("token",auth.token);
+  fd.append("useUniqueFileName","false");
+
+  const up=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:fd});
+  const data=await up.json();
+  if(up.ok&&data.url)return data.url;
+  window.lastStorageHint=(data&&data.message)||("upload failed "+up.status);
+  return "";
+ }catch(err){
+  window.lastStorageHint=String(err&&err.message||err);
+  return "";
+ }
+}
+
 async function uploadMediaFile(file,folder="covers",maxW=1080,onPreview=null,quality=0.88){
  if(!file)return "";
  return new Promise(resolve=>{
@@ -1217,20 +1248,18 @@ async function uploadMediaFile(file,folder="covers",maxW=1080,onPreview=null,qua
     ctx.drawImage(im,0,0,c.width,c.height);
     const dataUrl=c.toDataURL("image/jpeg",quality);
     if(onPreview)onPreview(dataUrl);
-    if(!SB||!user){resolve(dataUrl);return}
     c.toBlob(async blob=>{
      if(!blob){resolve(dataUrl);return}
      try{
       const uidPart=(user&&user.id)||"anon";
-      const filePath=`${folder}/${uidPart}_${Date.now()}_${Math.random().toString(36).slice(2,7)}.jpg`;
-      const up=await SB.storage.from("media").upload(filePath,blob,{contentType:"image/jpeg",upsert:true});
-      if(!up.error){
-       const pub=SB.storage.from("media").getPublicUrl(filePath);
-       if(pub&&pub.data&&pub.data.publicUrl){resolve(pub.data.publicUrl);return}
-      }else{
-       window.lastStorageHint=up.error.message;
-      }
-     }catch(err){window.lastStorageHint=String(err&&err.message||err)}
+      const fileName=`${folder}_${uidPart}_${Date.now()}_${Math.random().toString(36).slice(2,7)}.jpg`;
+      const url=await uploadToImageKit(blob,fileName,folder);
+      if(url){resolve(url);return}
+      showToast(li===0?"⚠️ ፎቶ መጫን አልተሳካም":"⚠️ Cover upload failed",true,5000);
+     }catch(err){
+      window.lastStorageHint=String(err&&err.message||err);
+      showToast((li===0?"⚠️ ስህተት፦ ":"⚠️ Error: ")+window.lastStorageHint,true,6000);
+     }
      resolve(dataUrl);
     },"image/jpeg",quality);
    };
