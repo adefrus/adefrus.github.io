@@ -45,6 +45,19 @@
   ]
 }
 </script>
+<script>
+/* Restore theme BEFORE first paint — avoids flash. Default: light. */
+(function(){
+  try{
+    var t=localStorage.getItem("adafrus_theme");
+    // If no saved preference, default to light
+    if(!t) t="light";
+    document.documentElement.setAttribute("data-theme", t);
+  }catch(e){
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
 <meta name="theme-color" content="#101626">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -624,6 +637,10 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 <dialog id="nt"><div class="dl" id="ntc"></div></dialog>
 <dialog id="imgModal"><div class="lb-wrap"><button class="lb-close" id="imgModalClose" aria-label="Close">✕</button><img id="imgModalPic" src="" alt=""></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="boot-veil">
+  <div class="bv-logo">አደፍርስ</div>
+  <div class="bv-spin"></div>
+</div>
 
 <script>
 const LC=["am","en","om","ti"];let li=0;
@@ -5038,7 +5055,32 @@ window.addEventListener("appinstalled",()=>{
  showToast(li===0?"🎉 አደፍርስ አፕ ተጭኗል!":"🎉 Adefrs app installed!");
 });
 window.addEventListener("offline",()=>showToast(li===0?"📡 ኢንተርኔት ተቋርጧል — ካሽ የተደረገ ዳታ እየታየ ነው":"📡 Offline — showing cached library",true,4000));
-window.addEventListener("online",()=>showToast(li===0?"✓ ኢንተርኔት ተመልሷል":"✓ Back online",false,2400));
+window.addEventListener("online",()=>{showToast(li===0?"✓ ኢንተርኔት ተመልሷል":"✓ Back online",false,2400);hideNetBanner()});
+
+/* Weak / poor connection banner — shown as a subtle top bar; never hides book covers */
+function showNetBanner(level){
+ let b=document.getElementById("net-banner");
+ if(!b){b=document.createElement("div");b.id="net-banner";b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:14000;padding:5px 16px;font-size:.78rem;font-weight:700;text-align:center;pointer-events:none;transition:opacity .3s";document.body.appendChild(b)}
+ if(level==="poor"){b.style.background="#B83B3B";b.style.color="#fff";b.textContent=li===0?"📡 ኢንተርኔት ደካማ ነው — ሥዕሎቹ ሊዘገዩ ይችላሉ":"📡 Poor connection — images may be slow"}
+ else{b.style.background="#D99B26";b.style.color="#141000";b.textContent=li===0?"📡 ኢንተርኔቱ ቀርፋፋ ነው":"📡 Weak connection"}
+ b.style.opacity="1";
+}
+function hideNetBanner(){
+ const b=document.getElementById("net-banner");
+ if(b){b.style.opacity="0";setTimeout(()=>{if(b.parentNode)b.parentNode.removeChild(b)},350)}
+}
+(function detectWeakConn(){
+ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(!c)return;
+ function check(){
+  const eff=c.effectiveType||"";
+  if(eff==="slow-2g"||eff==="2g")showNetBanner("poor");
+  else if(eff==="3g")showNetBanner("weak");
+  else hideNetBanner();
+ }
+ check();
+ c.addEventListener("change",check);
+})();
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
@@ -5409,12 +5451,12 @@ function openMenu(){
  m.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=x.dataset.t;c();render()});
  m.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{gen=x.dataset.g;lang="";term="";tab="books";c();render()});
  m.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>{lang=x.dataset.l;gen="";term="";tab="books";c();render()});
- $("#mInb").onclick=()=>{c();openInbox()};if($("#mInstallPwa"))$("#mInstallPwa").onclick=()=>{c();triggerPwaInstall()};$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";applySet();};
+ $("#mInb").onclick=()=>{c();openInbox()};if($("#mInstallPwa"))$("#mInstallPwa").onclick=()=>{c();triggerPwaInstall()};$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);const nxt=d?"light":"dark";r.dataset.theme=nxt;try{localStorage.setItem("adafrus_theme",nxt)}catch(_){}applySet();};
  $("#mx").onclick=c;$("#mxTop").onclick=c;
  $("#menu").showModal();
 }
 $("#menuBtn").onclick=openMenu;
-$("#themeTopBtn").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark";applySet();};
+$("#themeTopBtn").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);const nxt=d?"light":"dark";r.dataset.theme=nxt;try{localStorage.setItem("adafrus_theme",nxt)}catch(_){}applySet();};
 
 if($("#imgModalClose"))$("#imgModalClose").onclick=()=>$("#imgModal").close();
 ["menu","bk","login","nt","imgModal"].forEach(id=>{
@@ -5759,14 +5801,17 @@ function homeView(v){
  </button>`).join("")}</div>`}
 
  <!-- Upcoming Book Events Shelf -->
- ${SET.hideEv?"":`<h2 class="sec">📅 ${tr("events")}</h2>
- <div class="ev-grid">
-  ${EVENTS.slice(0,3).map(ev=>`<div class="ev-card">
+ ${SET.hideEv?"":`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px">
+  <h2 class="sec" style="margin:0;flex:1">📅 ${tr("events")}</h2>
+  <button data-go="events" style="padding:4px 12px;font-size:.8rem">${li===0?"ሁሉንም ይዩ →":"See All →"}</button>
+ </div>
+ <div style="display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:12px 0 10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent">
+  ${EVENTS.slice(0,6).map(ev=>`<div class="ev-card" style="min-width:260px;max-width:300px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px">
    ${eventPosterHtml(ev)}
    <span class="ev-date">${evTypeLabel(ev.type)} · ${esc(ev.d)}</span>
-   <h3>${esc(li===0?ev.t:ev.e)}</h3>
+   <h3 style="font-size:.97rem;margin:6px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(li===0?ev.t:ev.e)}</h3>
    <div class="note">📍 ${esc(ev.loc)}</div>
-   <div><button data-go="events" style="padding:4px 12px;font-size:.82rem">Details &amp; RSVP →</button></div>
+   <div style="margin-top:8px"><button data-go="events" style="padding:4px 12px;font-size:.82rem">Details &amp; RSVP →</button></div>
   </div>`).join("")}
  </div>`}
 
