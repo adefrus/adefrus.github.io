@@ -5781,8 +5781,8 @@ function homeView(v){
 
   ${SET.hideDrops?"":`<div class="upnext-box" id="upnBox">
    <h3><span>🔥 ${tr("upnext")}</span><span style="font-size:.75rem;color:var(--muted)">${li===0?"አዲስ & ተወዳጅ":"New & Trending"}</span></h3>
-   <div class="upn-list" id="upnList" style="scroll-snap-type:x mandatory;display:flex;overflow-x:auto;gap:10px;-webkit-overflow-scrolling:touch">
-    ${feat.map((b,i)=>`<button data-f="${i}" class="un ${i===fi%feat.length?"on":""}" style="scroll-snap-align:start;flex:none">${cover(b,"",true)}<div><strong>${esc(bt(b))}</strong><small>${esc(ba(b))}</small><small style="color:var(--gold)">★ ${avg(b)}</small></div></button>`).join("")}
+   <div class="upn-list" id="upnList" style="${feat.length>1?"display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch":""}">
+    ${feat.map((b,i)=>`<button data-f="${i}" class="un ${i===fi%feat.length?"on":""}" style="${feat.length>1?"scroll-snap-align:start;flex:none;width:170px":""}">${cover(b,"",true)}<div><strong>${esc(bt(b))}</strong><small>${esc(ba(b))}</small><small style="color:var(--gold)">★ ${avg(b)}</small></div></button>`).join("")}
    </div>
   </div>`}
  </section>`:""}
