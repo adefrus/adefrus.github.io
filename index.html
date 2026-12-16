@@ -1435,6 +1435,7 @@ function syncTabHash(){
 }
 function render(){
  try{
+  if(tab!=="home")stopFeatAuto();
   syncTabHash();
   document.documentElement.lang=LC[li];$("#lg").value=LC[li];document.title=tr("logo");
   $("#logo").textContent=(SET.name||tr("logo")).replace(/አደፍሪስ/g,"አደፍርስ").replace(/Adefris/g,"Adefrs");chrome();nav();dbg();$("#foot").innerHTML=`${esc(tr("note"))} ${SET.hideBeta?"":`<span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--gold)">🧪 Public Beta / Test Build</span>`}`;
@@ -4990,6 +4991,14 @@ create policy "Admins and Team manage lib/*" on public.kv
  }
 }
 let VER=[],subMode=false,fi=0,viewed=[];
+let featAutoTimer=null,featAutoCount=0;
+function startFeatAuto(len){
+ stopFeatAuto();
+ if(!len||len<2)return;
+ featAutoTimer=setInterval(()=>{fi=(fi+1)%len;render()},4500);
+}
+function stopFeatAuto(){if(featAutoTimer){clearInterval(featAutoTimer);featAutoTimer=null}}
+function pauseFeatAutoThenResume(len){stopFeatAuto();clearTimeout(window.__featResumeT);window.__featResumeT=setTimeout(()=>startFeatAuto(len),9000)}
 function loadLocal(){try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
  if(m["lib/books"]&&Array.isArray(m["lib/books"].list))books.splice(0,books.length,...m["lib/books"].list.map(b=>({...b,a:normAuthor(b.a)})));
  if(m["lib/notes"]&&Array.isArray(m["lib/notes"].list))notes.splice(0,notes.length,...m["lib/notes"].list.map(n=>({...n,u:0})));
@@ -5498,6 +5507,7 @@ function authorStats(){
 }
 
 let feedDraftText="",feedDraftBook=0,feedDraftImg="",feedDraftFit="natural",feedDraftImgStatus="",feedUploading=false;
+let myLikes=new Set();
 const postH=p=>{
  const b=books.find(x=>x.id===p.b);
  const replies=p.c||[];
@@ -5510,7 +5520,7 @@ const postH=p=>{
   ${formatPassagesHtml(p.t)}
   ${b?`<div style="margin:6px 0 8px"><button data-id="${b.id}" style="padding:4px 11px;font-size:.8rem;background:var(--surface2)">📖 ${esc(bt(b))}</button></div>`:""}
   <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-   <button data-lk="${p.i}" style="padding:3px 11px;font-size:.82rem">❤ ${p.l}</button>
+   <button data-lk="${p.i}" style="padding:3px 11px;font-size:.82rem${(user&&myLikes.has(String(p.i)))?";background:var(--gold);color:#141000;border-color:var(--gold)":""}">❤ ${p.l}</button>
    <button data-rep-toggle="${p.i}" style="padding:3px 11px;font-size:.82rem">💬 Reply (${replies.length})</button>
    ${(canOwn||hasPerm("moderateCommunity"))?`<button data-edit-post="${p.i}" style="padding:3px 10px;font-size:.78rem">✏️ ${tr("edit")}</button><button data-del-post="${p.i}" style="padding:3px 10px;font-size:.78rem;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}
   </div>
@@ -5638,11 +5648,51 @@ document.addEventListener("click",async e=>{
  const g=e.target.closest("[data-go]");if(g){tab=g.dataset.go;render();return}
  const ch=e.target.closest("[data-chat-n]");if(ch){openChat(ch.dataset.chatU,ch.dataset.chatN);return}
  const rt=e.target.closest("[data-rep-toggle]");if(rt){const b=document.getElementById("repBox-"+rt.dataset.repToggle);if(b)b.style.display=b.style.display==="flex"?"none":"flex";return}
- const rs=e.target.closest("[data-rep-send]");if(rs){if(!user)return openLogin("in");const id=rs.dataset.repSend;const inp=document.getElementById("repIn-"+id);const txt=inp&&inp.value.trim();if(!txt)return;const p=feed.find(x=>x.i==id);if(p){p.c=p.c||[];p.c.push({u:user.name,x:txt});render()}return}
+ const rs=e.target.closest("[data-rep-send]");if(rs){
+  if(!user)return openLogin("in");
+  const id=rs.dataset.repSend;const inp=document.getElementById("repIn-"+id);const txt=inp&&inp.value.trim();if(!txt)return;
+  const p=feed.find(x=>x.i==id);if(!p)return;
+  p.c=p.c||[];
+  const tempReply={u:user.name,x:txt};
+  p.c.push(tempReply);
+  if(inp)inp.value="";
+  render();
+  if(SB&&typeof p.i==="string"){
+   try{
+    const r=await SB.from("post_comments").insert({post_id:String(p.i),user_id:user.id,user_name:user.name,body:txt}).select().single();
+    if(r.error){
+     const idx=p.c.indexOf(tempReply);if(idx>-1)p.c.splice(idx,1);
+     showToast(li===0?"⚠️ ሪፕላይ አልተሳካም":"⚠️ Reply failed to save",true,3000);render();
+    }
+   }catch(err){
+    const idx=p.c.indexOf(tempReply);if(idx>-1)p.c.splice(idx,1);
+    showToast(li===0?"⚠️ ሪፕላይ አልተሳካም":"⚠️ Reply failed to save",true,3000);render();
+   }
+  }
+  return;
+ }
  const zm=e.target.closest("[data-zoom-img]");if(zm){openPhotoLightbox(zm.dataset.zoomImg);return}
  const ep=e.target.closest("[data-edit-post]");if(ep){openEditPostModal(ep.dataset.editPost);return}
  const dp=e.target.closest("[data-del-post]");if(dp){const pid=dp.dataset.delPost;const idx=feed.findIndex(x=>String(x.i)===String(pid));if(idx>-1){const p=feed[idx];const canOwn=!!(user&&((p.uid&&p.uid===user.id)||p.u===user.name));if(hasPerm("moderateCommunity")||canOwn){feed.splice(idx,1);if(SB&&typeof pid==="string"&&pid.includes("-"))await SB.from("posts").delete().eq("id",pid);render()}}return}
- const k=e.target.closest("[data-lk]");if(k){const p=feed.find(x=>x.i==k.dataset.lk);if(p){p.l++;if(SB&&typeof p.i==="string")SB.rpc("bump_like",{pid:p.i});render()}}
+ const k=e.target.closest("[data-lk]");if(k){
+  if(!user)return openLogin("in");
+  const pid=k.dataset.lk;const p=feed.find(x=>x.i==pid);if(!p)return;
+  const wasLiked=myLikes.has(String(pid));
+  if(wasLiked){myLikes.delete(String(pid));p.l=Math.max(0,(p.l||0)-1)}else{myLikes.add(String(pid));p.l=(p.l||0)+1}
+  render();
+  if(SB&&typeof p.i==="string"){
+   try{
+    const r=await SB.rpc("toggle_like",{pid:p.i});
+    if(r.error){
+     if(wasLiked){myLikes.add(String(pid));p.l=(p.l||0)+1}else{myLikes.delete(String(pid));p.l=Math.max(0,(p.l||0)-1)}
+     showToast(li===0?"⚠️ ላይክ አልተሳካም":"⚠️ Like failed",true,3000);render();
+    }else if(typeof r.data==="number"){p.l=r.data;render()}
+   }catch(err){
+    if(wasLiked){myLikes.add(String(pid));p.l=(p.l||0)+1}else{myLikes.delete(String(pid));p.l=Math.max(0,(p.l||0)-1)}
+    render();
+   }
+  }
+ }
 });
 
 function nav(){const it=[["home","🏠"],["books","📚"],["events","📅"],["authors","✍️"]].concat(canEditContent()?[["admin","⚙️"]]:[]);
@@ -5729,10 +5779,10 @@ function homeView(v){
    <button class="bk" data-id="${f.id}" aria-label="${esc(bt(f))}">${cover(f,"",true)}</button>
   </div>
 
-  ${SET.hideDrops?"":`<div class="upnext-box">
+  ${SET.hideDrops?"":`<div class="upnext-box" id="upnBox">
    <h3><span>🔥 ${tr("upnext")}</span><span style="font-size:.75rem;color:var(--muted)">${li===0?"አዲስ & ተወዳጅ":"New & Trending"}</span></h3>
-   <div class="upn-list">
-    ${feat.map((b,i)=>`<button data-f="${i}" class="un ${i===fi%feat.length?"on":""}">${cover(b,"",true)}<div><strong>${esc(bt(b))}</strong><small>${esc(ba(b))}</small><small style="color:var(--gold)">★ ${avg(b)}</small></div></button>`).join("")}
+   <div class="upn-list" id="upnList" style="scroll-snap-type:x mandatory;display:flex;overflow-x:auto;gap:10px;-webkit-overflow-scrolling:touch">
+    ${feat.map((b,i)=>`<button data-f="${i}" class="un ${i===fi%feat.length?"on":""}" style="scroll-snap-align:start;flex:none">${cover(b,"",true)}<div><strong>${esc(bt(b))}</strong><small>${esc(ba(b))}</small><small style="color:var(--gold)">★ ${avg(b)}</small></div></button>`).join("")}
    </div>
   </div>`}
  </section>`:""}
@@ -5855,7 +5905,20 @@ function homeView(v){
  ${SET.hideRecent?"":rowH("recent",rv)}`;
 
  bindCards(v);
- v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;render()});
+ v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;pauseFeatAutoThenResume(feat.length);render()});
+ if(feat.length>1){
+  startFeatAuto(feat.length);
+  const upnList=$("#upnList");
+  if(upnList){
+   let touchStartX=0;
+   upnList.addEventListener("touchstart",e=>{touchStartX=e.touches[0].clientX;pauseFeatAutoThenResume(feat.length)},{passive:true});
+   upnList.addEventListener("touchend",e=>{
+    const dx=e.changedTouches[0].clientX-touchStartX;
+    if(Math.abs(dx)>40){fi=dx<0?(fi+1)%feat.length:(fi-1+feat.length)%feat.length;render()}
+   },{passive:true});
+   upnList.addEventListener("scroll",()=>pauseFeatAutoThenResume(feat.length),{passive:true});
+  }
+ }else{stopFeatAuto()}
  const gBtn=$("#homeGenresToggle"),gPan=$("#homeGenresPanel"),gCls=$("#homeGenresClose");
  if(gBtn&&gPan){
   gBtn.onclick=()=>{const o=gPan.classList.toggle("open");gBtn.classList.toggle("open",o);gBtn.textContent=`🏷️ ${tr("allg")} ${o?"▴":"▾"}`};
@@ -5992,11 +6055,13 @@ function fetchCoreKv(){
 }
 async function loadExtraShared(){
  try{
-  const [exRes,rv,fp,vt]=await Promise.all([
+  const [exRes,rv,fp,vt,cm,lk]=await Promise.all([
    SB.from("kv").select("path,data").in("path",EXTRA_KV_PATHS),
    SB.from("reviews").select("*").order("created",{ascending:false}),
    SB.from("posts").select("*").order("created",{ascending:false}).limit(50),
-   SB.rpc("vote_totals",{y:2026})
+   SB.rpc("vote_totals",{y:2026}),
+   SB.from("post_comments").select("*").order("created",{ascending:true}),
+   user?SB.from("post_likes").select("post_id").eq("user_id",user.id):Promise.resolve({data:[]})
   ]);
   const exMap={};
   (exRes&&exRes.data||[]).forEach(row=>{if(row&&row.path)exMap[row.path]=row.data});
@@ -6005,7 +6070,10 @@ async function loadExtraShared(){
   Object.keys(revs).forEach(k=>delete revs[k]);
   (rv.data||[]).forEach(r=>{const bid=Number(r.book_id)||r.book_id;const u10=unpackReview10(r.stars,r.body);(revs[bid]=revs[bid]||[]).push({id:r.id,u:r.user_name,n:u10.n,x:u10.x,anon:!!u10.anon,h:r.helpful,real:1,uid:r.user_id})});
   books.forEach(b=>{b.r0=[0,0];revs[b.id]=revs[b.id]||[];recalc(b)});
-  feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:[]})));
+  const commentsByPost={};
+  (cm&&cm.data||[]).forEach(c=>{const pid=String(c.post_id);(commentsByPost[pid]=commentsByPost[pid]||[]).push({u:c.user_name,x:c.body})});
+  feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:commentsByPost[String(p.id)]||[]})));
+  myLikes=new Set((lk&&lk.data||[]).map(r=>String(r.post_id)));
   Object.keys(aw).forEach(k=>delete aw[k]);(vt.data||[]).forEach(r=>{aw[r.book_id]=Number(r.n)});
   if(Object.keys(exMap).length)saveLiveCacheSnapshot(exMap);
   if(!modalEditing)render();
