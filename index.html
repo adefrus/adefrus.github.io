@@ -6221,6 +6221,7 @@ function hasV2LiveCache(){
  }catch(e){return false}
 }
 loadLocal();
+try{const _s=localStorage.getItem("adafrus_lang");if(_s&&LC.includes(_s))li=LC.indexOf(_s);}catch(_){}
 applyHashRoute();
 bootHashReady=true;
 render();
