@@ -210,6 +210,24 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .upnext-box h3{font-size:.98rem;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
 .upn-list{display:grid;gap:8px;flex:1}
 .un{display:flex;gap:12px;text-align:left;border-radius:12px;border:1px solid transparent;background:var(--surface2);padding:8px 10px;align-items:center;width:100%}
+.upn-row-wrap{position:relative;display:flex;align-items:center;gap:8px}
+.upn-row{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;flex:1;padding:8px 2px 10px}
+.upn-row::-webkit-scrollbar{display:none}
+.upn-card{flex:none;width:114px;text-align:left;border-radius:13px;border:none;background:transparent;padding:0;cursor:pointer;position:relative;transition:transform .25s ease,filter .25s ease;filter:saturate(.82) brightness(.92)}
+.upn-card:hover{transform:translateY(-5px) rotate(-1deg);filter:saturate(1) brightness(1)}
+.upn-card.on{filter:saturate(1.08) brightness(1.04);transform:translateY(-7px) scale(1.035)}
+.upn-card .cover{width:114px;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:box-shadow .25s ease}
+.upn-card.on .cover{box-shadow:0 10px 26px -6px rgba(217,155,38,.55),0 0 0 2px var(--gold)}
+.upn-card .cov-txt b{font-size:.74rem;line-height:1.2}
+.upn-card .cov-txt span{font-size:.64rem}
+.upn-rank{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#141000;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3;font-family:Georgia,serif}
+.upn-rating{display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--gold);margin-top:6px;padding:0 1px;font-weight:600}
+.upn-arrow{flex:none;width:30px;height:46px;border-radius:15px;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--gold);cursor:pointer;z-index:2;transition:all .2s ease}
+.upn-arrow::before{content:"";position:absolute;width:3px;height:14px;background:var(--gold);border-radius:2px;opacity:.5}
+.upn-arrow:disabled{opacity:.25;cursor:default}
+.upn-arrow:disabled::before{opacity:0}
+.upn-arrow:hover:not(:disabled){background:var(--gold);color:#141000;transform:scale(1.08)}
+.upn-position{font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
 .un.on{border-color:var(--gold);background:var(--surface)}
 .un .cover{width:44px;flex:none;padding:0;border-radius:6px;box-shadow:none}
 .un .cover .cov-txt,.un .cover .badge{display:none}
@@ -1435,7 +1453,6 @@ function syncTabHash(){
 }
 function render(){
  try{
-  if(tab!=="home")stopFeatAuto();
   syncTabHash();
   document.documentElement.lang=LC[li];$("#lg").value=LC[li];document.title=tr("logo");
   $("#logo").textContent=(SET.name||tr("logo")).replace(/አደፍሪስ/g,"አደፍርስ").replace(/Adefris/g,"Adefrs");chrome();nav();dbg();$("#foot").innerHTML=`${esc(tr("note"))} ${SET.hideBeta?"":`<span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--gold)">🧪 Public Beta / Test Build</span>`}`;
@@ -4991,14 +5008,6 @@ create policy "Admins and Team manage lib/*" on public.kv
  }
 }
 let VER=[],subMode=false,fi=0,viewed=[];
-let featAutoTimer=null,featAutoCount=0;
-function startFeatAuto(len){
- stopFeatAuto();
- if(!len||len<2)return;
- featAutoTimer=setInterval(()=>{fi=(fi+1)%len;render()},4500);
-}
-function stopFeatAuto(){if(featAutoTimer){clearInterval(featAutoTimer);featAutoTimer=null}}
-function pauseFeatAutoThenResume(len){stopFeatAuto();clearTimeout(window.__featResumeT);window.__featResumeT=setTimeout(()=>startFeatAuto(len),9000)}
 function loadLocal(){try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
  if(m["lib/books"]&&Array.isArray(m["lib/books"].list))books.splice(0,books.length,...m["lib/books"].list.map(b=>({...b,a:normAuthor(b.a)})));
  if(m["lib/notes"]&&Array.isArray(m["lib/notes"].list))notes.splice(0,notes.length,...m["lib/notes"].list.map(n=>({...n,u:0})));
@@ -5779,10 +5788,14 @@ function homeView(v){
    <button class="bk" data-id="${f.id}" aria-label="${esc(bt(f))}">${cover(f,"",true)}</button>
   </div>
 
-  ${SET.hideDrops?"":`<div class="upnext-box" id="upnBox">
-   <h3><span>🔥 ${tr("upnext")}</span><span style="font-size:.75rem;color:var(--muted)">${li===0?"አዲስ & ተወዳጅ":"New & Trending"}</span></h3>
-   <div class="upn-list" id="upnList" style="${feat.length>1?"display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch":""}">
-    ${feat.map((b,i)=>`<button data-f="${i}" class="un ${i===fi%feat.length?"on":""}" style="${feat.length>1?"scroll-snap-align:start;flex:none;width:170px":""}">${cover(b,"",true)}<div><strong>${esc(bt(b))}</strong><small>${esc(ba(b))}</small><small style="color:var(--gold)">★ ${avg(b)}</small></div></button>`).join("")}
+  ${SET.hideDrops?"":`<div class="upnext-box">
+   <h3><span>🔥 ${tr("upnext")}</span><span class="upn-position">${li===0?`ገፅ ${(fi%feat.length)+1} ከ ${feat.length}`:`Page ${(fi%feat.length)+1} of ${feat.length}`}</span></h3>
+   <div class="upn-row-wrap">
+    <button class="upn-arrow" id="upnPrev" aria-label="prev">‹</button>
+    <div class="upn-row" id="upnRow">
+     ${feat.map((b,i)=>`<button data-f="${i}" class="upn-card ${i===fi%feat.length?"on":""}">${i<3?`<span class="upn-rank">${["🥇","🥈","🥉"][i]}</span>`:""}${cover(b,"",true)}<span class="upn-rating">★ ${avg(b)}</span></button>`).join("")}
+    </div>
+    <button class="upn-arrow" id="upnNext" aria-label="next">›</button>
    </div>
   </div>`}
  </section>`:""}
@@ -5905,20 +5918,21 @@ function homeView(v){
  ${SET.hideRecent?"":rowH("recent",rv)}`;
 
  bindCards(v);
- v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;pauseFeatAutoThenResume(feat.length);render()});
- if(feat.length>1){
-  startFeatAuto(feat.length);
-  const upnList=$("#upnList");
-  if(upnList){
-   let touchStartX=0;
-   upnList.addEventListener("touchstart",e=>{touchStartX=e.touches[0].clientX;pauseFeatAutoThenResume(feat.length)},{passive:true});
-   upnList.addEventListener("touchend",e=>{
-    const dx=e.changedTouches[0].clientX-touchStartX;
-    if(Math.abs(dx)>40){fi=dx<0?(fi+1)%feat.length:(fi-1+feat.length)%feat.length;render()}
-   },{passive:true});
-   upnList.addEventListener("scroll",()=>pauseFeatAutoThenResume(feat.length),{passive:true});
+ v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;render()});
+ {
+  const row=$("#upnRow"),prevBtn=$("#upnPrev"),nextBtn=$("#upnNext");
+  if(row&&prevBtn&&nextBtn){
+   const scrollAmt=()=>{const c=row.querySelector(".upn-card");return c?c.offsetWidth+10:120};
+   prevBtn.onclick=()=>row.scrollBy({left:-scrollAmt()*2,behavior:"smooth"});
+   nextBtn.onclick=()=>row.scrollBy({left:scrollAmt()*2,behavior:"smooth"});
+   const updateArrows=()=>{
+    prevBtn.disabled=row.scrollLeft<=4;
+    nextBtn.disabled=row.scrollLeft>=row.scrollWidth-row.clientWidth-4;
+   };
+   row.addEventListener("scroll",updateArrows,{passive:true});
+   updateArrows();
   }
- }else{stopFeatAuto()}
+ }
  const gBtn=$("#homeGenresToggle"),gPan=$("#homeGenresPanel"),gCls=$("#homeGenresClose");
  if(gBtn&&gPan){
   gBtn.onclick=()=>{const o=gPan.classList.toggle("open");gBtn.classList.toggle("open",o);gBtn.textContent=`🏷️ ${tr("allg")} ${o?"▴":"▾"}`};
