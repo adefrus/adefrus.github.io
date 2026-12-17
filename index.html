@@ -175,7 +175,8 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .chips button.on{background:var(--hero);color:#FFFFFF;border-color:var(--hero);font-weight:600}
 
 /* Clean Editorial Spotlight + Up Next Hero (No childish frames) */
-.imdb-hero{display:grid;grid-template-columns:2.1fr 1fr;gap:16px;margin-top:16px;align-items:stretch;min-height:clamp(320px,48vh,480px)}
+.imdb-hero{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.imdb-hero .spot{min-height:clamp(280px,38vh,400px)}
 .spot{--spot-blur:28px;--spot-op:.55;position:relative;overflow:hidden;border-radius:18px;color:var(--ink);background:linear-gradient(135deg,var(--surface),var(--surface2) 92%);border:1px solid var(--line);padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:1fr clamp(132px,14vw,196px);gap:clamp(16px,2.5vw,28px);align-items:center;box-shadow:0 12px 28px rgba(13,18,31,.1)}
 .spot>.spot-art-bg{position:absolute;inset:-32px;width:calc(100% + 64px);height:calc(100% + 64px);object-fit:cover;object-position:center top;filter:blur(var(--spot-blur,28px)) saturate(1.35) contrast(1.05);transform:scale(1.18);opacity:var(--spot-op,.45);pointer-events:none;z-index:0}
 .spot>.spot-art-veil{position:absolute;inset:0;background:linear-gradient(115deg,rgba(246,245,242,.88) 0%,rgba(255,255,255,.76) 55%,rgba(236,234,228,.86) 100%);pointer-events:none;z-index:0}
@@ -206,7 +207,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .dots button{width:30px;height:5px;padding:0;border-radius:9px;border:none;background:rgba(255,255,255,.28)}
 .dots button.on{background:var(--gold);width:50px}
 
-.upnext-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.upnext-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-start;align-self:start;height:auto}
 .upnext-box h3{font-size:.98rem;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
 .upn-list{display:grid;gap:8px;flex:1}
 .un{display:flex;gap:12px;text-align:left;border-radius:12px;border:1px solid transparent;background:var(--surface2);padding:8px 10px;align-items:center;width:100%}
