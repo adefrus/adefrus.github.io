@@ -1484,6 +1484,7 @@ function render(){
   if(tab==="home"){homeView(v);clearTimeout(window._hydT);window._hydT=setTimeout(hydrateVisibleCovers,1800);return}
   if(VIEWS[tab]){VIEWS[tab](v);return}
   if(tab==="profile"){profileView(v);return}
+  if(tab==="userprofile"){publicProfileView(v);return}
   if(tab==="studio"){studioView(v);return}
   if(tab==="soon"){soonView(v);return}
   if(tab==="events"){eventsView(v);return}
@@ -5011,6 +5012,13 @@ create policy "Admins and Team manage lib/*" on public.kv
  }
 }
 let VER=[],subMode=false,fi=0,viewed=[];
+let heroAutoTimer=null;
+function startHeroAuto(len){
+ if(heroAutoTimer)clearInterval(heroAutoTimer);
+ heroAutoTimer=null;
+ if(!len||len<2)return;
+ heroAutoTimer=setInterval(()=>{if(tab==="home"){fi=(fi+1)%len;render()}},5000);
+}
 function loadLocal(){try{const m=JSON.parse(localStorage.getItem("adafrus_kv")||"{}");
  if(m["lib/books"]&&Array.isArray(m["lib/books"].list))books.splice(0,books.length,...m["lib/books"].list.map(b=>({...b,a:normAuthor(b.a)})));
  if(m["lib/notes"]&&Array.isArray(m["lib/notes"].list))notes.splice(0,notes.length,...m["lib/notes"].list.map(n=>({...n,u:0})));
@@ -5155,6 +5163,30 @@ function memberDurationInfo(msTs){
  return {label,badge,sinceStr};
 }
 
+function publicProfileView(v){
+ const uid=viewProfileUid;
+ if(!uid){v.innerHTML=`<div class="panel"><p class="note">${li===0?"ተጠቃሚ አልተገኘም":"User not found"}</p></div>`;return}
+ if(user&&uid===user.id){profileView(v);return}
+ const theirPosts=feed.filter(p=>p.uid===uid);
+ const name=(theirPosts[0]&&theirPosts[0].u)||"User";
+ const isFollowing=myFollowing.has(uid);
+ const followerCount=(window.__followerCounts&&window.__followerCounts[uid])||"";
+ v.innerHTML=`
+ <div class="panel" style="margin-top:16px">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+   <div class="av" style="margin:0;width:78px;height:78px;font-size:1.7rem;background:var(--hero)">${esc((name||"U").charAt(0))}</div>
+   <div style="flex:1;min-width:180px">
+    <h2 style="font-size:1.4rem;font-family:Georgia,'Noto Serif Ethiopic',serif;margin:0">${esc(name)}</h2>
+    <div class="note" style="margin-top:3px">${theirPosts.length} ${li===0?"ልጥፎች":"posts"}</div>
+   </div>
+     ${user&&uid?`<button data-follow="${esc(uid)}" class="${isFollowing?"":"gold"}">${isFollowing?(li===0?"✓ እየተከተሉ ነው":"✓ Following"):(li===0?"+ ተከተል":"+ Follow")}</button>`:""}
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px;padding:16px 16px 4px">
+  <h3 style="margin-bottom:10px">✍️ ${li===0?"ልጥፎች":"Posts"}</h3>
+  ${theirPosts.length?theirPosts.map(postH).join(""):`<p class="note">${li===0?"ምንም ልጥፍ የለም":"No posts yet"}</p>`}
+ </div>`;
+}
 function profileView(v){
  if(!user){v.innerHTML=`<div class="panel"><h2>👤 ${tr("profile")}</h2><p>${tr("loginfirst")}</p><button class="primary" id="prLg">${tr("login")}</button></div>`;$("#prLg").onclick=()=>openLogin("in");return}
  if(!userProfile.memberSince)userProfile.memberSince=Date.now();
@@ -5226,6 +5258,7 @@ function profileView(v){
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
     <div><label>Display Name</label><input id="pName" value="${esc(user.name||"")}" placeholder="Your name" style="width:100%"></div>
     <div><label>City / Location</label><input id="pCity" value="${esc(userProfile.city||"")}" placeholder="e.g. Addis Ababa" style="width:100%"></div>
+    <div><label>${li===0?"የፕሮፋይል ታይነት":"Profile Visibility"}</label><select id="pVisibility" style="width:100%"><option value="public"${userProfile.isPrivate?"":" selected"}>${li===0?"🌍 ፐብሊክ":"🌍 Public"}</option><option value="private"${userProfile.isPrivate?" selected":""}>${li===0?"🔒 ፕራይቬት":"🔒 Private"}</option></select></div>
    </div>
    <label>Bio / About Me</label>
    <textarea id="pBio" rows="2" placeholder="Tell readers what books or poems you enjoy...">${esc(userProfile.bio||"")}</textarea>
@@ -5346,7 +5379,8 @@ function profileView(v){
    avatarRatio:curAvR,avatarPos:curAvP,
    coverRatio:curCvR,coverPos:curCvP,
    bio:$("#pBio").value.trim(),
-   city:$("#pCity").value.trim()
+   city:$("#pCity").value.trim(),
+   isPrivate:$("#pVisibility")?$("#pVisibility").value==="private":!!userProfile.isPrivate
   };
   try{(rememberMe?localStorage:sessionStorage).setItem("adafrus_user",JSON.stringify(user))}catch(e){}
   if(SB)try{await SB.auth.updateUser({data:{name:nName}})}catch(e){}
@@ -5531,6 +5565,8 @@ function authorStats(){
 
 let feedDraftText="",feedDraftBook=0,feedDraftImg="",feedDraftFit="natural",feedDraftImgStatus="",feedUploading=false;
 let myLikes=new Set();
+let myFollowing=new Set();
+let viewProfileUid=null;
 const postH=p=>{
  const b=books.find(x=>x.id===p.b);
  const replies=p.c||[];
@@ -5541,7 +5577,7 @@ const postH=p=>{
   <div class="post-author-row">
    ${avatarHtml}
    <div style="flex:1;min-width:0">
-    <button data-chat-u="${esc(p.uid||"")}" data-chat-n="${esc(p.u)}" class="post-author-name">${esc(p.u)}</button>
+    <button data-view-profile="${esc(p.uid||"")}" data-vp-n="${esc(p.u)}" class="post-author-name">${esc(p.u)}</button>
     <div class="post-meta">${esc(p.d)}</div>
    </div>
   </div>
@@ -5675,6 +5711,22 @@ document.addEventListener("click",async e=>{
  const a=e.target.closest("[data-ta]");if(a){openAuthor(a.dataset.ta);return}
  const g=e.target.closest("[data-go]");if(g){tab=g.dataset.go;render();return}
  const ch=e.target.closest("[data-chat-n]");if(ch){openChat(ch.dataset.chatU,ch.dataset.chatN);return}
+ const vp=e.target.closest("[data-view-profile]");if(vp){const uid=vp.dataset.viewProfile;if(!uid){return}viewProfileUid=uid;tab="userprofile";render();scrollTo(0,0);return}
+ const fw=e.target.closest("[data-follow]");if(fw){
+  if(!user)return openLogin("in");
+  const target=fw.dataset.follow;
+  const wasFollowing=myFollowing.has(target);
+  if(wasFollowing)myFollowing.delete(target);else myFollowing.add(target);
+  render();
+  if(SB){
+   try{
+    const r=await SB.rpc("toggle_follow",{target});
+    if(r.error){if(wasFollowing)myFollowing.add(target);else myFollowing.delete(target);render();showToast(li===0?"⚠️ አልተሳካም":"⚠️ Failed",true,3000)}
+    else render();
+   }catch(err){if(wasFollowing)myFollowing.add(target);else myFollowing.delete(target);render()}
+  }
+  return;
+ }
  const rt=e.target.closest("[data-rep-toggle]");if(rt){const b=document.getElementById("repBox-"+rt.dataset.repToggle);if(b)b.style.display=b.style.display==="flex"?"none":"flex";return}
  const rs=e.target.closest("[data-rep-send]");if(rs){
   if(!user)return openLogin("in");
@@ -5933,7 +5985,8 @@ function homeView(v){
  ${SET.hideRecent?"":rowH("recent",rv)}`;
 
  bindCards(v);
- v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;render()});
+ v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;render();startHeroAuto(feat.length)});
+ startHeroAuto(feat.length);
  const gBtn=$("#homeGenresToggle"),gPan=$("#homeGenresPanel"),gCls=$("#homeGenresClose");
  if(gBtn&&gPan){
   gBtn.onclick=()=>{const o=gPan.classList.toggle("open");gBtn.classList.toggle("open",o);gBtn.textContent=`🏷️ ${tr("allg")} ${o?"▴":"▾"}`};
@@ -6070,13 +6123,14 @@ function fetchCoreKv(){
 }
 async function loadExtraShared(){
  try{
-  const [exRes,rv,fp,vt,cm,lk]=await Promise.all([
+  const [exRes,rv,fp,vt,cm,lk,fl]=await Promise.all([
    SB.from("kv").select("path,data").in("path",EXTRA_KV_PATHS),
    SB.from("reviews").select("*").order("created",{ascending:false}),
    SB.from("posts").select("*").order("created",{ascending:false}).limit(50),
    SB.rpc("vote_totals",{y:2026}),
    SB.from("post_comments").select("*").order("created",{ascending:true}),
-   user?SB.from("post_likes").select("post_id").eq("user_id",user.id):Promise.resolve({data:[]})
+   user?SB.from("post_likes").select("post_id").eq("user_id",user.id):Promise.resolve({data:[]}),
+   user?SB.from("follows").select("following_id").eq("follower_id",user.id):Promise.resolve({data:[]})
   ]);
   const exMap={};
   (exRes&&exRes.data||[]).forEach(row=>{if(row&&row.path)exMap[row.path]=row.data});
@@ -6089,6 +6143,7 @@ async function loadExtraShared(){
   (cm&&cm.data||[]).forEach(c=>{const pid=String(c.post_id);(commentsByPost[pid]=commentsByPost[pid]||[]).push({u:c.user_name,x:c.body})});
   feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:commentsByPost[String(p.id)]||[]})));
   myLikes=new Set((lk&&lk.data||[]).map(r=>String(r.post_id)));
+  myFollowing=new Set((fl&&fl.data||[]).map(r=>String(r.following_id)));
   Object.keys(aw).forEach(k=>delete aw[k]);(vt.data||[]).forEach(r=>{aw[r.book_id]=Number(r.n)});
   if(Object.keys(exMap).length)saveLiveCacheSnapshot(exMap);
   if(!modalEditing)render();
