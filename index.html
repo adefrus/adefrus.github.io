@@ -175,8 +175,9 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .chips button.on{background:var(--hero);color:#FFFFFF;border-color:var(--hero);font-weight:600}
 
 /* Clean Editorial Spotlight + Up Next Hero (No childish frames) */
-.imdb-hero{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
-.imdb-hero .spot{min-height:clamp(280px,38vh,400px)}
+.imdb-hero{display:grid;grid-template-columns:2.3fr 1fr;gap:16px;margin-top:16px}
+.imdb-hero .spot{min-height:clamp(340px,52vh,520px)}
+@media (max-width:860px){.imdb-hero{grid-template-columns:1fr}}
 .spot{--spot-blur:28px;--spot-op:.55;position:relative;overflow:hidden;border-radius:18px;color:var(--ink);background:linear-gradient(135deg,var(--surface),var(--surface2) 92%);border:1px solid var(--line);padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:1fr clamp(132px,14vw,196px);gap:clamp(16px,2.5vw,28px);align-items:center;box-shadow:0 12px 28px rgba(13,18,31,.1)}
 .spot>.spot-art-bg{position:absolute;inset:-32px;width:calc(100% + 64px);height:calc(100% + 64px);object-fit:cover;object-position:center top;filter:blur(var(--spot-blur,28px)) saturate(1.35) contrast(1.05);transform:scale(1.18);opacity:var(--spot-op,.45);pointer-events:none;z-index:0}
 .spot>.spot-art-veil{position:absolute;inset:0;background:linear-gradient(115deg,rgba(246,245,242,.88) 0%,rgba(255,255,255,.76) 55%,rgba(236,234,228,.86) 100%);pointer-events:none;z-index:0}
@@ -207,29 +208,17 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .dots button{width:30px;height:5px;padding:0;border-radius:9px;border:none;background:rgba(255,255,255,.28)}
 .dots button.on{background:var(--gold);width:50px}
 
-.upnext-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-start;align-self:start;height:auto}
-.upnext-box h3{font-size:.98rem;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
-.upn-list{display:grid;gap:8px;flex:1}
-.un{display:flex;gap:12px;text-align:left;border-radius:12px;border:1px solid transparent;background:var(--surface2);padding:8px 10px;align-items:center;width:100%}
-.upn-row-wrap{position:relative;display:flex;align-items:center;gap:8px}
-.upn-row{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;flex:1;padding:8px 2px 10px}
-.upn-row::-webkit-scrollbar{display:none}
-.upn-card{flex:none;width:114px;text-align:left;border-radius:13px;border:none;background:transparent;padding:0;cursor:pointer;position:relative;transition:transform .25s ease,filter .25s ease;filter:saturate(.82) brightness(.92)}
-.upn-card:hover{transform:translateY(-5px) rotate(-1deg);filter:saturate(1) brightness(1)}
-.upn-card.on{filter:saturate(1.08) brightness(1.04);transform:translateY(-7px) scale(1.035)}
-.upn-card .cover{width:114px;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:box-shadow .25s ease}
-.upn-card.on .cover{box-shadow:0 10px 26px -6px rgba(217,155,38,.55),0 0 0 2px var(--gold)}
-.upn-card .cov-txt b{font-size:.74rem;line-height:1.2}
-.upn-card .cov-txt span{font-size:.64rem}
-.upn-rank{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#141000;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3;font-family:Georgia,serif}
-.upn-rating{display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--gold);margin-top:6px;padding:0 1px;font-weight:600}
-.upn-arrow{flex:none;width:30px;height:46px;border-radius:15px;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--gold);cursor:pointer;z-index:2;transition:all .2s ease}
-.upn-arrow::before{content:"";position:absolute;width:3px;height:14px;background:var(--gold);border-radius:2px;opacity:.5}
-.upn-arrow:disabled{opacity:.25;cursor:default}
-.upn-arrow:disabled::before{opacity:0}
-.upn-arrow:hover:not(:disabled){background:var(--gold);color:#141000;transform:scale(1.08)}
-.upn-position{font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.upnext-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-height:clamp(340px,52vh,520px);max-height:clamp(340px,52vh,520px)}
+.upnext-box h3{font-size:.98rem;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.upn-list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;scrollbar-width:thin}
+.un{display:flex;gap:10px;text-align:left;border-radius:12px;border:1px solid transparent;background:var(--surface2);padding:7px;align-items:center;width:100%;transition:background .18s ease,border-color .18s ease}
+.un:hover{background:var(--surface)}
 .un.on{border-color:var(--gold);background:var(--surface)}
+.un .cover{width:46px;flex:none;border-radius:6px}
+.un>div{min-width:0;flex:1}
+.un strong{display:block;font-size:.84rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.un small{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upn-position{font-family:Georgia,serif;font-style:italic;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
 .un .cover{width:44px;flex:none;padding:0;border-radius:6px;box-shadow:none}
 .un .cover .cov-txt,.un .cover .badge{display:none}
 .un strong{display:block;font-size:.92rem;line-height:1.25}
@@ -315,7 +304,20 @@ dialog#menu{margin:0;height:100%;max-height:100%;width:290px;max-width:84vw;bord
 .form{display:grid;gap:8px}
 .form label{font-size:.85rem;color:var(--muted);font-weight:600}
 
-.post{border-top:1px solid var(--line);padding:12px 0}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;transition:border-color .18s ease}
+.post:hover{border-color:var(--gold)}
+.post-author-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.post-author-row img,.post-author-row .post-avatar-fallback{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.post-author-name{font-weight:700;font-size:.92rem;color:var(--text);border:none;background:none;padding:0;cursor:pointer}
+.post-meta{font-size:.76rem;color:var(--muted);margin-top:1px}
+.post-body{font-family:Georgia,"Noto Serif Ethiopic",serif;font-size:1.02rem;line-height:1.65;color:var(--text);margin:10px 0}
+.post-actions-row{display:flex;gap:16px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.post-action-btn{display:flex;align-items:center;gap:5px;border:none;background:none;padding:4px 2px;font-size:.84rem;color:var(--muted);cursor:pointer;transition:color .15s ease}
+.post-action-btn:hover{color:var(--gold)}
+.post-action-btn.liked{color:var(--gold);font-weight:600}
+.post-replies{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:9px}
+.post-reply-row{display:flex;gap:8px;font-size:.86rem;align-items:baseline}
+.post-reply-row b{color:var(--gold);flex:none}
 .post:first-of-type{border-top:none;padding-top:0}
 .post p{margin:6px 0}
 .vbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
@@ -5187,13 +5189,24 @@ function profileView(v){
      ${userProfile.avatar?`<img id="profAvImg" src="${esc(userProfile.avatar)}" alt="${esc(user.name)}" style="object-position:${esc(avP)}" data-zoom-img="${esc(userProfile.avatar)}" onerror="this.remove()">`:""}
     </div>
     <div style="flex:1;min-width:200px;padding-top:54px">
-     <h2 style="font-size:1.45rem">${esc(user.name)} <span class="pill-tag pill-wait">${esc(md.badge)}</span> ${isCoOwner()?'<span class="pill-tag pill-wait">👑 Admin</span>':isStaff?'<span class="pill-tag pill-ok">Team 🛠️</span>':""} ${isPremium?'<span class="pill-tag pill-wait">Premium ⭐</span>':""} ${chActive?'<span class="pill-tag pill-ok">🤝 Charity</span>':""}</h2>
-     <div class="note">${esc(md.label)} · Since ${esc(md.sinceStr)} ${userProfile.city?`· 📍 ${esc(userProfile.city)}`:""}</div>
+     <h2 style="font-size:1.6rem;font-family:Georgia,'Noto Serif Ethiopic',serif;font-weight:800;margin:0">${esc(user.name)}</h2>
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">${isCoOwner()?'<span class="pill-tag pill-wait">👑 Admin</span>':isStaff?'<span class="pill-tag pill-ok">Team 🛠️</span>':""} ${isPremium?'<span class="pill-tag pill-wait">Premium ⭐</span>':""} ${chActive?'<span class="pill-tag pill-ok">🤝 Charity</span>':""}</div>
+     <div class="note" style="margin-top:4px">${esc(md.label)} · Since ${esc(md.sinceStr)} ${userProfile.city?`· 📍 ${esc(userProfile.city)}`:""}</div>
     </div>
+   </div>
+   <div style="display:flex;gap:22px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)">
+    <div><b style="font-size:1.1rem">${myPosts.length}</b> <span class="note" style="font-size:.8rem">${li===0?"ልጥፎች":"Posts"}</span></div>
+    <div><b style="font-size:1.1rem">${ratedEntries.length}</b> <span class="note" style="font-size:.8rem">${li===0?"ግምገማዎች":"Reviews"}</span></div>
+    <div><b style="font-size:1.1rem">${myBookIds.length}</b> <span class="note" style="font-size:.8rem">${li===0?"መዝገብ":"Library"}</span></div>
    </div>
    ${userProfile.bio?`<p style="margin:4px 0 0">${esc(userProfile.bio)}</p>`:`<p class="note" style="margin:4px 0 0">${li===0?"ከታች የፕሮፋይል ፎቶዎን፣ ሽፋንዎን እና መግለጫዎን ያስተካክሉ።":"Add a bio, profile photo, and cover background below."}</p>`}
   </div>
  </div>
+
+ ${myPosts.length?`<div class="panel" style="margin-top:14px;padding:16px 16px 4px">
+  <h3 style="margin-bottom:10px">✍️ ${li===0?"የኔ ልጥፎች":"My Posts"}</h3>
+  ${myPosts.slice(0,8).map(postH).join("")}
+ </div>`:""}
 
  <div class="panel" style="margin-top:14px">
   <h3>⭐ Rated by You (${ratedEntries.length})</h3>
@@ -5522,22 +5535,27 @@ const postH=p=>{
  const b=books.find(x=>x.id===p.b);
  const replies=p.c||[];
  const canOwn=!!(user&&((p.uid&&p.uid===user.id)||p.u===user.name));
+ const isSelf=user&&(p.u===user.name||(p.uid&&p.uid===user.id));
+ const avatarHtml=(isSelf&&userProfile.avatar)?`<img src="${esc(userProfile.avatar)}" alt="">`:`<span class="post-avatar-fallback">👤</span>`;
  return `<div class="post">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-   <button data-chat-u="${esc(p.uid||"")}" data-chat-n="${esc(p.u)}" style="border:none;padding:0;font-weight:700;color:var(--gold)">${(user&&(p.u===user.name||(p.uid&&p.uid===user.id))&&userProfile.avatar)?`<img src="${esc(userProfile.avatar)}" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:3px">`:`👤 `}${esc(p.u)} 💬</button>
-   <small class="note">${esc(p.d)}</small>
+  <div class="post-author-row">
+   ${avatarHtml}
+   <div style="flex:1;min-width:0">
+    <button data-chat-u="${esc(p.uid||"")}" data-chat-n="${esc(p.u)}" class="post-author-name">${esc(p.u)}</button>
+    <div class="post-meta">${esc(p.d)}</div>
+   </div>
   </div>
-  ${formatPassagesHtml(p.t)}
-  ${b?`<div style="margin:6px 0 8px"><button data-id="${b.id}" style="padding:4px 11px;font-size:.8rem;background:var(--surface2)">📖 ${esc(bt(b))}</button></div>`:""}
-  <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-   <button data-lk="${p.i}" style="padding:3px 11px;font-size:.82rem${(user&&myLikes.has(String(p.i)))?";background:var(--gold);color:#141000;border-color:var(--gold)":""}">❤ ${p.l}</button>
-   <button data-rep-toggle="${p.i}" style="padding:3px 11px;font-size:.82rem">💬 Reply (${replies.length})</button>
-   ${(canOwn||hasPerm("moderateCommunity"))?`<button data-edit-post="${p.i}" style="padding:3px 10px;font-size:.78rem">✏️ ${tr("edit")}</button><button data-del-post="${p.i}" style="padding:3px 10px;font-size:.78rem;color:var(--red);border-color:var(--red)">🗑️ ${tr("del")}</button>`:""}
+  <div class="post-body">${formatPassagesHtml(p.t)}</div>
+  ${b?`<div style="margin:0 0 8px"><button data-id="${b.id}" style="padding:4px 11px;font-size:.8rem;background:var(--surface2)">📖 ${esc(bt(b))}</button></div>`:""}
+  <div class="post-actions-row">
+   <button data-lk="${p.i}" class="post-action-btn${(user&&myLikes.has(String(p.i)))?" liked":""}">♥ ${p.l}</button>
+   <button data-rep-toggle="${p.i}" class="post-action-btn">💬 ${replies.length}</button>
+   ${(canOwn||hasPerm("moderateCommunity"))?`<button data-edit-post="${p.i}" class="post-action-btn">✏️ ${tr("edit")}</button><button data-del-post="${p.i}" class="post-action-btn" style="color:var(--red)">🗑️ ${tr("del")}</button>`:""}
   </div>
-  ${replies.length?`<div style="margin-top:8px;padding-left:12px;border-left:2px solid var(--gold);display:grid;gap:4px">${replies.map(r=>`<div style="font-size:.85rem"><b>${esc(r.u)}:</b> ${esc(r.x)}</div>`).join("")}</div>`:""}
-  <div id="repBox-${p.i}" style="display:none;margin-top:8px;gap:6px">
-   <input id="repIn-${p.i}" style="flex:1;padding:6px 10px;font-size:.85rem" placeholder="Write a reply...">
-   <button data-rep-send="${p.i}" class="gold" style="padding:5px 12px;font-size:.82rem">${tr("send")}</button>
+  ${replies.length?`<div class="post-replies">${replies.map(r=>`<div class="post-reply-row"><b>${esc(r.u)}</b><span>${esc(r.x)}</span></div>`).join("")}</div>`:""}
+  <div id="repBox-${p.i}" style="display:none;margin-top:10px;gap:6px">
+   <input id="repIn-${p.i}" style="flex:1;padding:7px 11px;font-size:.85rem;border-radius:20px" placeholder="Write a reply...">
+   <button data-rep-send="${p.i}" class="gold" style="padding:6px 14px;font-size:.82rem;border-radius:20px">${tr("send")}</button>
   </div>
  </div>`;
 };
@@ -5790,13 +5808,9 @@ function homeView(v){
   </div>
 
   ${SET.hideDrops?"":`<div class="upnext-box">
-   <h3><span>🔥 ${tr("upnext")}</span><span class="upn-position">${li===0?`ገፅ ${(fi%feat.length)+1} ከ ${feat.length}`:`Page ${(fi%feat.length)+1} of ${feat.length}`}</span></h3>
-   <div class="upn-row-wrap">
-    <button class="upn-arrow" id="upnPrev" aria-label="prev">‹</button>
-    <div class="upn-row" id="upnRow">
-     ${feat.map((b,i)=>`<button data-f="${i}" class="upn-card ${i===fi%feat.length?"on":""}">${i<3?`<span class="upn-rank">${["🥇","🥈","🥉"][i]}</span>`:""}${cover(b,"",true)}<span class="upn-rating">★ ${avg(b)}</span></button>`).join("")}
-    </div>
-    <button class="upn-arrow" id="upnNext" aria-label="next">›</button>
+   <h3><span>🔥 ${tr("upnext")}</span><span class="upn-position">${li===0?"አዲስ & ተወዳጅ":"New & Trending"}</span></h3>
+   <div class="upn-list">
+    ${feat.map((b,i)=>`<button data-f="${i}" class="un ${i===fi%feat.length?"on":""}">${cover(b,"",true)}<div><strong>${esc(bt(b))}</strong><small>${esc(ba(b))}</small><small style="color:var(--gold)">★ ${avg(b)}</small></div></button>`).join("")}
    </div>
   </div>`}
  </section>`:""}
@@ -5920,20 +5934,6 @@ function homeView(v){
 
  bindCards(v);
  v.querySelectorAll("[data-f]").forEach(x=>x.onclick=()=>{fi=+x.dataset.f;render()});
- {
-  const row=$("#upnRow"),prevBtn=$("#upnPrev"),nextBtn=$("#upnNext");
-  if(row&&prevBtn&&nextBtn){
-   const scrollAmt=()=>{const c=row.querySelector(".upn-card");return c?c.offsetWidth+10:120};
-   prevBtn.onclick=()=>row.scrollBy({left:-scrollAmt()*2,behavior:"smooth"});
-   nextBtn.onclick=()=>row.scrollBy({left:scrollAmt()*2,behavior:"smooth"});
-   const updateArrows=()=>{
-    prevBtn.disabled=row.scrollLeft<=4;
-    nextBtn.disabled=row.scrollLeft>=row.scrollWidth-row.clientWidth-4;
-   };
-   row.addEventListener("scroll",updateArrows,{passive:true});
-   updateArrows();
-  }
- }
  const gBtn=$("#homeGenresToggle"),gPan=$("#homeGenresPanel"),gCls=$("#homeGenresClose");
  if(gBtn&&gPan){
   gBtn.onclick=()=>{const o=gPan.classList.toggle("open");gBtn.classList.toggle("open",o);gBtn.textContent=`🏷️ ${tr("allg")} ${o?"▴":"▾"}`};
