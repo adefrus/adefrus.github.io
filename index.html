@@ -5179,7 +5179,7 @@ function publicProfileView(v){
     <h2 style="font-size:1.4rem;font-family:Georgia,'Noto Serif Ethiopic',serif;margin:0">${esc(name)}</h2>
     <div class="note" style="margin-top:3px">${theirPosts.length} ${li===0?"ልጥፎች":"posts"}</div>
    </div>
-     ${user&&uid?`<button data-follow="${esc(uid)}" class="${isFollowing?"":"gold"}">${isFollowing?(li===0?"✓ እየተከተሉ ነው":"✓ Following"):(li===0?"+ ተከተል":"+ Follow")}</button>`:""}
+     ${user&&uid?`<button data-follow="${esc(uid)}" class="${isFollowing?"":"gold"}">${isFollowing?(li===0?"✓ እየተከተሉ ነው":"✓ Following"):(li===0?"+ ተከተል":"+ Follow")}</button>${uid!==user.id?`<button data-chat-u="${esc(uid)}" data-chat-n="${esc(name)}">💬 ${li===0?"መልዕክት":"Message"}</button>`:""}`:""}
   </div>
  </div>
  <div class="panel" style="margin-top:14px;padding:16px 16px 4px">
@@ -5577,7 +5577,7 @@ const postH=p=>{
   <div class="post-author-row">
    ${avatarHtml}
    <div style="flex:1;min-width:0">
-    <button data-view-profile="${esc(p.uid||"")}" data-vp-n="${esc(p.u)}" class="post-author-name">${esc(p.u)}</button>
+    <button data-view-profile="${esc(p.uid||"")}" data-vp-n="${esc(p.u)}" class="post-author-name">${esc(p.u)}</button>${(user&&p.uid&&p.uid!==user.id)?`<button data-chat-u="${esc(p.uid||"")}" data-chat-n="${esc(p.u)}" title="${li===0?"መልዕክት ላክ":"Message"}" style="border:none;background:none;padding:2px 4px;font-size:.9rem;cursor:pointer;color:var(--muted)">💬</button>`:""}
     <div class="post-meta">${esc(p.d)}</div>
    </div>
   </div>
