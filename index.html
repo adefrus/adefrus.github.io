@@ -234,7 +234,7 @@ h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
 .row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 .row .card{width:164px;flex:none}
 .card{text-align:left;padding:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;width:100%;transition:transform .18s,box-shadow .18s;position:relative;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,27,45,.1)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,27,45,.1)}}
 .cover{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#FFFFFF;background-image:linear-gradient(155deg,rgba(255,255,255,.14),rgba(0,0,0,.36));position:relative;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.18);overflow:hidden}
 .card .cover{border-radius:0;box-shadow:none}
 .cover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.25)}
@@ -257,7 +257,7 @@ h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* Top 10 Editorial Cards: Crisp Top-Right Rank Badge (Zero Clipping) */
 .t10{display:flex;flex-direction:column;flex:none;border:1px solid var(--line);background:var(--surface);padding:0;text-align:left;width:166px;border-radius:14px;overflow:hidden;position:relative;transition:transform .18s,box-shadow .18s}
-.t10:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,27,45,.12)}
+@media (hover:hover) and (pointer:fine){.t10:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,27,45,.12)}}
 .t10 .n{position:absolute;top:8px;left:8px;z-index:3;min-width:36px;height:30px;padding:0 10px;border-radius:999px;background:linear-gradient(135deg,#F7CA54,#B87C10);color:#141000;font-family:'Figtree',sans-serif;font-size:.92rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);border:1.5px solid #FFFDF8}
 .t10 .cover{width:100%;border-radius:0;box-shadow:none}
 
@@ -312,7 +312,8 @@ dialog#menu{margin:0;height:100%;max-height:100%;width:290px;max-width:84vw;bord
 .post-meta{font-size:.76rem;color:var(--muted);margin-top:1px}
 .post-body{font-family:Georgia,"Noto Serif Ethiopic",serif;font-size:1.02rem;line-height:1.65;color:var(--text);margin:10px 0}
 .post-actions-row{display:flex;gap:16px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.post-action-btn{display:flex;align-items:center;gap:5px;border:none;background:none;padding:4px 2px;font-size:.84rem;color:var(--muted);cursor:pointer;transition:color .15s ease}
+.post-action-btn{display:flex;align-items:center;gap:5px;border:none;background:none;padding:4px 2px;font-size:.84rem;color:var(--muted);cursor:pointer;transition:color .15s ease,transform .15s cubic-bezier(0.23,1,0.32,1)}
+.post-action-btn.liked{transform:scale(1.08)}
 .post-action-btn:hover{color:var(--gold)}
 .post-action-btn.liked{color:var(--gold);font-weight:600}
 .post-replies{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:9px}
@@ -362,7 +363,8 @@ footer#ft{background:var(--hero-dark);color:#CBD5E1;padding:28px 18px;text-align
 .vbadge-lg{width:22px;height:22px;font-size:.78rem}
 .tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:12px 0}
 .tier{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
-.tier:hover,.tier.on{border-color:var(--gold);background:var(--surface2);transform:translateY(-2px)}
+.tier.on{border-color:var(--gold);background:var(--surface2);transform:translateY(-2px)}
+@media (hover:hover) and (pointer:fine){.tier:hover{border-color:var(--gold);background:var(--surface2);transform:translateY(-2px)}}
 .tier .save-tag{display:inline-block;background:var(--green);color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px}
 .tier b{display:block;font-size:1.35rem;color:var(--ink);margin:4px 0}
 .charity-card{border-radius:18px;padding:22px;background:linear-gradient(135deg,#141B2D,#1E3A5F);color:#fff;display:grid;gap:12px;margin-top:18px;border:1.5px solid rgba(217,155,38,.45)}
@@ -6374,7 +6376,10 @@ async function init(){
 VIEWS.awards=v=>{const hasPicks=Array.isArray(SET.awardNominees)&&SET.awardNominees.length>0;const nom=hasPicks?SET.awardNominees.map(id=>books.find(b=>b.id===id)).filter(Boolean):books.filter(b=>!b.up&&(SB||aw[b.id]!==undefined)),c=b=>aw[b.id]||0,tot=nom.reduce((a,b)=>a+c(b),0)||1;
  const nominatedIds=new Set(nom.map(b=>b.id));
  const sortedSugg=[...suggestions].filter(s=>!nominatedIds.has(s.book_id)).sort((a,b)=>(b.upvotes||0)-(a.upvotes||0));
- v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div>${myVote?`<div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}%</small>`:""}</div>${myVote?(myVote===b.id?"✓":""):`<button class="gold" data-vt="${b.id}">${tr("vote")}</button>`}</div>`).join("")}${myVote?`<p>${tr("voted")}</p>`:""}
+ const totalVotes=nom.reduce((a,b)=>a+c(b),0);
+ v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>
+ <p class="note">🗳️ ${li===0?`አጠቃላይ ${totalVotes} ድምጽ ተሰጥቷል`:`${totalVotes} total votes cast`}</p>
+ ${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div><div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}% · ${c(b)} ${li===0?"ድምጽ":"votes"}</small></div>${myVote===b.id?`<span class="pill-tag pill-ok">✓ ${li===0?"የናንተ ድምጽ":"Your vote"}</span>`:`<button class="${myVote?"":"gold"}" data-vt="${b.id}">${myVote?(li===0?"ቀይር":"Change"):tr("vote")}</button>`}</div>`).join("")}
 
  <div class="panel" style="margin-top:22px">
   <h3>💡 ${li===0?"መጽሐፍ ይጠቁሙ":"Suggest a Book"}</h3>
@@ -6386,11 +6391,43 @@ VIEWS.awards=v=>{const hasPicks=Array.isArray(SET.awardNominees)&&SET.awardNomin
   </div>`:`<p class="note">${li===0?"ለመጠቆም መግባት አለብዎት":"Log in to suggest a book"}</p>`}
  </div>
 
+ ${hasPerm("moderateCommunity")?`<div class="panel" style="margin-top:14px;background:var(--surface2)">
+  <h3>📊 ${li===0?"የድምጽ ዝርዝር (Admin)":"Vote Breakdown (Admin)"}</h3>
+  <p class="note">${li===0?`አጠቃላይ ${totalVotes} ድምጽ`:`${totalVotes} total votes`}</p>
+  ${[...nom].sort((a,b)=>c(b)-c(a)).map((b,i)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span>${i===0?"🥇":i===1?"🥈":i===2?"🥉":`${i+1}.`} ${esc(bt(b))}</span><b>${c(b)}</b></div>`).join("")}
+ </div>`:""}
+
  ${sortedSugg.length?`<div class="panel" style="margin-top:14px">
   <h3>🗳️ ${li===0?"የተጠቆሙ መጽሐፍት":"Suggested Books"}</h3>
   ${sortedSugg.map(s=>{const b=books.find(x=>x.id===s.book_id);if(!b)return"";const upvoted=mySuggestionUpvotes.has(String(s.id));return `<div class="panel" style="margin-top:8px;display:flex;gap:12px;align-items:center;background:var(--surface2)"><div style="width:46px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note" style="font-size:.78rem">${li===0?"ጠቋሚ":"by"} ${esc(s.user_name)}</div></div><button data-sugg-upvote="${s.id}" class="${upvoted?"gold":""}">▲ ${s.upvotes||0}</button>${hasPerm("moderateCommunity")?`<button data-sugg-approve="${b.id}" title="${li===0?"እንደ ኦፊሴላዊ ዕጩ ጨምር":"Add as official nominee"}">✓</button>`:""}</div>`;}).join("")}
  </div>`:""}`;
- v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{if(!user)return openLogin("in");const id=+x.dataset.vt;if(SB){const r=await SB.from("votes").insert({year:2026,book_id:id});if(r.error)return}myVote=id;aw[id]=(aw[id]||0)+1;render()});
+ v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{
+  if(!user)return openLogin("in");
+  const id=+x.dataset.vt;
+  const prevVote=myVote;
+  if(prevVote===id)return;
+  if(prevVote!=null)aw[prevVote]=Math.max(0,(aw[prevVote]||0)-1);
+  aw[id]=(aw[id]||0)+1;
+  myVote=id;
+  render();
+  if(SB){
+   try{
+    const r=await SB.rpc("cast_vote",{p_year:2026,p_book_id:id});
+    if(r.error){
+     myVote=prevVote;
+     if(prevVote!=null)aw[prevVote]=(aw[prevVote]||0)+1;
+     aw[id]=Math.max(0,(aw[id]||0)-1);
+     showToast(li===0?"⚠️ ድምጽ መስጠት አልተሳካም":"⚠️ Vote failed",true,3000);
+     render();
+    }else if(typeof r.data==="number"){aw[id]=r.data;render()}
+   }catch(err){
+    myVote=prevVote;
+    if(prevVote!=null)aw[prevVote]=(aw[prevVote]||0)+1;
+    aw[id]=Math.max(0,(aw[id]||0)-1);
+    render();
+   }
+  }
+ });
  if($("#suggSubmitBtn"))$("#suggSubmitBtn").onclick=async()=>{
   if(!user)return openLogin("in");
   const inp=$("#suggBookSearch");const val=inp.value.trim();if(!val)return;
