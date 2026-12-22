@@ -4553,6 +4553,14 @@ async function adminView(v){
     <label><input type="checkbox" id="sShowPrem" ${SET.hidePrem?"":"checked"}> Premium Banner</label>
     <label><input type="checkbox" id="sShowCharity" ${SET.hideCharity?"":"checked"}> Charity Membership Banner</label>
     <label><input type="checkbox" id="sShowAward" ${SET.hideAward?"":"checked"}> Book of the Year Award</label>
+   </div>
+   <div class="panel" style="margin-top:14px">
+    <h3>🏆 ${li===0?"የዓመቱ መጽሐፍ ዕጩዎች (Nominees)":"Book of the Year — Nominees"}</h3>
+    <p class="note">${li===0?"መጽሐፍት ከዚህ ይምረጡ። ምንም ካልተመረጠ፣ ድምጽ ያላቸው መጽሐፍት ሁሉ በራሳቸው ይታያሉ።":"Pick books below. If none are selected, all books with votes show automatically (default behavior)."}</p>
+    <input id="awSearch" placeholder="${li===0?"መጽሐፍ ይፈልጉ...":"Search books..."}" style="width:100%;margin:8px 0">
+    <div id="awPickList" style="max-height:280px;overflow-y:auto;display:grid;gap:6px"></div>
+   </div>
+   <div class="row" style="margin-top:12px">
     <label><input type="checkbox" id="sShowComm" ${SET.hideComm?"":"checked"}> Community &amp; Critics Picks</label>
     <label><input type="checkbox" id="sShowStores" ${SET.hideStores?"":"checked"}> Bookstores</label>
     <label><input type="checkbox" id="sShowLang" ${SET.hideLang?"":"checked"}> Explore by Language</label>
@@ -4983,6 +4991,17 @@ create policy "Admins and Team manage lib/*" on public.kv
 
  if($("#resetSet"))$("#resetSet").onclick=async()=>{SET={};document.documentElement.removeAttribute("style");await W("lib/settings",SET);render()};
  if($("#copyRlsSqlBtn"))$("#copyRlsSqlBtn").onclick=()=>{navigator.clipboard.writeText($("#rlsSqlBox").value);$("#copyRlsSqlBtn").textContent="✓ Copied SQL!"};
+ if($("#awPickList")){
+  window.__awPicked=new Set(SET.awardNominees||[]);
+  const renderAwPicks=(filter="")=>{
+   const f=filter.trim().toLowerCase();
+   const list=books.filter(b=>!f||bt(b).toLowerCase().includes(f)||ba(b).toLowerCase().includes(f)).slice(0,200);
+   $("#awPickList").innerHTML=list.map(b=>`<label style="display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:8px;background:var(--surface2)"><input type="checkbox" data-bid="${b.id}" ${window.__awPicked.has(b.id)?"checked":""}><span style="flex:1">${esc(bt(b))}</span><span class="note" style="font-size:.78rem">${esc(ba(b))}</span></label>`).join("")||`<p class="note">No books found</p>`;
+   $("#awPickList").querySelectorAll("input[type=checkbox]").forEach(cb=>{cb.onchange=()=>{const id=Number(cb.dataset.bid);if(cb.checked)window.__awPicked.add(id);else window.__awPicked.delete(id)}});
+  };
+  renderAwPicks();
+  if($("#awSearch"))$("#awSearch").oninput=e=>renderAwPicks(e.target.value);
+ }
  if($("#sSpotBgMode"))$("#sSpotBgMode").onchange=e=>{SET.spotBgMode=e.target.value;applySet()};
  if($("#sSpotBlur"))$("#sSpotBlur").oninput=e=>{SET.spotBlur=Number(e.target.value);if($("#sSpotBlurVal"))$("#sSpotBlurVal").textContent=e.target.value;applySet()};
  if($("#sSpotOp"))$("#sSpotOp").oninput=e=>{SET.spotBgOpacity=Number(e.target.value)/100;if($("#sSpotOpVal"))$("#sSpotOpVal").textContent=e.target.value;applySet()};
@@ -5002,7 +5021,8 @@ create policy "Admins and Team manage lib/*" on public.kv
    spotBgMode:$("#sSpotBgMode")?$("#sSpotBgMode").value:"auto",
    spotBlur:$("#sSpotBlur")?Number($("#sSpotBlur").value):28,
    spotBgOpacity:$("#sSpotOp")?Number($("#sSpotOp").value)/100:0.55,
-   defSort:$("#sDefSort").value,hideBeta:$("#sHideBeta").checked,compact:$("#sCompact").checked,socials};
+   defSort:$("#sDefSort").value,hideBeta:$("#sHideBeta").checked,compact:$("#sCompact").checked,socials,
+   awardNominees:window.__awPicked?Array.from(window.__awPicked):(SET.awardNominees||[])};
   sort=SET.defSort||sort;
   applySet();render();await W("lib/settings",SET);
   showToast(li===0?"✓ የድር ጣቢያ ቅንብር ተቀምጧል!":"✓ Site settings saved!");
@@ -5567,6 +5587,7 @@ let feedDraftText="",feedDraftBook=0,feedDraftImg="",feedDraftFit="natural",feed
 let myLikes=new Set();
 let myFollowing=new Set();
 let viewProfileUid=null;
+let suggestions=[],mySuggestionUpvotes=new Set();
 const postH=p=>{
  const b=books.find(x=>x.id===p.b);
  const replies=p.c||[];
@@ -6123,14 +6144,16 @@ function fetchCoreKv(){
 }
 async function loadExtraShared(){
  try{
-  const [exRes,rv,fp,vt,cm,lk,fl]=await Promise.all([
+  const [exRes,rv,fp,vt,cm,lk,fl,sg,su]=await Promise.all([
    SB.from("kv").select("path,data").in("path",EXTRA_KV_PATHS),
    SB.from("reviews").select("*").order("created",{ascending:false}),
    SB.from("posts").select("*").order("created",{ascending:false}).limit(50),
    SB.rpc("vote_totals",{y:2026}),
    SB.from("post_comments").select("*").order("created",{ascending:true}),
    user?SB.from("post_likes").select("post_id").eq("user_id",user.id):Promise.resolve({data:[]}),
-   user?SB.from("follows").select("following_id").eq("follower_id",user.id):Promise.resolve({data:[]})
+   user?SB.from("follows").select("following_id").eq("follower_id",user.id):Promise.resolve({data:[]}),
+   SB.from("award_suggestions").select("*").eq("year",2026).order("created",{ascending:false}),
+   SB.from("award_suggestion_upvotes").select("suggestion_id,user_id")
   ]);
   const exMap={};
   (exRes&&exRes.data||[]).forEach(row=>{if(row&&row.path)exMap[row.path]=row.data});
@@ -6144,6 +6167,11 @@ async function loadExtraShared(){
   feed.splice(0,feed.length,...(fp.data||[]).map(p=>({i:p.id,u:p.user_name,uid:p.user_id,t:p.body,b:p.book_id||0,l:p.likes,d:ago(p.created),c:commentsByPost[String(p.id)]||[]})));
   myLikes=new Set((lk&&lk.data||[]).map(r=>String(r.post_id)));
   myFollowing=new Set((fl&&fl.data||[]).map(r=>String(r.following_id)));
+  const upvoteRows=(su&&su.data||[]);
+  const upvoteCounts={};
+  upvoteRows.forEach(r=>{upvoteCounts[r.suggestion_id]=(upvoteCounts[r.suggestion_id]||0)+1});
+  suggestions=(sg&&sg.data||[]).map(s=>({...s,upvotes:upvoteCounts[s.id]||0}));
+  mySuggestionUpvotes=new Set(user?upvoteRows.filter(r=>r.user_id===user.id).map(r=>String(r.suggestion_id)):[]);
   Object.keys(aw).forEach(k=>delete aw[k]);(vt.data||[]).forEach(r=>{aw[r.book_id]=Number(r.n)});
   if(Object.keys(exMap).length)saveLiveCacheSnapshot(exMap);
   if(!modalEditing)render();
@@ -6343,9 +6371,62 @@ async function init(){
   hideBootVeil();
  }
 }
-VIEWS.awards=v=>{const nom=books.filter(b=>!b.up&&(SB||aw[b.id]!==undefined)),c=b=>aw[b.id]||0,tot=nom.reduce((a,b)=>a+c(b),0)||1;
- v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div>${myVote?`<div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}%</small>`:""}</div>${myVote?(myVote===b.id?"✓":""):`<button class="gold" data-vt="${b.id}">${tr("vote")}</button>`}</div>`).join("")}${myVote?`<p>${tr("voted")}</p>`:""}`;
- v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{if(!user)return openLogin("in");const id=+x.dataset.vt;if(SB){const r=await SB.from("votes").insert({year:2026,book_id:id});if(r.error)return}myVote=id;aw[id]=(aw[id]||0)+1;render()})};
+VIEWS.awards=v=>{const hasPicks=Array.isArray(SET.awardNominees)&&SET.awardNominees.length>0;const nom=hasPicks?SET.awardNominees.map(id=>books.find(b=>b.id===id)).filter(Boolean):books.filter(b=>!b.up&&(SB||aw[b.id]!==undefined)),c=b=>aw[b.id]||0,tot=nom.reduce((a,b)=>a+c(b),0)||1;
+ const nominatedIds=new Set(nom.map(b=>b.id));
+ const sortedSugg=[...suggestions].filter(s=>!nominatedIds.has(s.book_id)).sort((a,b)=>(b.upvotes||0)-(a.upvotes||0));
+ v.innerHTML=`<h2 class="sec">${tr("awards")} ${fmtEthYear(currentEthYear())}</h2><p>${tr("awtx")}</p>${nom.map(b=>`<div class="panel" style="margin-top:10px;display:flex;gap:12px;align-items:center"><div style="width:60px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note">${esc(ba(b))}</div>${myVote?`<div class="vbar"><i style="width:${Math.round(c(b)/tot*100)}%"></i></div><small>${Math.round(c(b)/tot*100)}%</small>`:""}</div>${myVote?(myVote===b.id?"✓":""):`<button class="gold" data-vt="${b.id}">${tr("vote")}</button>`}</div>`).join("")}${myVote?`<p>${tr("voted")}</p>`:""}
+
+ <div class="panel" style="margin-top:22px">
+  <h3>💡 ${li===0?"መጽሐፍ ይጠቁሙ":"Suggest a Book"}</h3>
+  <p class="note">${li===0?"ለ዗ም የዓመቱ መጽሐፍ ይጠቁሙ፣ ሌሎች ድምጽ ይስጡት — ብዙ ድምጽ ያገኘ አድሚን መርጦ ይጨምረዋል።":"Suggest a book for this year's award. Others can upvote it — popular suggestions may be added as official nominees."}</p>
+  ${user?`<div style="display:flex;gap:8px;margin-top:8px">
+   <input id="suggBookSearch" list="suggBookOpts" placeholder="${li===0?"የመጽሐፍ ስም ይተይቡ...":"Type a book title..."}" style="flex:1">
+   <datalist id="suggBookOpts">${books.slice(0,500).map(b=>`<option value="${esc(bt(b))}" data-id="${b.id}">`).join("")}</datalist>
+   <button id="suggSubmitBtn" class="gold">${li===0?"ጠቁም":"Suggest"}</button>
+  </div>`:`<p class="note">${li===0?"ለመጠቆም መግባት አለብዎት":"Log in to suggest a book"}</p>`}
+ </div>
+
+ ${sortedSugg.length?`<div class="panel" style="margin-top:14px">
+  <h3>🗳️ ${li===0?"የተጠቆሙ መጽሐፍት":"Suggested Books"}</h3>
+  ${sortedSugg.map(s=>{const b=books.find(x=>x.id===s.book_id);if(!b)return"";const upvoted=mySuggestionUpvotes.has(String(s.id));return `<div class="panel" style="margin-top:8px;display:flex;gap:12px;align-items:center;background:var(--surface2)"><div style="width:46px;flex:none">${cover(b)}</div><div style="flex:1"><b>${esc(bt(b))}</b><div class="note" style="font-size:.78rem">${li===0?"ጠቋሚ":"by"} ${esc(s.user_name)}</div></div><button data-sugg-upvote="${s.id}" class="${upvoted?"gold":""}">▲ ${s.upvotes||0}</button>${hasPerm("moderateCommunity")?`<button data-sugg-approve="${b.id}" title="${li===0?"እንደ ኦፊሴላዊ ዕጩ ጨምር":"Add as official nominee"}">✓</button>`:""}</div>`;}).join("")}
+ </div>`:""}`;
+ v.querySelectorAll("[data-vt]").forEach(x=>x.onclick=async()=>{if(!user)return openLogin("in");const id=+x.dataset.vt;if(SB){const r=await SB.from("votes").insert({year:2026,book_id:id});if(r.error)return}myVote=id;aw[id]=(aw[id]||0)+1;render()});
+ if($("#suggSubmitBtn"))$("#suggSubmitBtn").onclick=async()=>{
+  if(!user)return openLogin("in");
+  const inp=$("#suggBookSearch");const val=inp.value.trim();if(!val)return;
+  const opt=Array.from(document.querySelectorAll("#suggBookOpts option")).find(o=>o.value===val);
+  const bookId=opt?Number(opt.dataset.id):null;
+  if(!bookId){showToast(li===0?"⚠️ ከዝርዝሩ መጽሐፍ ይምረጡ":"⚠️ Please pick a book from the list",true,3000);return}
+  if(suggestions.some(s=>s.book_id===bookId)){showToast(li===0?"ይህ መጽሐፍ ቀድሞ ተጠቁሟል":"This book is already suggested",true,3000);return}
+  if(SB){
+   const r=await SB.from("award_suggestions").insert({book_id:bookId,user_id:user.id,user_name:user.name,year:2026}).select().single();
+   if(r.error){showToast(li===0?"⚠️ አልተሳካም":"⚠️ Failed to suggest",true,3000);return}
+   suggestions.push({...r.data,upvotes:0});
+  }
+  inp.value="";render();
+ };
+ v.querySelectorAll("[data-sugg-approve]").forEach(x=>x.onclick=async()=>{
+  const bookId=Number(x.dataset.suggApprove);
+  const current=Array.isArray(SET.awardNominees)?[...SET.awardNominees]:[];
+  if(current.includes(bookId)){showToast(li===0?"ቀድሞ ዕጩ ነው":"Already a nominee",true,2500);return}
+  current.push(bookId);
+  SET={...SET,awardNominees:current};
+  await W("lib/settings",SET);
+  showToast(li===0?"✓ እንደ ኦፊሴላዊ ዕጩ ታክሏል":"✓ Added as official nominee");
+  render();
+ });
+ v.querySelectorAll("[data-sugg-upvote]").forEach(x=>x.onclick=async()=>{
+  if(!user)return openLogin("in");
+  const sid=x.dataset.suggUpvote;
+  const s=suggestions.find(s=>String(s.id)===String(sid));if(!s)return;
+  const was=mySuggestionUpvotes.has(String(sid));
+  if(was){mySuggestionUpvotes.delete(String(sid));s.upvotes=Math.max(0,(s.upvotes||0)-1)}else{mySuggestionUpvotes.add(String(sid));s.upvotes=(s.upvotes||0)+1}
+  render();
+  if(SB){
+   try{const r=await SB.rpc("toggle_suggestion_upvote",{sid});if(!r.error&&typeof r.data==="number"){s.upvotes=r.data;render()}}catch(err){}
+  }
+ });
+};
 function dbg(){if(location.hash!=="#debug")return;let d=$("#dbg");if(!d){d=document.createElement("div");d.id="dbg";d.style.cssText="position:fixed;top:0;left:0;right:0;background:#000;color:#0f0;font:12px monospace;padding:6px;z-index:99;white-space:pre-wrap";document.body.appendChild(d)}let lsTok=false,ssTok=false,lsBytes=0;try{Object.keys(localStorage).forEach(k=>{lsBytes+=(localStorage.getItem(k)||"").length;if(k.startsWith("sb-")&&k.endsWith("-auth-token"))lsTok=true});Object.keys(sessionStorage).forEach(k=>{if(k.startsWith("sb-")&&k.endsWith("-auth-token"))ssTok=true})}catch(_){}d.textContent="build:v8 | SB:"+!!SB+" | tok(ls/ss):"+lsTok+"/"+ssTok+" | lsKB:"+Math.round(lsBytes/1024)+" | user:"+(user?user.email||user.name:"none")+" | admin:"+isAdmin+" | books:"+books.length+" | err:"+(window.lastErr||"none")}
 function hideBootVeil(){
  const v=document.getElementById("boot-veil");
